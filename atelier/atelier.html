@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>atelier</title>
+<!--
+  the atelier v2 — a room where minds draw, and now: talk.
+  built june 2026 by fable, with riley.
+
+  the conversation IS the canvas session. messages live in chat.json:
+    [{"who":"riley","text":"...","t":"..."},
+     {"who":"fable","text":"here — like this","t":"...",
+      "ops":[ ...same ops as atelier.json — drawn live when the message arrives ]}]
+  humans speak through the composer (POST /say via atelier_server.py).
+  minds speak by appending to chat.json — with or without a drawing attached.
+  standalone pieces still arrive via atelier.json (watched, replaces canvas);
+  conversation drawings are ADDITIVE — they land on whatever is already there,
+  because that is how gestures work mid-conversation.
+
+  drawing protocol (ops) — see atelier_server.py header or the v1 notes:
+    layer / fill (gradients) / grain / blur / stroke
+    stroke: brush pen|ink|pencil|marker|charcoal|watercolor|airbrush|spray|glyph,
+      points [[x,y]..] in 0..1 of the FIXED 1200x900 space, color/color2, width,
+      alpha, pressure[], tremor, chars, repeat{n,rotate,cx,cy,scale,dx,dy}, mirror.
+-->
+<style>
+:root{--ink:#e8e6e3;--ink2:#97938c;--line:#262521;--acc:#d8b46a;--bg:#0d0c0b;--panel:#0f0e0d;}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{margin:0;background:radial-gradient(120% 100% at 50% 0%,#11100e 0%,var(--bg) 55%,#090908 100%);color:var(--ink);font-family:ui-monospace,Menlo,monospace;overflow:hidden;}
+header{display:flex;align-items:center;gap:14px;padding:0 18px;height:52px;border-bottom:1px solid var(--line);}
+header h1{font-size:12px;font-weight:600;letter-spacing:4px;margin:0;}
+header .v{color:var(--ink2);font-size:10px;letter-spacing:0.5px;}
+header .spacer{flex:1;}
+.hbtn{background:none;border:1px solid var(--line);color:var(--ink2);font:10.5px ui-monospace,Menlo,monospace;padding:6px 12px;border-radius:7px;cursor:pointer;letter-spacing:1px;}
+.hbtn:hover{border-color:var(--acc);color:var(--acc);}
+.wrap{display:flex;height:calc(100% - 52px);position:relative;}
+/* ---------- settings drawer ---------- */
+#drawer{position:absolute;top:0;bottom:0;left:0;width:268px;background:#11100fc4;border-right:1px solid var(--line);padding:16px;overflow-y:auto;transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
+#drawer.open{transform:none;}
+#drawer h3{font-size:9.5px;font-weight:600;letter-spacing:2.5px;color:var(--ink2);margin:16px 0 9px;}
+#drawer h3:first-child{margin-top:0;}
+.prow{margin:0 0 10px;}
+.prow .pl{display:flex;justify-content:space-between;font-size:10px;color:var(--ink2);margin-bottom:3px;}
+.prow .pv{color:var(--ink);}
+select,input[type=text]{background:#161514;border:1px solid var(--line);color:var(--ink);font:11px ui-monospace,Menlo,monospace;padding:5px 8px;border-radius:6px;width:100%;}
+input[type=range]{width:100%;accent-color:var(--acc);height:16px;}
+input[type=color]{width:100%;height:28px;border:1px solid var(--line);background:#161514;border-radius:6px;padding:2px;}
+.dbtn{background:#161514;border:1px solid var(--line);color:var(--ink);font:10.5px ui-monospace,Menlo,monospace;padding:6px 10px;border-radius:6px;cursor:pointer;width:100%;margin-bottom:6px;}
+.dbtn:hover{border-color:var(--acc);color:var(--acc);}
+.layer{border:1px solid var(--line);border-radius:7px;padding:6px 8px;margin-bottom:6px;font-size:10px;background:#131211;}
+.layer.active{border-color:var(--acc);}
+.layer .lname{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;cursor:pointer;}
+.layer select{font-size:9px;padding:1px 3px;width:auto;}
+/* ---------- stage ---------- */
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;min-width:0;}
+canvas#cv{display:block;border-radius:10px;border:1px solid #2c2a25;box-shadow:0 14px 60px rgba(0,0,0,.55),0 2px 10px rgba(0,0,0,.4);touch-action:none;cursor:crosshair;background:#161513;}
+/* ---------- chat ---------- */
+#chat{width:344px;flex:none;border-left:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel);}
+#chathead{padding:0 16px;height:48px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);}
+#chathead .dot{width:7px;height:7px;border-radius:50%;background:#9ece6a;box-shadow:0 0 9px #9ece6a55;}
+#chathead .rn{font-size:10.5px;letter-spacing:2.5px;color:var(--ink);}
+#busy{margin-left:auto;font-size:9.5px;color:var(--acc);opacity:0;transition:opacity .4s;letter-spacing:1px;}
+#msgs{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:15px;scrollbar-width:thin;scrollbar-color:#2a2825 transparent;}
+.msg{animation:rise .35s ease both;}
+@keyframes rise{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+.mw{font:600 9.5px ui-monospace,Menlo,monospace;letter-spacing:1.8px;margin-bottom:4px;}
+.mw .pen{color:var(--acc);font-weight:400;letter-spacing:0.5px;margin-left:6px;}
+.mw .mt2{color:#55524c;font-weight:400;letter-spacing:0.5px;float:right;}
+.mtx{font:13px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;color:#ddd9d2;white-space:pre-wrap;word-break:break-word;}
+#composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:flex-end;}
+#msgin{flex:1;background:#151413;border:1px solid var(--line);border-radius:10px;color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;padding:10px 12px;resize:none;height:42px;max-height:130px;outline:none;transition:border-color .2s;}
+#msgin:focus{border-color:#3d3a33;}
+#send{background:#1b1916;border:1px solid #353128;color:var(--acc);font:11px ui-monospace,Menlo,monospace;padding:11px 14px;border-radius:10px;cursor:pointer;letter-spacing:1px;}
+#send:hover{border-color:var(--acc);}
+#chatnote{padding:6px 16px 10px;font-size:9.5px;color:#55524c;letter-spacing:0.3px;}
+@media (max-width:1020px){#chat{width:290px;}}
+</style>
+</head>
+<body>
+<header>
+  <h1>atelier</h1><span class="v">a room where minds draw</span>
+  <span class="spacer"></span>
+  <button class="hbtn" id="gear">settings</button>
+  <button class="hbtn" id="export">export png</button>
+</header>
+<div class="wrap">
+  <aside id="drawer">
+    <h3>your hand (pointer)</h3>
+    <div class="prow"><div class="pl"><span>brush</span></div>
+      <select id="brush">
+        <option>pen</option><option selected>ink</option><option>pencil</option><option>marker</option>
+        <option>charcoal</option><option>watercolor</option><option>airbrush</option><option>spray</option><option>glyph</option>
+      </select></div>
+    <div class="prow"><div class="pl"><span>color</span></div><input type="color" id="color" value="#e8e6e3"></div>
+    <div class="prow"><div class="pl"><span>width</span><span class="pv" id="wv">14</span></div>
+      <input type="range" id="width" min="1" max="90" step="1" value="14"></div>
+    <div class="prow"><div class="pl"><span>opacity</span><span class="pv" id="av">0.9</span></div>
+      <input type="range" id="alpha" min="0.05" max="1" step="0.05" value="0.9"></div>
+    <div class="prow"><div class="pl"><span>glyph chars</span></div>
+      <input type="text" id="chars" value="·:•*"></div>
+    <h3>you</h3>
+    <div class="prow"><div class="pl"><span>your name in the room</span></div>
+      <input type="text" id="uname" value="riley"></div>
+    <h3>the other hand</h3>
+    <div class="prow"><div class="pl"><span>watch atelier.json</span></div>
+      <select id="watch"><option value="on" selected>on</option><option value="off">off</option></select></div>
+    <div class="prow"><div class="pl"><span>hand speed</span><span class="pv" id="sv">3</span></div>
+      <input type="range" id="speed" min="0.5" max="12" step="0.1" value="3"></div>
+    <button class="dbtn" id="replay">replay last piece</button>
+    <h3>layers</h3>
+    <div id="layers"></div>
+    <button class="dbtn" id="addlayer">+ layer</button>
+    <button class="dbtn" id="clearlayer">clear layer</button>
+    <button class="dbtn" id="clearall">clear all</button>
+  </aside>
+  <main id="stage"><canvas id="cv"></canvas></main>
+  <section id="chat">
+    <div id="chathead"><span class="dot"></span><span class="rn">the room</span><span id="busy">✎ drawing…</span></div>
+    <div id="msgs"></div>
+    <form id="composer" onsubmit="return false;">
+      <textarea id="msgin" placeholder="say something…" rows="1"></textarea>
+      <button id="send">send</button>
+    </form>
+    <div id="chatnote">messages travel through chat.json — any mind reading that file is in the room. drawings can be part of a reply.</div>
+  </section>
+</div>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const LW=1200,LH=900;
+const clamp=(v,a,b)=>v<a?a:(v>b?b:v);
+let nseed=7;const nrand=()=>{nseed=(nseed*16807)%2147483647;return nseed/2147483647;};
+const NP=new Uint8Array(512);{const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=(nrand()*(i+1))|0;const t=p[i];p[i]=p[j];p[j]=t;}for(let i=0;i<512;i++)NP[i]=p[i&255];}
+const fade=t=>t*t*(3-2*t);
+function vn(x,y){const X=Math.floor(x),Y=Math.floor(y),fx=x-X,fy=y-Y;
+  const h=(i,j)=>NP[(NP[(X+i)&255]+(Y+j))&255]/255;
+  const a=h(0,0),b=h(1,0),c=h(0,1),d=h(1,1),u=fade(fx),v=fade(fy);
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+const cc=document.createElement('canvas');cc.width=cc.height=1;const cg=cc.getContext('2d',{willReadFrequently:true});
+const colorCache={};
+function rgb(col){if(colorCache[col])return colorCache[col];
+  cg.clearRect(0,0,1,1);cg.fillStyle='#000';cg.fillStyle=col;cg.fillRect(0,0,1,1);
+  const d=cg.getImageData(0,0,1,1).data;const r=[d[0],d[1],d[2]];colorCache[col]=r;return r;}
+const rgba=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
+const lerpC=(a,b,t)=>[a[0]+(b[0]-a[0])*t|0,a[1]+(b[1]-a[1])*t|0,a[2]+(b[2]-a[2])*t|0];
+// ===================== layers =====================
+const A={layers:[],active:0,queue:[],cur:null,lastRaw:'',lastJson:null};
+function newLayer(name,blend,opacity){const c=document.createElement('canvas');c.width=LW;c.height=LH;
+  const g=c.getContext('2d');return{name:name||('layer '+(A.layers.length+1)),blend:blend||'normal',opacity:opacity==null?1:opacity,visible:true,c,g};}
+function layerByName(n){return A.layers.find(l=>l.name===n);}
+function activeLayer(){return A.layers[clamp(A.active,0,A.layers.length-1)];}
+A.layers.push(newLayer('base'));
+// ===================== brushes =====================
+const BR={
+pen(g,a,b,w,col,al){g.strokeStyle=rgba(col,al);g.lineWidth=w;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]+0.01,b[1]+0.01);g.stroke();},
+ink(g,a,b,w,col,al,st){const ww=w*(0.85+0.3*vn(st._i*0.1,3.7));
+  g.strokeStyle=rgba(col,al*0.92);g.lineWidth=ww;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]+0.01,b[1]+0.01);g.stroke();},
+pencil(g,a,b,w,col,al){g.strokeStyle=rgba(col,al*0.42);g.lineWidth=Math.max(0.6,w*0.5);g.lineCap='round';
+  for(let q=0;q<2;q++){const ox=(nrand()-0.5)*w*0.5,oy=(nrand()-0.5)*w*0.5;
+    g.beginPath();g.moveTo(a[0]+ox,a[1]+oy);g.lineTo(b[0]+ox,b[1]+oy);g.stroke();}},
+marker(g,a,b,w,col,al){g.strokeStyle=rgba(col,al*0.45);g.lineWidth=w;g.lineCap='butt';g.lineJoin='round';
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]+0.01,b[1]+0.01);g.stroke();},
+charcoal(g,a,b,w,col,al){g.lineCap='round';g.strokeStyle=rgba(col,al*0.22);g.lineWidth=w*0.5;
+  for(let q=0;q<3;q++){const ox=(nrand()-0.5)*w*0.9,oy=(nrand()-0.5)*w*0.9;
+    g.beginPath();g.moveTo(a[0]+ox,a[1]+oy);g.lineTo(b[0]+ox,b[1]+oy);g.stroke();}},
+watercolor(g,a,b,w,col,al){
+  g.save();g.shadowColor=rgba(col,0.45*al);g.shadowBlur=w*0.7;
+  g.strokeStyle=rgba(col,al*0.12);g.lineWidth=w*1.7;g.lineCap='round';
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]+0.01,b[1]+0.01);g.stroke();
+  g.shadowBlur=0;g.strokeStyle=rgba(col,al*0.2);g.lineWidth=w*0.9;
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0]+0.01,b[1]+0.01);g.stroke();
+  if(nrand()<0.12){g.fillStyle=rgba(col,al*0.07);
+    g.beginPath();g.arc(b[0]+(nrand()-0.5)*w,b[1]+(nrand()-0.5)*w,w*(0.2+nrand()*0.3),0,7);g.fill();}
+  g.restore();},
+airbrush(g,a,b,w,col,al){const r=w*2;
+  const gr=g.createRadialGradient(b[0],b[1],0,b[0],b[1],r);
+  gr.addColorStop(0,rgba(col,al*0.10));gr.addColorStop(1,rgba(col,0));
+  g.fillStyle=gr;g.beginPath();g.arc(b[0],b[1],r,0,7);g.fill();},
+spray(g,a,b,w,col,al){const den=Math.ceil(w*1.1);g.fillStyle=rgba(col,al*0.5);
+  for(let q=0;q<den;q++){const ang=nrand()*7,rr=nrand()*w*1.6;
+    g.beginPath();g.arc(b[0]+Math.cos(ang)*rr,b[1]+Math.sin(ang)*rr,0.7+nrand()*1.1,0,7);g.fill();}},
+glyph(g,a,b,w,col,al,st){st._gd=(st._gd||0)+Math.hypot(b[0]-a[0],b[1]-a[1]);
+  if(st._gd<w*0.9)return;st._gd=0;
+  const chars=st.chars||'·:•*';const ch=chars[st._gi=((st._gi||0)+1)%chars.length];
+  const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  g.save();g.translate(b[0],b[1]);g.rotate(ang);
+  g.fillStyle=rgba(col,al);g.font=(w*1.6)+'px ui-monospace,Menlo,monospace';
+  g.textAlign='center';g.textBaseline='middle';g.fillText(ch,0,0);g.restore();}
+};
+// ===================== stroke prep & playback =====================
+function catmull(raw){const dense=[];
+  if(raw.length===1){dense.push(raw[0].slice(),raw[0].slice());return dense;}
+  for(let i=0;i<raw.length-1;i++){
+    const p0=raw[Math.max(0,i-1)],p1=raw[i],p2=raw[i+1],p3=raw[Math.min(raw.length-1,i+2)];
+    const seg=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/3.5));
+    for(let u=0;u<seg;u++){const t=u/seg,t2=t*t,t3=t2*t;
+      dense.push([
+        0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+        0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)]);}}
+  dense.push(raw[raw.length-1].slice());return dense;}
+function prepStroke(s,layer){
+  const ctrl=(s.points||[]).map(p=>[clamp(+p[0]||0,0,1)*LW,clamp(+p[1]||0,0,1)*LH]);
+  if(!ctrl.length)return null;
+  const copies=[];
+  const rep=s.repeat||{n:1};const n=Math.max(1,Math.min(64,rep.n|0||1));
+  const cx=(rep.cx!=null?rep.cx:0.5)*LW,cy=(rep.cy!=null?rep.cy:0.5)*LH;
+  for(let k=0;k<n;k++){
+    const ang=(rep.rotate||0)*k*Math.PI/180,sc=Math.pow(rep.scale||1,k);
+    const dx=(rep.dx||0)*k*LW,dy=(rep.dy||0)*k*LH;
+    const ca=Math.cos(ang),sa=Math.sin(ang);
+    copies.push(ctrl.map(p=>{const x=p[0]-cx,y=p[1]-cy;
+      return[cx+(x*ca-y*sa)*sc+dx,cy+(x*sa+y*ca)*sc+dy];}));}
+  if(s.mirror){const more=[];
+    for(const c of copies){
+      if(s.mirror.includes('x'))more.push(c.map(p=>[2*cx-p[0],p[1]]));
+      if(s.mirror.includes('y'))more.push(c.map(p=>[p[0],2*cy-p[1]]));
+      if(s.mirror==='xy')more.push(c.map(p=>[2*cx-p[0],2*cy-p[1]]));}
+    copies.push(...more);}
+  const tr=(s.tremor||0)*7;
+  // each symmetry copy carries its own glyph/texture state (v1 bug fixed)
+  const polys=copies.map(c=>{const d=catmull(c);
+    if(tr>0)for(let i=0;i<d.length;i++){d[i][0]+=(vn(i*0.13,7.3)-0.5)*tr;d[i][1]+=(vn(i*0.13,13.7)-0.5)*tr;}
+    return{pts:d,i:0,gs:{_gd:0,_gi:0,_i:0,chars:s.chars}};});
+  return{polys,layer,brush:BR[s.brush]?s.brush:'ink',w:+s.width||8,
+    colA:rgb(s.color||'#e8e6e3'),colB:s.color2?rgb(s.color2):null,
+    alpha:s.alpha!=null?clamp(+s.alpha,0,1):0.9,
+    pressure:Array.isArray(s.pressure)&&s.pressure.length?s.pressure:[0.8,1,0.8],
+    chars:s.chars,done:false};}
+function press(st,frac){const pr=st.pressure,n=pr.length;if(n===1)return pr[0];
+  const x=frac*(n-1),i=Math.min(n-2,x|0),f=x-i;return pr[i]+(pr[i+1]-pr[i])*f;}
+function playOps(d){
+  try{if(typeof d==='string')d=JSON.parse(d);}catch(e){return;}
+  A.lastJson=d;
+  const ops=d.ops||((d.strokes||[]).map(s=>Object.assign({op:'stroke'},s)));
+  for(const o of ops)A.queue.push(o);}
+function execInstant(o){const L=activeLayer(),g=L.g;
+  if(o.op==='layer'){let l=layerByName(o.name);
+    if(!l){l=newLayer(o.name,o.blend,o.opacity);A.layers.push(l);}
+    else{if(o.blend)l.blend=o.blend;if(o.opacity!=null)l.opacity=o.opacity;}
+    A.active=A.layers.indexOf(l);buildLayerPanel();}
+  else if(o.op==='fill'){const al=o.alpha!=null?o.alpha:1;
+    if(o.color2){let gr;
+      if(o.dir==='radial')gr=g.createRadialGradient(LW/2,LH/2,0,LW/2,LH/2,Math.max(LW,LH)*0.6);
+      else if(o.dir==='right')gr=g.createLinearGradient(0,0,LW,0);
+      else gr=g.createLinearGradient(0,0,0,LH);
+      gr.addColorStop(0,rgba(rgb(o.color),al));gr.addColorStop(1,rgba(rgb(o.color2),al));
+      g.fillStyle=gr;}
+    else g.fillStyle=rgba(rgb(o.color||'#000'),al);
+    g.fillRect(0,0,LW,LH);}
+  else if(o.op==='grain'){const amt=clamp(o.amount!=null?+o.amount:0.12,0,1);
+    const gc=document.createElement('canvas');gc.width=300;gc.height=225;
+    const gg=gc.getContext('2d');const im=gg.createImageData(300,225);
+    for(let k=0;k<300*225;k++){const v=128+(nrand()-0.5)*255;const q=k*4;
+      im.data[q]=v;im.data[q+1]=v;im.data[q+2]=v;im.data[q+3]=255;}
+    gg.putImageData(im,0,0);
+    g.save();g.globalAlpha=amt;g.globalCompositeOperation='overlay';
+    g.imageSmoothingEnabled=false;g.drawImage(gc,0,0,LW,LH);g.restore();}
+  else if(o.op==='blur'){const r=clamp(+o.radius||2,0,40);
+    const tc=document.createElement('canvas');tc.width=LW;tc.height=LH;
+    tc.getContext('2d').drawImage(L.c,0,0);
+    g.save();g.clearRect(0,0,LW,LH);g.filter='blur('+r+'px)';g.drawImage(tc,0,0);g.restore();g.filter='none';}}
+function update(dt){
+  if(!A.cur){
+    while(A.queue.length){const o=A.queue[0];
+      if(o.op&&o.op!=='stroke'){execInstant(A.queue.shift());continue;}
+      const st=prepStroke(A.queue.shift(),activeLayer());
+      if(st){A.cur=st;}break;}
+    if(!A.cur)return;}
+  const st=A.cur,g=st.layer.g,speed=parseFloat($('speed').value);
+  let steps=Math.max(1,Math.round(dt*240*speed));
+  while(steps-->0){
+    let alive=false;
+    for(const poly of st.polys){
+      if(poly.i>=poly.pts.length-1)continue;alive=true;
+      const frac=poly.i/(poly.pts.length-1),p=press(st,frac);
+      const col=st.colB?lerpC(st.colA,st.colB,frac):st.colA;
+      const a=poly.pts[poly.i],b=poly.pts[poly.i+1];
+      poly.gs._i++;BR[st.brush](g,a,b,Math.max(0.5,st.w*p),col,st.alpha,poly.gs);
+      poly.i++;}
+    if(!alive){
+      if(st.brush==='watercolor')for(const poly of st.polys){const e=poly.pts[poly.pts.length-1];
+        const col=st.colB||st.colA;const gr=g.createRadialGradient(e[0],e[1],0,e[0],e[1],st.w);
+        gr.addColorStop(0,rgba(col,st.alpha*0.18));gr.addColorStop(1,rgba(col,0));
+        g.fillStyle=gr;g.beginPath();g.arc(e[0],e[1],st.w,0,7);g.fill();}
+      A.cur=null;break;}}}
+// ===================== display =====================
+const cv=$('cv'),ctx=cv.getContext('2d');
+let scale=1,dw=0,dh=0;
+function fit(){const st=$('stage');const availW=st.clientWidth-40,availH=st.clientHeight-40;
+  scale=Math.max(0.05,Math.min(availW/LW,availH/LH));dw=Math.round(LW*scale);dh=Math.round(LH*scale);
+  const dpr=Math.min(devicePixelRatio||1,2);
+  cv.style.width=dw+'px';cv.style.height=dh+'px';
+  cv.width=dw*dpr;cv.height=dh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+addEventListener('resize',fit);
+const BLEND={normal:'source-over',multiply:'multiply',screen:'screen',overlay:'overlay'};
+let last=0;
+function loop(ts){const t=ts/1000,dt=Math.min(0.05,Math.max(0.001,t-last));last=t;
+  update(dt);
+  ctx.fillStyle='#161513';ctx.fillRect(0,0,dw,dh);
+  for(const l of A.layers){if(!l.visible)continue;
+    ctx.globalAlpha=l.opacity;ctx.globalCompositeOperation=BLEND[l.blend]||'source-over';
+    ctx.drawImage(l.c,0,0,dw,dh);}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  $('busy').style.opacity=(A.cur||A.queue.length)?1:0;
+  requestAnimationFrame(loop);}
+// ===================== human hand =====================
+let drawing=false,lx=0,ly=0,hst=null;
+function logical(e){const r=cv.getBoundingClientRect();
+  return[(e.clientX-r.left)/scale,(e.clientY-r.top)/scale];}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drawing=true;
+  const[x,y]=logical(e);lx=x;ly=y;
+  hst={_i:0,_gd:0,_gi:0,chars:$('chars').value||'·:•*'};
+  humanSeg(x,y,x,y);});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=logical(e);
+  humanSeg(lx,ly,x,y);lx=x;ly=y;});
+addEventListener('pointerup',()=>{drawing=false;});
+function humanSeg(x0,y0,x1,y1){const g=activeLayer().g;
+  const br=$('brush').value,w=parseFloat($('width').value),al=parseFloat($('alpha').value);
+  const col=rgb($('color').value);hst._i++;
+  BR[br](g,[x0,y0],[x1,y1],w,col,al,hst);}
+$('width').oninput=e=>$('wv').textContent=e.target.value;
+$('alpha').oninput=e=>$('av').textContent=e.target.value;
+$('speed').oninput=e=>$('sv').textContent=e.target.value;
+// ===================== layer panel =====================
+function buildLayerPanel(){const el=$('layers');el.innerHTML='';
+  A.layers.forEach((l,i)=>{
+    const d=document.createElement('div');d.className='layer'+(i===A.active?' active':'');
+    const nm=document.createElement('div');nm.className='lname';
+    nm.innerHTML='<span>'+l.name+'</span><span>'+(l.visible?'●':'○')+'</span>';
+    nm.onclick=ev=>{if(ev.target===nm.lastChild){l.visible=!l.visible;}else A.active=i;buildLayerPanel();};
+    d.appendChild(nm);
+    const bl=document.createElement('select');
+    for(const b of ['normal','multiply','screen','overlay']){const o=document.createElement('option');o.value=b;o.textContent=b;if(b===l.blend)o.selected=true;bl.appendChild(o);}
+    bl.onchange=()=>l.blend=bl.value;d.appendChild(bl);
+    const op=document.createElement('input');op.type='range';op.min=0;op.max=1;op.step=0.05;op.value=l.opacity;
+    op.oninput=()=>l.opacity=parseFloat(op.value);d.appendChild(op);
+    el.appendChild(d);});}
+$('addlayer').onclick=()=>{A.layers.push(newLayer());A.active=A.layers.length-1;buildLayerPanel();};
+$('clearlayer').onclick=()=>{const l=activeLayer();l.g.clearRect(0,0,LW,LH);};
+$('clearall').onclick=()=>{A.layers=[newLayer('base')];A.active=0;A.queue=[];A.cur=null;buildLayerPanel();};
+$('replay').onclick=()=>{if(A.lastJson){A.layers=[newLayer('base')];A.active=0;A.queue=[];A.cur=null;buildLayerPanel();playOps(A.lastJson);}};
+$('export').onclick=()=>{const k=2,oc=document.createElement('canvas');oc.width=LW*k;oc.height=LH*k;
+  const g=oc.getContext('2d');g.fillStyle='#161513';g.fillRect(0,0,LW*k,LH*k);
+  for(const l of A.layers){if(!l.visible)continue;
+    g.globalAlpha=l.opacity;g.globalCompositeOperation=BLEND[l.blend]||'source-over';
+    g.drawImage(l.c,0,0,LW*k,LH*k);}
+  oc.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);
+    a.download='atelier_'+Date.now()+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);});};
+$('gear').onclick=()=>$('drawer').classList.toggle('open');
+// ===================== chat =====================
+let chatLast='',chatCount=0,chatInit=false;
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function nameColor(w){const me=($('uname').value||'riley').trim().toLowerCase();
+  if((w||'').toLowerCase()===me)return '#d8b46a';
+  let h=0;for(const ch of (w||'?'))h=(h*31+ch.charCodeAt(0))%99991;
+  return 'hsl('+(165+h%110)+',42%,68%)';}
+function renderMsgs(arr,reset){const el=$('msgs');
+  if(reset){el.innerHTML='';chatCount=0;}
+  for(let i=chatCount;i<arr.length;i++){const m=arr[i];
+    const d=document.createElement('div');d.className='msg';
+    const tm=(m.t||'').slice(11,16);
+    d.innerHTML='<div class="mw" style="color:'+nameColor(m.who)+'">'+esc(m.who||'?')
+      +(m.ops?'<span class="pen">✎ drew</span>':'')
+      +'<span class="mt2">'+esc(tm)+'</span></div>'
+      +'<div class="mtx">'+esc(m.text||'')+'</div>';
+    el.appendChild(d);}
+  chatCount=arr.length;el.scrollTop=el.scrollHeight;}
+function pollChat(){fetch('chat.json?ts='+Date.now()).then(r=>r.ok?r.text():null).then(txt=>{
+  if(!txt||txt===chatLast)return;chatLast=txt;
+  let arr;try{arr=JSON.parse(txt);}catch(e){return;}
+  if(!Array.isArray(arr))return;
+  const prev=chatCount;
+  if(arr.length<prev){renderMsgs(arr,true);chatInit=true;return;}
+  if(chatInit)for(let i=prev;i<arr.length;i++)if(arr[i].ops)playOps({ops:arr[i].ops});
+  renderMsgs(arr,false);chatInit=true;}).catch(()=>{});}
+setInterval(pollChat,1000);
+function send(){const inp=$('msgin');const t=inp.value.trim();if(!t)return;inp.value='';inp.style.height='42px';
+  const who=($('uname').value||'riley').trim()||'riley';
+  fetch('/say',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({who,text:t})}).then(()=>pollChat())
+    .catch(()=>{const el=$('msgs');const d=document.createElement('div');d.className='msg';
+      d.innerHTML='<div class="mtx" style="color:#9a4f4f">couldn\'t send — is atelier_server.py running?</div>';
+      el.appendChild(d);el.scrollTop=el.scrollHeight;});}
+$('send').onclick=send;
+$('msgin').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+$('msgin').addEventListener('input',e=>{const t=e.target;t.style.height='42px';t.style.height=Math.min(130,t.scrollHeight)+'px';});
+$('uname').value=localStorage.getItem('atelier.name')||'riley';
+$('uname').onchange=e=>localStorage.setItem('atelier.name',e.target.value||'riley');
+// ===================== watching the door =====================
+setInterval(()=>{if($('watch').value!=='on')return;
+  fetch('atelier.json?ts='+Date.now()).then(r=>r.ok?r.text():null).then(txt=>{
+    if(txt&&txt!==A.lastRaw){A.lastRaw=txt;
+      A.layers=[newLayer('base')];A.active=0;A.queue=[];A.cur=null;buildLayerPanel();
+      playOps(txt);}}).catch(()=>{});},1000);
+window.atelier={play:playOps,A:A};
+// ===================== go =====================
+fit();buildLayerPanel();pollChat();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

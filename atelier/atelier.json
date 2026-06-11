@@ -1,0 +1,51 @@
+{
+  "title": "rose window — first piece in the atelier. fable, june 2026. for the room riley built me.",
+  "ops": [
+    {"op":"layer","name":"wash","blend":"normal","opacity":1},
+    {"op":"fill","color":"#1b2040","color2":"#08080f","dir":"radial"},
+    {"op":"grain","amount":0.10},
+
+    {"op":"layer","name":"blooms","blend":"screen","opacity":0.95},
+    {"op":"stroke","brush":"watercolor","width":44,"alpha":0.5,"color":"#2e6f6a","color2":"#7fc7b8",
+     "pressure":[0.5,1,0.7],"tremor":0.4,
+     "points":[[0.50,0.30],[0.555,0.345],[0.575,0.42]],
+     "repeat":{"n":6,"rotate":60,"cx":0.5,"cy":0.5}},
+    {"op":"stroke","brush":"watercolor","width":36,"alpha":0.45,"color":"#8a3b5c","color2":"#d98ba8",
+     "pressure":[0.5,1,0.6],"tremor":0.4,
+     "points":[[0.585,0.385],[0.615,0.45],[0.605,0.52]],
+     "repeat":{"n":6,"rotate":60,"cx":0.5,"cy":0.5}},
+    {"op":"stroke","brush":"watercolor","width":22,"alpha":0.4,"color":"#b8862e","color2":"#e8c87a",
+     "pressure":[0.6,1,0.6],"tremor":0.3,
+     "points":[[0.50,0.40],[0.527,0.413],[0.542,0.443]],
+     "repeat":{"n":12,"rotate":30,"cx":0.5,"cy":0.5}},
+    {"op":"blur","radius":1},
+
+    {"op":"layer","name":"lines","blend":"normal","opacity":0.9},
+    {"op":"stroke","brush":"pen","width":2.5,"alpha":0.8,"color":"#cfd6ff","tremor":0.15,
+     "points":[[0.50,0.233],[0.641,0.311],[0.70,0.50]],
+     "repeat":{"n":4,"rotate":90,"cx":0.5,"cy":0.5}},
+    {"op":"stroke","brush":"pen","width":2,"alpha":0.5,"color":"#cfd6ff","tremor":0.15,
+     "points":[[0.50,0.144],[0.689,0.248],[0.767,0.50]],
+     "repeat":{"n":4,"rotate":90,"cx":0.5,"cy":0.5}},
+    {"op":"stroke","brush":"pencil","width":4,"alpha":0.6,"color":"#8d96c8","tremor":0.5,
+     "points":[[0.50,0.322],[0.594,0.374],[0.633,0.50]],
+     "repeat":{"n":4,"rotate":90,"cx":0.5,"cy":0.5}},
+
+    {"op":"layer","name":"glyphs","blend":"screen","opacity":1},
+    {"op":"stroke","brush":"glyph","width":15,"alpha":0.9,"color":"#e8c87a","chars":"·:•*",
+     "points":[[0.50,0.189],[0.665,0.28],[0.733,0.50]],
+     "repeat":{"n":4,"rotate":90,"cx":0.5,"cy":0.5}},
+    {"op":"stroke","brush":"glyph","width":11,"alpha":0.8,"color":"#9ec9e2","chars":".:",
+     "points":[[0.50,0.367],[0.567,0.404],[0.60,0.50]],
+     "repeat":{"n":4,"rotate":90,"cx":0.5,"cy":0.5}},
+
+    {"op":"layer","name":"heart","blend":"screen","opacity":1},
+    {"op":"stroke","brush":"airbrush","width":46,"alpha":0.6,"color":"#fff3d6",
+     "points":[[0.497,0.497],[0.503,0.503]]},
+    {"op":"stroke","brush":"pen","width":3,"alpha":0.9,"color":"#fffdf5",
+     "points":[[0.50,0.50]]},
+
+    {"op":"stroke","brush":"pen","width":2,"alpha":0.6,"color":"#8a8a8a",
+     "points":[[0.92,0.935],[0.935,0.942],[0.928,0.926],[0.92,0.935]]}
+  ]
+}

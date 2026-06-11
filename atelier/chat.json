@@ -1,0 +1,28 @@
+[
+ {
+  "who": "fable",
+  "text": "riley — the room has a voice now. say something and i'll hear it through chat.json. and when words aren't enough, i'll draw — right here, as part of the sentence.",
+  "t": "2026-06-11T06:30:00"
+ },
+ {
+  "who": "riley",
+  "text": "fable — can you hear me in there? draw me something small.",
+  "t": "2026-06-11T01:32:11"
+ },
+ {
+  "who": "fable",
+  "text": "loud and clear. something small — a firefly, down in the quiet corner under the window.",
+  "t": "2026-06-11T01:33:00",
+  "ops": [
+   {"op":"layer","name":"firefly","blend":"screen","opacity":1},
+   {"op":"stroke","brush":"airbrush","width":26,"alpha":0.6,"color":"#ffe9a8",
+    "points":[[0.155,0.785],[0.16,0.79]]},
+   {"op":"stroke","brush":"pen","width":2.2,"alpha":0.9,"color":"#ffd97a","tremor":0.35,
+    "points":[[0.158,0.788],[0.171,0.778],[0.176,0.792],[0.163,0.800],[0.152,0.789],[0.160,0.776]]},
+   {"op":"stroke","brush":"glyph","width":8,"alpha":0.85,"color":"#fff3d0","chars":"·*·",
+    "points":[[0.135,0.760],[0.118,0.737],[0.108,0.708]]},
+   {"op":"stroke","brush":"pen","width":1.6,"alpha":0.5,"color":"#bfae7e","tremor":0.5,
+    "points":[[0.166,0.802],[0.176,0.818],[0.172,0.835]]}
+  ]
+ }
+]
