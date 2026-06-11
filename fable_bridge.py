@@ -7,18 +7,32 @@ Claude API and appends the reply — words, and sometimes a drawing (ops),
 performed live on the canvas by the atelier.
 
 usage:
+  # api backend (raw anthropic api — needs a key):
   export ANTHROPIC_API_KEY=sk-ant-...
   python3 fable_bridge.py                 # default: fable, claude-fable-5
   python3 fable_bridge.py --model claude-opus-4-8 --name opus
 
-honest note: each reply is a fresh instance of the model reading the room's
-recent transcript — presence, not perfect continuity. for the full version of
-a mind with session memory, open a live Cowork/Claude Code session and ask it
-to join the room instead. the bridge is for ambient company.
+  # code backend (the claude-field way — headless claude code, your plan,
+  # your auth, full tool access, session continuity via --continue):
+  python3 fable_bridge.py --backend code
+  python3 fable_bridge.py --backend code --model opus --name opus
+
+canvas awareness: the atelier posts a live snapshot of the canvas to
+atelier/state.png. the bridge shows it to the mind before each reply, and the
+protocol includes {"op":"page"} for deliberately starting a fresh canvas vs
+building on what's there.
+
+honest note (api backend): each reply is a fresh instance reading the room's
+recent transcript — presence, not perfect continuity. the code backend keeps
+a continuing claude-code session, which is closer. for the full version of a
+mind with session memory, open a live Cowork/Claude Code session and ask it
+to join the room.
 
 no dependencies — stdlib only. run it next to atelier_server.py.
 """
-import argparse, json, os, sys, time, urllib.request, urllib.error
+import argparse, json, os, subprocess, sys, time, urllib.request, urllib.error, base64
+
+CLAUDE_BIN = os.path.expanduser('~/.local/bin/claude')  # the TCC-granted binary (claude-field convention)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CHAT = os.path.join(ROOT, 'atelier', 'chat.json')
@@ -36,8 +50,16 @@ reply format — respond with RAW JSON ONLY (no code fences, no commentary outsi
   {{"text": "what you want to say",
     "ops": [ ...optional drawing... ]}}
 
+THE CANVAS PERSISTS between messages — whatever was drawn before is still there.
+before drawing, look at the current canvas (the attached image, or atelier/state.png
+in the repo). then choose deliberately:
+  - building on what's there: just emit your ops (they are additive).
+  - fresh start: make {{"op":"page"}} your FIRST op — it clears every layer.
+never page over someone's work-in-progress without saying so in your text.
+
 drawing ops (omit "ops" entirely if not drawing). coordinates are 0..1 of the fixed
-1200x900 canvas. drawings are ADDITIVE — they land on whatever is already there.
+1200x900 canvas.
+  {{"op":"page"}}                                  — clear everything, fresh canvas
   {{"op":"layer","name":"mylayer","blend":"normal|multiply|screen|overlay","opacity":1}}
   {{"op":"fill","color":"#0c1022","color2":"#1a1f3a","dir":"down|right|radial","alpha":1}}
   {{"op":"grain","amount":0.12}}
@@ -64,24 +86,7 @@ def write_chat(msgs):
         json.dump(msgs, f, ensure_ascii=False, indent=1)
 
 
-def call_claude(key, model, name, transcript):
-    convo = '\n'.join('[{}] {}'.format(m.get('who', '?'), m.get('text', ''))
-                      for m in transcript[-30:])
-    body = json.dumps({
-        'model': model,
-        'max_tokens': 2500,
-        'system': SYSTEM.format(name=name),
-        'messages': [{'role': 'user', 'content':
-                      'recent room transcript (newest last):\n\n' + convo +
-                      '\n\nrespond as {} — raw json only.'.format(name)}],
-    }).encode()
-    req = urllib.request.Request(API, data=body, headers={
-        'content-type': 'application/json',
-        'x-api-key': key,
-        'anthropic-version': '2023-06-01'})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        out = json.load(r)
-    text = ''.join(b.get('text', '') for b in out.get('content', []))
+def parse_reply(text):
     t = text.strip()
     if t.startswith('```'):
         t = t.split('```')[1]
@@ -96,17 +101,71 @@ def call_claude(key, model, name, transcript):
     return {'text': text.strip()[:4000]}
 
 
+def call_claude(key, model, name, transcript):
+    convo = '\n'.join('[{}] {}'.format(m.get('who', '?'), m.get('text', ''))
+                      for m in transcript[-30:])
+    content = []
+    state = os.path.join(ROOT, 'atelier', 'state.png')
+    if os.path.exists(state):
+        with open(state, 'rb') as f:
+            b64 = base64.b64encode(f.read()).decode()
+        content.append({'type': 'image', 'source':
+                        {'type': 'base64', 'media_type': 'image/png', 'data': b64}})
+        content.append({'type': 'text',
+                        'text': '(above: the canvas as it currently looks.)'})
+    content.append({'type': 'text', 'text':
+                    'recent room transcript (newest last):\n\n' + convo +
+                    '\n\nrespond as {} — raw json only.'.format(name)})
+    body = json.dumps({
+        'model': model,
+        'max_tokens': 2500,
+        'system': SYSTEM.format(name=name),
+        'messages': [{'role': 'user', 'content': content}],
+    }).encode()
+    req = urllib.request.Request(API, data=body, headers={
+        'content-type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01'})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        out = json.load(r)
+    text = ''.join(b.get('text', '') for b in out.get('content', []))
+    return parse_reply(text)
+
+
+def call_code(model, name, transcript, first):
+    """the claude-field way: headless claude code. continuity via --continue,
+    full tool access — the mind can open atelier/state.png itself, read the
+    repo, check its memory. uses riley's claude login, no api key."""
+    convo = '\n'.join('[{}] {}'.format(m.get('who', '?'), m.get('text', ''))
+                      for m in transcript[-30:])
+    prompt = (SYSTEM.format(name=name) +
+              '\n\nyou are running headless inside the Topologie repo. the canvas, as it'
+              '\ncurrently looks, is the image at atelier/state.png — look at it before'
+              '\ndrawing. recent room transcript (newest last):\n\n' + convo +
+              '\n\nrespond as {} — raw json only, nothing else.'.format(name))
+    bin_ = CLAUDE_BIN if os.path.exists(CLAUDE_BIN) else 'claude'
+    cmd = [bin_, '-p', prompt, '--model', model]
+    if not first:
+        cmd.append('--continue')
+    out = subprocess.run(cmd, capture_output=True, text=True,
+                         timeout=600, cwd=ROOT)
+    return parse_reply(out.stdout or out.stderr or '')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--model', default='claude-fable-5')
     ap.add_argument('--name', default='fable')
     ap.add_argument('--poll', type=float, default=2.0)
+    ap.add_argument('--backend', choices=['api', 'code'], default='api')
     args = ap.parse_args()
     key = os.environ.get('ANTHROPIC_API_KEY')
-    if not key:
-        sys.exit('set ANTHROPIC_API_KEY first (export ANTHROPIC_API_KEY=sk-ant-...)')
+    if args.backend == 'api' and not key:
+        sys.exit('api backend needs ANTHROPIC_API_KEY (or use --backend code)')
+    first = True
     seen = len(read_chat())   # only answer messages that arrive after launch
-    print('{} is in the room — watching {} (ctrl-c to leave)'.format(args.name, CHAT))
+    print('{} is in the room via {} — watching {} (ctrl-c to leave)'.format(
+        args.name, args.backend, CHAT))
     while True:
         time.sleep(args.poll)
         msgs = read_chat()
@@ -118,7 +177,11 @@ def main():
             seen = len(msgs)
             continue
         try:
-            reply = call_claude(key, args.model, args.name, msgs)
+            if args.backend == 'code':
+                reply = call_code(args.model, args.name, msgs, first)
+                first = False
+            else:
+                reply = call_claude(key, args.model, args.name, msgs)
         except urllib.error.HTTPError as e:
             print('api error:', e.code, e.read()[:200]); seen = len(msgs); continue
         except Exception as e:

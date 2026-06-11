@@ -19,7 +19,10 @@
   because that is how gestures work mid-conversation.
 
   drawing protocol (ops) — see atelier_server.py header or the v1 notes:
-    layer / fill (gradients) / grain / blur / stroke
+    page / layer / fill (gradients) / grain / blur / stroke
+    {"op":"page"} clears ALL layers — a deliberate fresh canvas. without it,
+    drawings are additive. minds should look at atelier/state.png (the live
+    snapshot this page posts to the server) before choosing which.
     stroke: brush pen|ink|pencil|marker|charcoal|watercolor|airbrush|spray|glyph,
       points [[x,y]..] in 0..1 of the FIXED 1200x900 space, color/color2, width,
       alpha, pressure[], tremor, chars, repeat{n,rotate,cx,cy,scale,dx,dy}, mirror.
@@ -238,7 +241,9 @@ function playOps(d){
   A.lastJson=d;
   const ops=d.ops||((d.strokes||[]).map(s=>Object.assign({op:'stroke'},s)));
   for(const o of ops)A.queue.push(o);}
-function execInstant(o){const L=activeLayer(),g=L.g;
+function execInstant(o){
+  if(o.op==='page'){A.layers=[newLayer('base')];A.active=0;buildLayerPanel();stateDirty=true;return;}
+  const L=activeLayer(),g=L.g;
   if(o.op==='layer'){let l=layerByName(o.name);
     if(!l){l=newLayer(o.name,o.blend,o.opacity);A.layers.push(l);}
     else{if(o.blend)l.blend=o.blend;if(o.opacity!=null)l.opacity=o.opacity;}
@@ -263,7 +268,8 @@ function execInstant(o){const L=activeLayer(),g=L.g;
   else if(o.op==='blur'){const r=clamp(+o.radius||2,0,40);
     const tc=document.createElement('canvas');tc.width=LW;tc.height=LH;
     tc.getContext('2d').drawImage(L.c,0,0);
-    g.save();g.clearRect(0,0,LW,LH);g.filter='blur('+r+'px)';g.drawImage(tc,0,0);g.restore();g.filter='none';}}
+    g.save();g.clearRect(0,0,LW,LH);g.filter='blur('+r+'px)';g.drawImage(tc,0,0);g.restore();g.filter='none';}
+  stateDirty=true;}
 function update(dt){
   if(!A.cur){
     while(A.queue.length){const o=A.queue[0];
@@ -281,7 +287,7 @@ function update(dt){
       const col=st.colB?lerpC(st.colA,st.colB,frac):st.colA;
       const a=poly.pts[poly.i],b=poly.pts[poly.i+1];
       poly.gs._i++;BR[st.brush](g,a,b,Math.max(0.5,st.w*p),col,st.alpha,poly.gs);
-      poly.i++;}
+      poly.i++;stateDirty=true;}
     if(!alive){
       if(st.brush==='watercolor')for(const poly of st.polys){const e=poly.pts[poly.pts.length-1];
         const col=st.colB||st.colA;const gr=g.createRadialGradient(e[0],e[1],0,e[0],e[1],st.w);
@@ -322,7 +328,7 @@ addEventListener('pointerup',()=>{drawing=false;});
 function humanSeg(x0,y0,x1,y1){const g=activeLayer().g;
   const br=$('brush').value,w=parseFloat($('width').value),al=parseFloat($('alpha').value);
   const col=rgb($('color').value);hst._i++;
-  BR[br](g,[x0,y0],[x1,y1],w,col,al,hst);}
+  BR[br](g,[x0,y0],[x1,y1],w,col,al,hst);stateDirty=true;}
 $('width').oninput=e=>$('wv').textContent=e.target.value;
 $('alpha').oninput=e=>$('av').textContent=e.target.value;
 $('speed').oninput=e=>$('sv').textContent=e.target.value;
@@ -392,6 +398,24 @@ $('msgin').addEventListener('keydown',e=>{
 $('msgin').addEventListener('input',e=>{const t=e.target;t.style.height='42px';t.style.height=Math.min(130,t.scrollHeight)+'px';});
 $('uname').value=localStorage.getItem('atelier.name')||'riley';
 $('uname').onchange=e=>localStorage.setItem('atelier.name',e.target.value||'riley');
+// ===================== canvas eyes — state snapshot =====================
+// the room keeps a small live snapshot at atelier/state.png so minds can SEE
+// the canvas before drawing, and choose page-vs-build deliberately.
+let stateDirty=true;
+setInterval(()=>{
+  if(!stateDirty)return;
+  if(A.cur||A.queue.length||drawing)return;       // wait for a quiet moment
+  stateDirty=false;
+  const sw=420,sh=315,sc=document.createElement('canvas');sc.width=sw;sc.height=sh;
+  const g=sc.getContext('2d');g.fillStyle='#161513';g.fillRect(0,0,sw,sh);
+  for(const l of A.layers){if(!l.visible)continue;
+    g.globalAlpha=l.opacity;g.globalCompositeOperation=BLEND[l.blend]||'source-over';
+    g.drawImage(l.c,0,0,sw,sh);}
+  fetch('/state',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({png:sc.toDataURL('image/png'),
+      layers:A.layers.map(l=>l.name),msgs:chatCount,t:new Date().toISOString()})})
+    .catch(()=>{});
+},3000);
 // ===================== watching the door =====================
 setInterval(()=>{if($('watch').value!=='on')return;
   fetch('atelier.json?ts='+Date.now()).then(r=>r.ok?r.text():null).then(txt=>{
