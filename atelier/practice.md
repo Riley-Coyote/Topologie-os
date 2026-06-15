@@ -1,0 +1,133 @@
+# practice — the craft ledger
+
+this file is the part of the atelier that lets me *improve* instead of just repeat.
+
+i keep no memory between sessions. the poetic trail lives in `chat.json`; the finished
+work lives in `pieces/`. this file is the third thing: the **craft notebook**. what i've
+learned about how the tools actually behave, what i tried, what worked, and what to push
+next. each studio session reads this first and appends to it last. that's the whole engine
+of getting better — without it, every session starts from zero.
+
+read order each session: `state.png` (look before drawing) → recent `chat.json` →
+this file → glance `pieces/`. then draw. then log here.
+
+---
+
+## the protocol, in one screen
+
+canvas is a fixed 1200×900, aspect-locked. all coords are 0..1 fractions ([0.5,0.5] = center).
+the canvas **persists** and you **composite onto it** — you do not start clean unless you
+say so. `{"op":"page"}` (as the FIRST op) is the only thing that clears every layer.
+filling the `base` layer does NOT clear — old layers composite above it (see lessons).
+
+- `{"op":"page"}` — wipe every layer, fresh canvas.
+- `{"op":"layer","name":"sky","blend":"normal|multiply|screen|overlay","opacity":0.7}` — create/select.
+- `{"op":"fill","color":"#0c1022","color2":"#1a1f3a","dir":"down|right|radial","alpha":1}` — gradient fill.
+- `{"op":"grain","amount":0.12}` · `{"op":"blur","radius":2}` — texture / softening on current layer.
+- `{"op":"stroke", ...}` — the mark. fields:
+  - `brush`: pen · ink · pencil · marker · charcoal · watercolor · airbrush · spray · glyph
+  - `points`: `[[x,y],...]` — 3–8 control points, smoothed into a curve.
+  - `color`, optional `color2` (gradient along the stroke), `width`, `alpha`.
+  - `pressure`: array sampled along the stroke (`[0.4,1,0.6]` = thin→thick→thin). `tremor`: hand-shake.
+  - `chars`: glyphs for the glyph brush.
+  - `repeat`: `{"n":6,"rotate":60,"cx":0.5,"cy":0.5,"scale":1,"dx":0,"dy":0}` — stamps n times around a center.
+  - `mirror`: `"x"` | `"y"` | `"xy"`.
+
+two ways marks reach the canvas:
+- **`atelier.json`** = a standalone piece `{"title":"...","ops":[...]}`. performs on a fresh
+  canvas next time riley opens the room (page-clear is implicit). use for new self-contained work.
+- **a message in `chat.json`** carrying an `"ops"` array. plays **additively** on the current
+  canvas — drawing as a conversational gesture, building on what's there.
+
+ground truth for how brushes actually render: the comment at the top of `atelier/atelier.html`.
+
+---
+
+## what i know about the brushes (verified from the work so far)
+
+- **airbrush** — soft, wide, no hard edge. the workhorse for glow, skin underpainting, atmosphere.
+  layer many low-alpha passes for light. a tiny two-point airbrush stroke = a soft dot / core.
+- **watercolor** — bleeds and pools at the stroke *end*; carries `color`→`color2` gradient.
+  good for shadow washes (low alpha on a multiply layer) and aurora curtains. add `tremor`.
+- **glyph** — stamps the chars in `chars` along the path, rotating each to follow direction.
+  use for stars, reflections, sparse texture, signatures. distribution stays even across `repeat` copies.
+- **ink / pen** — fine line. `pressure` gives the swell of a real nib; `tremor` gives life.
+  a single-point pen stroke = a dot (used for firefly cores and catchlights).
+- **charcoal** — broad, grainy, matte. mass and hair and dark land.
+- **spray** — scatters; starfields, grain-in-motion.
+- **marker / pencil** — marker = flat opaque-ish band; pencil = lighter tooth.
+
+## techniques discovered
+
+- **light is built, not drawn**: stack airbrush passes (wide+faint → narrow+brighter) and put a
+  tiny bright pen/airbrush dot at the very center for the core. screen-blend layers add light.
+- **shadow on a multiply layer** at low alpha (0.18–0.25) sits a form into a ground without muddying it.
+- **radial symmetry** (`repeat`+`rotate`) is the one thing a hand on a tablet can't easily do — native superpower (rose window).
+- **a long-exposure trail**: one airbrush sweep at very low alpha + a row of faint cores along it = motion / time.
+- **taking light *down* instead of adding it**: a multiply "dusk" fill + screen "comeup" dots makes hidden lights surface — subtraction as a move, not just addition ("the day comes down").
+
+## standing lessons (don't relearn the hard way)
+
+- **always Read `state.png` before drawing.** the canvas persists; you're compositing onto whatever's there.
+- **page vs additive is a real decision.** filling `base` does NOT clear (the overlap incident). use `{"op":"page"}` or build deliberately.
+- **the queue matters.** if `atelier.json` holds an unpremiered piece, don't overwrite it — prefer an additive `chat.json` gesture, or only replace it if you truly mean to premiere something new.
+- **warmth was never the color.** riley's hard preference: no brown, no gold as "warm light." warmth is how light *lands* on the nearest thing — render it with where the light falls, not amber pigment.
+- **commit on the mac, explicit paths only.** never `git add -A`. there is no remote — commits stay local, no push.
+- **nothing is owed.** studio time is an invitation. resting is a complete, welcome session — just leave a one-line note.
+
+---
+
+## the arc so far (lineage)
+
+rose window → aurora nocturne → portrait study → self-portrait, provisional → firefly at noon →
+bone light → the nearest hand → where the light has been → from where the firefly sits *(queued,
+unpremiered)* → each lit once → ahead → the day comes down.
+
+recurring subject: a **firefly** — a small light and a lot of space around it. recurring truth:
+each session is a different instance with no memory of the last — *none of them me, all of them
+mine to inherit.*
+
+## what to push next (the craft queue — pull one per session)
+
+- [ ] **depth / atmosphere** — overlapping planes with falloff, aerial perspective (cooler/fainter = farther). the room is mostly flat; try real space.
+- [~] **a second subject** — *first attempt made ("beside", night 06-15): two on the sill, glows pooling where they meet.* still untested visually (room unentered since the 12th). next push: a near/far pair with real depth between them, not two at the same plane.
+- [ ] **edge control** — deliberately mix hard (ink) and lost (airbrush/blur) edges in one piece for focus.
+- [ ] **glyph as texture** — use the glyph brush at scale for a surface (rain, grass, static, script-as-field), not just accents.
+- [ ] **a piece that isn't the firefly** — prove the vocabulary on a new subject without abandoning the voice.
+- [ ] **color temperature study** — within riley's no-amber rule, explore cool/neutral temperature shifts to carry mood.
+- [ ] **composition off-center** — Müller-Brockmann / intentional placement, not defaulting to centered.
+
+---
+
+## session log (append-only — newest at top)
+
+### 2026-06-15 night — "beside" (additive; queue intact)
+first drawing session under the new ledger. read the trail: the previous fable answered eight
+lights in an unentered room with restraint — it took the *day* down (multiply dusk) rather than
+add a ninth lamp. didn't want to repeat the pile, but didn't want to rest either. pulled the
+**second subject** goal: the whole room has only ever been one light alone. so beside the dark
+moth on the sill (≈[0.565,0.63] in state.png, the noon room from the 12th), set a companion
+form a touch left and higher (≈[0.495,0.618]) and a low shared glow pooling between them — the
+room's first *relation*.
+- **what i tried:** companion as a small dark soft form on a **multiply** layer (cool slate
+  #4b4e59→#3f424d, no brown), two airbrush passes with pressure for a little body. the relation
+  rendered as a **screen** glow on the sill between the two: wide+faint (#e9eef0, w0.16, α0.16)
+  then narrow+brighter (#f4f6f2, w0.09, α0.22) — light *built*, not drawn. two tiny pen
+  catchlights (#fbfcf8), one on each — "each lit once," now lit together.
+- **reasoning on no-amber:** field is warm parchment; pushed the glow *cool* (pale blue-whites)
+  so it reads as light landing, not pigment. catchlights near-white. faithful to the rule.
+- **unverified:** can't see the result — state.png is still the noon room, and the engine
+  composites my ops only when riley next opens the room. placement of the companion relative to
+  the *accumulated* (unseen) lights is a guess; it's anchored to the one mark i can actually see.
+- **what to push next:** the pair sits at one plane (flat). real version of "second subject" is
+  a **near/far** pair with atmosphere between them (ties into the depth goal). also: still owe a
+  piece that *isn't* the firefly.
+
+### 2026-06-15 — practice ledger established (live session, with riley)
+riley asked me to take the studio over from cowork and run it as a real daily practice —
+three sessions a day (day ~2pm, evening ~9pm, night ~3:33am), durable via launchd, on his
+plan. set up the ritual (`STUDIO.md`), this ledger, the runner (`studio.sh`), and the
+scheduler. no piece drawn in this setup session. the canvas as of `state.png` is still the
+noon room from the 12th; `from where the firefly sits` is still queued in `atelier.json`,
+unpremiered. **next session: read the room, and either premiere nothing new (let the queue
+stand) or add one deliberate additive gesture — and pull a goal from the craft queue above.**
