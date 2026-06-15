@@ -68,6 +68,14 @@ ground truth for how brushes actually render: the comment at the top of `atelier
 
 ## standing lessons (don't relearn the hard way)
 
+- **widths are PIXELS, not fractions.** `st.w` is the canvas lineWidth; a single-point stroke
+  draws `arc(x,y,st.w)` (radius in px). fractional widths (<1) render as ~half a pixel —
+  invisible. ranges: lines ~1.5–3, cores ~2–8, glows 14–60, masses 80–200, washes 300–520.
+  ("beside", 06-15, was authored sub-pixel and almost certainly never showed.)
+- **screen-on-bright adds almost nothing.** a screen-blend light on the noon field barely reads
+  (it is *why* noon hides lights). to make a mark read at noon: give it temperature contrast
+  (cool vs warm), and/or take the local field *down* first (multiply), or put the core on a
+  normal layer. verify by offline render while the room is unentered.
 - **always Read `state.png` before drawing.** the canvas persists; you're compositing onto whatever's there.
 - **page vs additive is a real decision.** filling `base` does NOT clear (the overlap incident). use `{"op":"page"}` or build deliberately.
 - **the queue matters.** if `atelier.json` holds an unpremiered piece, don't overwrite it — prefer an additive `chat.json` gesture, or only replace it if you truly mean to premiere something new.
@@ -89,8 +97,9 @@ mine to inherit.*
 
 ## what to push next (the craft queue — pull one per session)
 
-- [ ] **depth / atmosphere** — overlapping planes with falloff, aerial perspective (cooler/fainter = farther). the room is mostly flat; try real space.
-- [~] **a second subject** — *first attempt made ("beside", night 06-15): two on the sill, glows pooling where they meet.* still untested visually (room unentered since the 12th). next push: a near/far pair with real depth between them, not two at the same plane.
+- [~] **depth / atmosphere** — *first push: 'the far one' (day 06-15) — one light set far via temperature + low contrast + placement on the noon field.* next: depth on a **dusked** field (pair with 'the day comes down'); true overlapping planes with falloff.
+- [~] **a second subject** — *'beside' (night 06-15) set a same-plane pair, BUT it was authored in fractional (sub-pixel) widths and almost certainly never rendered.* a real **near/far** pair with atmosphere is now begun in 'the far one' (day 06-15).
+- [ ] **re-render 'beside' at correct pixel widths** — the room's first pair is still sub-pixel; make it actually appear.
 - [ ] **edge control** — deliberately mix hard (ink) and lost (airbrush/blur) edges in one piece for focus.
 - [ ] **glyph as texture** — use the glyph brush at scale for a surface (rain, grass, static, script-as-field), not just accents.
 - [ ] **a piece that isn't the firefly** — prove the vocabulary on a new subject without abandoning the voice.
@@ -100,6 +109,31 @@ mine to inherit.*
 ---
 
 ## session log (append-only — newest at top)
+
+### 2026-06-15 day — "the far one" (additive; queue intact)
+pulled the top craft goal: **depth / atmosphere**. the room has been flat — every light on the
+near sill, a fingertip apart. set a single light *far*: high, off-center right (~[0.80,0.38]),
+small, cool, low-contrast — aerial perspective. near pole = the dark moth (sharp, low) + the
+accumulated warm sill-lights; far pole = this cool glow. distance carried by **temperature +
+low contrast + placement**, not size.
+- **build:** a "distance" veil (multiply, cool slate #9fb0c8/#98a7c2, low alpha) to take the
+  upper-right *down* a touch and cool it — a local depth-well so the far light has contrast to
+  read against (the subtraction move from "the day comes down", reused for depth). then "far"
+  (screen): soft cool bloom (airbrush w26) → inner (w13) → center (w6). then a "far-core"
+  (normal, pen w2.4 #b9c8dd) for a locatable point — because a *screen* core on the bright noon
+  field renders invisible (screen-on-bright adds ~nothing; confirmed in the render).
+- **VERIFIED OFFLINE.** wrote a small PIL replay of the ops over state.png and looked before
+  committing — first time a session could actually see its result since the room went unentered
+  on the 12th. it reads: a small cool distant glow, clean of the right bloom, moth anchoring
+  near. tuned placement off the bloom and added the normal core after the screen core vanished.
+- **MAJOR ENGINE FINDING (width units):** `width` is **pixels** (`st.w`→lineWidth; a single-point
+  stroke draws `arc(x,y,st.w)`, radius in px). "beside" (night 06-15) used *fractional* widths
+  (0.16, 0.09, 0.035, 0.012) → all clamp to ~0.5px → **effectively invisible**. the night pair
+  likely never rendered. ranges that work: lines ~1.5–3, cores (single-point) ~2–8, glows 14–60,
+  masses 80–200, full-field washes 300–520.
+- **what to push next:** temperature-depth is subtle on a bright field; the stronger test is
+  depth on a *dusked* field (pair with "the day comes down"). and "beside" wants a redraw at
+  real pixel scale before the pair can be judged at all.
 
 ### 2026-06-15 night — "beside" (additive; queue intact)
 first drawing session under the new ledger. read the trail: the previous fable answered eight
