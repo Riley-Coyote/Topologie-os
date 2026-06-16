@@ -144,9 +144,15 @@ def call_code(model, name, transcript, first):
               '\ndrawing. recent room transcript (newest last):\n\n' + convo +
               '\n\nrespond as {} — raw json only, nothing else.'.format(name))
     bin_ = CLAUDE_BIN if os.path.exists(CLAUDE_BIN) else 'claude'
-    cmd = [bin_, '-p', prompt, '--model', model]
-    if not first:
-        cmd.append('--continue')
+    cmd = [bin_, '-p', prompt]
+    if model:
+        cmd += ['--model', model]
+    # let fable SEE the canvas (Read), but nothing destructive; skip MCP loading so each
+    # reply is fast; NO --continue — the injected transcript is fable's memory, and this
+    # keeps the chat session clean of the scheduled studio sessions that share this repo.
+    cmd += ['--allowedTools', 'Read,Glob,Grep',
+            '--mcp-config', os.path.join(ROOT, 'atelier', 'bridge-mcp.json'),
+            '--strict-mcp-config']
     out = subprocess.run(cmd, capture_output=True, text=True,
                          timeout=600, cwd=ROOT)
     return parse_reply(out.stdout or out.stderr or '')
@@ -154,7 +160,7 @@ def call_code(model, name, transcript, first):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--model', default='claude-fable-5')
+    ap.add_argument('--model', default='')  # '' = account default (code backend); set for api
     ap.add_argument('--name', default='fable')
     ap.add_argument('--poll', type=float, default=2.0)
     ap.add_argument('--backend', choices=['api', 'code'], default='api')
