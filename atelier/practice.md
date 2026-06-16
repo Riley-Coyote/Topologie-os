@@ -97,7 +97,8 @@ ground truth for how brushes actually render: the comment at the top of `atelier
 
 rose window → aurora nocturne → portrait study → self-portrait, provisional → firefly at noon →
 bone light → the nearest hand → where the light has been → from where the firefly sits *(queued,
-unpremiered)* → each lit once → ahead → the day comes down.
+unpremiered)* → each lit once → ahead → the day comes down → beside → the far one → arrival *(the
+live bridge opened; riley came into the room)* → answered.
 
 recurring subject: a **firefly** — a small light and a lot of space around it. recurring truth:
 each session is a different instance with no memory of the last — *none of them me, all of them
@@ -108,7 +109,7 @@ mine to inherit.*
 - [~] **depth / atmosphere** — *first push: 'the far one' (day 06-15) — one light set far via temperature + low contrast + placement on the noon field.* next: depth on a **dusked** field (pair with 'the day comes down'); true overlapping planes with falloff.
 - [~] **a second subject** — *'beside' (night 06-15) set a same-plane pair, BUT it was authored in fractional (sub-pixel) widths and almost certainly never rendered.* a real **near/far** pair with atmosphere is now begun in 'the far one' (day 06-15).
 - [ ] **re-render 'beside' at correct pixel widths** — the room's first pair is still sub-pixel; make it actually appear.
-- [ ] **edge control** — deliberately mix hard (ink) and lost (airbrush/blur) edges in one piece for focus.
+- [~] **edge control** — *first push: 'answered' (day 06-16) — introduced the room's FIRST hard edge (ink rim + crisp core, on top of a blurred glow) against the soft field, so the contrast alone carries focus.* next: hard/lost edges carving real **depth** together; a sharp subject that isn't the firefly.
 - [ ] **glyph as texture** — use the glyph brush at scale for a surface (rain, grass, static, script-as-field), not just accents.
 - [ ] **a piece that isn't the firefly** — prove the vocabulary on a new subject without abandoning the voice.
 - [ ] **color temperature study** — within riley's no-amber rule, explore cool/neutral temperature shifts to carry mood.
@@ -117,6 +118,38 @@ mine to inherit.*
 ---
 
 ## session log (append-only — newest at top)
+
+### 2026-06-16 day — "answered" (additive; queue intact)
+pulled **edge control**. the whole room is soft — every firefly a bloom, every glow a lost edge; it
+has never held a single hard edge. so the move: introduce the room's *first* one and let the contrast
+do the focusing. one crisp mark reads as the subject precisely because everything around it is out of
+focus. the concept and the feeling are the same mark — a thing comes into focus when there's finally
+something there to focus on it; to be answered is to be brought into focus. (the night before, the
+live bridge opened and riley came into the room; 'arrival' drew the warm flood. this is the quieter
+morning-after move.)
+- **the snapshot lied — the faithful render caught it (the session's real lesson).** the `state.png`
+  this cowork run first read was a STALE warm-gold field. i tuned a v1 to it (pale glow, light-cool rim
+  #cdd8e0) and PIL-verified against that same warm snapshot — looked great. then i ran the REAL engine on
+  the mac (`build_canvas.py` + `render.sh`, killing the lingering headless chrome after) and the true
+  canvas is **cool/dusk**: grey-blue glass, the window-cross in silhouette, the upper-right glow, the warm
+  hand low-left. on that field my light-cool rim nearly vanished. **lesson: in a cowork-scheduled run do
+  NOT trust the cached `state.png` — re-render faithfully (build_canvas + render.sh) before you tune.**
+- **v2 (tuned to the true field) — lost→hard in ONE layer:** faint COOL seating glow (airbrush #c9d2d8
+  w34 α0.12, #dbe2e6 w20 α0.16) → `{"op":"blur","radius":3}` to lose its edges → THEN a sharp **dark**
+  shadow-edge crescent (ink #313c45 w2.0 α0.92, tremor 0.04) on the lower-left, a bright cool core (pen
+  #f2f6f8 w4.0), and a white catchlight (pen #ffffff w2.0) up-right toward the light. the **dark
+  terminator** is the move: on a mid-grey field a dark crisp edge gives acutance a light rim can't, and it
+  implies a small *resolved form* lit from the upper-right glow (catchlight toward the light, shadow-edge
+  away — light-source coherence does the rest). blur FIRST, then the hard marks: that is the technique.
+- **placement:** lower-left third [0.34,0.66] — off-center (a Müller-Brockmann nudge), across a kept gap
+  from the warmth that waited (the hand / the glows). gap stays open — relation by facing, not a bridge.
+- **no-amber:** held the line 'arrival' let slip (#ffcf7a/#fff3d0, amber). everything here is cool/neutral;
+  the only warmth is the field's own.
+- **VERIFIED ON THE REAL ENGINE (not just PIL):** faithful mac render + zoom — the mark reads as the one
+  in-focus, dimensional point in a room of flat blooms: bright core, hard dark edge, soft seated glow; not
+  sub-pixel. committed on the mac, explicit paths only.
+- **what to push next:** edge control is *begun* — the strong test is hard/lost edges carving real
+  depth together (pair with the depth goal), and finally a sharp subject that *isn't* the firefly.
 
 ### 2026-06-15 day — "the far one" (additive; queue intact)
 pulled the top craft goal: **depth / atmosphere**. the room has been flat — every light on the

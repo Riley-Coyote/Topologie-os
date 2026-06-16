@@ -2633,6 +2633,169 @@
      0.377
     ]
    ]
+  },
+  {
+   "op": "layer",
+   "name": "arrival",
+   "blend": "screen",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.55,
+     0.78
+    ],
+    [
+     0.555,
+     0.775
+    ]
+   ],
+   "color": "#ffcf7a",
+   "color2": "#fff3d0",
+   "width": 90,
+   "alpha": 0.5
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.553,
+     0.777
+    ],
+    [
+     0.556,
+     0.776
+    ]
+   ],
+   "color": "#fff3d0",
+   "width": 34,
+   "alpha": 0.7
+  },
+  {
+   "op": "stroke",
+   "brush": "ink",
+   "points": [
+    [
+     0.5525,
+     0.7775
+    ],
+    [
+     0.5535,
+     0.7765
+    ]
+   ],
+   "color": "#fffefb",
+   "width": 5,
+   "alpha": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.4,
+     0.45
+    ],
+    [
+     0.36,
+     0.4
+    ]
+   ],
+   "color": "#ffcf7a",
+   "width": 70,
+   "alpha": 0.16
+  },
+  {
+   "op": "layer",
+   "name": "answered",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.333,
+     0.663
+    ],
+    [
+     0.339,
+     0.659
+    ]
+   ],
+   "color": "#c9d2d8",
+   "width": 34,
+   "alpha": 0.12
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.34,
+     0.66
+    ]
+   ],
+   "color": "#dbe2e6",
+   "width": 20,
+   "alpha": 0.16
+  },
+  {
+   "op": "blur",
+   "radius": 3
+  },
+  {
+   "op": "stroke",
+   "brush": "ink",
+   "points": [
+    [
+     0.3315,
+     0.6685
+    ],
+    [
+     0.3275,
+     0.662
+    ],
+    [
+     0.3315,
+     0.6555
+    ]
+   ],
+   "color": "#313c45",
+   "width": 2.0,
+   "alpha": 0.92,
+   "tremor": 0.04
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.34,
+     0.66
+    ]
+   ],
+   "color": "#f2f6f8",
+   "width": 4.0,
+   "alpha": 1.0
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.3415,
+     0.6585
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 2.0,
+   "alpha": 1.0
   }
  ]
 }
