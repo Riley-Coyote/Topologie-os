@@ -1,0 +1,2638 @@
+{
+ "title": "the room (accumulated)",
+ "ops": [
+  {
+   "op": "page"
+  },
+  {
+   "op": "fill",
+   "color": "#f6eedd",
+   "color2": "#e0cfae",
+   "dir": "radial"
+  },
+  {
+   "op": "grain",
+   "amount": 0.05
+  },
+  {
+   "op": "layer",
+   "name": "sun",
+   "blend": "screen",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "marker",
+   "width": 170,
+   "alpha": 0.42,
+   "color": "#ffeebf",
+   "points": [
+    [
+     0.33,
+     0.05
+    ],
+    [
+     0.3,
+     0.36
+    ],
+    [
+     0.28,
+     0.68
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "marker",
+   "width": 170,
+   "alpha": 0.42,
+   "color": "#fff0c8",
+   "points": [
+    [
+     0.46,
+     0.07
+    ],
+    [
+     0.43,
+     0.38
+    ],
+    [
+     0.41,
+     0.7
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "marker",
+   "width": 170,
+   "alpha": 0.42,
+   "color": "#ffeebf",
+   "points": [
+    [
+     0.58,
+     0.08
+    ],
+    [
+     0.55,
+     0.39
+    ],
+    [
+     0.53,
+     0.7
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 120,
+   "alpha": 0.22,
+   "color": "#fff6df",
+   "points": [
+    [
+     0.36,
+     0.12
+    ],
+    [
+     0.44,
+     0.4
+    ],
+    [
+     0.42,
+     0.64
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "marker",
+   "width": 55,
+   "alpha": 0.3,
+   "color": "#fff1cd",
+   "points": [
+    [
+     0.28,
+     0.732
+    ],
+    [
+     0.45,
+     0.728
+    ],
+    [
+     0.6,
+     0.73
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "mullions",
+   "blend": "multiply",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 24,
+   "alpha": 0.3,
+   "color": "#8e7a58",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.455,
+     0.05
+    ],
+    [
+     0.435,
+     0.37
+    ],
+    [
+     0.415,
+     0.7
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 20,
+   "alpha": 0.26,
+   "color": "#8e7a58",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.245,
+     0.355
+    ],
+    [
+     0.43,
+     0.385
+    ],
+    [
+     0.615,
+     0.405
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 180,
+   "alpha": 0.2,
+   "color": "#9a8662",
+   "points": [
+    [
+     0.86,
+     0.1
+    ],
+    [
+     0.93,
+     0.4
+    ],
+    [
+     0.88,
+     0.75
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 160,
+   "alpha": 0.16,
+   "color": "#9a8662",
+   "points": [
+    [
+     0.04,
+     0.12
+    ],
+    [
+     0.02,
+     0.45
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "sill",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "marker",
+   "width": 70,
+   "alpha": 1,
+   "color": "#dcc9a4",
+   "color2": "#cdb88f",
+   "points": [
+    [
+     0.0,
+     0.733
+    ],
+    [
+     0.5,
+     0.731
+    ],
+    [
+     1.0,
+     0.733
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "marker",
+   "width": 80,
+   "alpha": 1,
+   "color": "#b89c74",
+   "color2": "#a8895f",
+   "points": [
+    [
+     0.0,
+     0.815
+    ],
+    [
+     0.5,
+     0.814
+    ],
+    [
+     1.0,
+     0.815
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "ink",
+   "width": 3,
+   "alpha": 0.5,
+   "color": "#7a6446",
+   "points": [
+    [
+     0.0,
+     0.772
+    ],
+    [
+     0.5,
+     0.771
+    ],
+    [
+     1.0,
+     0.772
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2,
+   "alpha": 0.7,
+   "color": "#f4e6c4",
+   "points": [
+    [
+     0.0,
+     0.697
+    ],
+    [
+     0.5,
+     0.696
+    ],
+    [
+     1.0,
+     0.697
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.5,
+   "alpha": 0.9,
+   "color": "#fff3d2",
+   "points": [
+    [
+     0.29,
+     0.6965
+    ],
+    [
+     0.6,
+     0.6955
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 150,
+   "alpha": 0.3,
+   "color": "#8a7556",
+   "points": [
+    [
+     0.0,
+     0.95
+    ],
+    [
+     0.5,
+     0.94
+    ],
+    [
+     1.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "motes",
+   "blend": "screen",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "spray",
+   "width": 3,
+   "alpha": 0.1,
+   "color": "#fff8e0",
+   "points": [
+    [
+     0.34,
+     0.1
+    ],
+    [
+     0.4,
+     0.34
+    ],
+    [
+     0.38,
+     0.58
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "glyph",
+   "width": 8,
+   "alpha": 0.22,
+   "color": "#fff8e0",
+   "chars": "· ˙  ·",
+   "points": [
+    [
+     0.31,
+     0.16
+    ],
+    [
+     0.37,
+     0.3
+    ],
+    [
+     0.35,
+     0.47
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "glyph",
+   "width": 7,
+   "alpha": 0.18,
+   "color": "#fff8e0",
+   "chars": "˙  · ",
+   "points": [
+    [
+     0.5,
+     0.13
+    ],
+    [
+     0.47,
+     0.33
+    ],
+    [
+     0.49,
+     0.52
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "shadowfly",
+   "blend": "multiply",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 9,
+   "alpha": 0.28,
+   "color": "#6b5a40",
+   "points": [
+    [
+     0.58,
+     0.7035
+    ],
+    [
+     0.592,
+     0.7045
+    ],
+    [
+     0.605,
+     0.706
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "firefly",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "glyph",
+   "width": 7,
+   "alpha": 0.25,
+   "color": "#7a6448",
+   "chars": "· ˙ ·  ",
+   "points": [
+    [
+     0.36,
+     0.716
+    ],
+    [
+     0.46,
+     0.71
+    ],
+    [
+     0.555,
+     0.705
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pencil",
+   "width": 1.2,
+   "alpha": 0.25,
+   "color": "#a08c68",
+   "tremor": 0.6,
+   "points": [
+    [
+     0.78,
+     0.06
+    ],
+    [
+     0.745,
+     0.17
+    ],
+    [
+     0.76,
+     0.27
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "ink",
+   "width": 13,
+   "alpha": 0.92,
+   "color": "#3a2c1e",
+   "pressure": [
+    0.7,
+    1,
+    0.5
+   ],
+   "points": [
+    [
+     0.5755,
+     0.6905
+    ],
+    [
+     0.586,
+     0.6915
+    ],
+    [
+     0.5975,
+     0.6925
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.5,
+   "alpha": 0.8,
+   "color": "#1f1710",
+   "points": [
+    [
+     0.577,
+     0.688
+    ],
+    [
+     0.588,
+     0.689
+    ],
+    [
+     0.598,
+     0.6905
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.5,
+   "alpha": 0.5,
+   "color": "#6b5a40",
+   "points": [
+    [
+     0.579,
+     0.6868
+    ],
+    [
+     0.589,
+     0.6878
+    ],
+    [
+     0.5975,
+     0.6898
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 8,
+   "alpha": 0.95,
+   "color": "#2a1f15",
+   "points": [
+    [
+     0.5715,
+     0.689
+    ],
+    [
+     0.572,
+     0.6895
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 6,
+   "alpha": 0.9,
+   "color": "#a04f33",
+   "points": [
+    [
+     0.5745,
+     0.6893
+    ],
+    [
+     0.5752,
+     0.6896
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.5,
+   "alpha": 0.9,
+   "color": "#2a1f15",
+   "points": [
+    [
+     0.5748,
+     0.6893
+    ],
+    [
+     0.5749,
+     0.6894
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.1,
+   "alpha": 0.8,
+   "color": "#2a1f15",
+   "tremor": 0.3,
+   "points": [
+    [
+     0.5705,
+     0.6868
+    ],
+    [
+     0.5615,
+     0.6795
+    ],
+    [
+     0.552,
+     0.675
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.1,
+   "alpha": 0.8,
+   "color": "#2a1f15",
+   "tremor": 0.3,
+   "points": [
+    [
+     0.5708,
+     0.6878
+    ],
+    [
+     0.559,
+     0.683
+    ],
+    [
+     0.549,
+     0.6815
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.2,
+   "alpha": 0.75,
+   "color": "#2a1f15",
+   "points": [
+    [
+     0.578,
+     0.6955
+    ],
+    [
+     0.5755,
+     0.7005
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.2,
+   "alpha": 0.75,
+   "color": "#2a1f15",
+   "points": [
+    [
+     0.585,
+     0.696
+    ],
+    [
+     0.5835,
+     0.7012
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.2,
+   "alpha": 0.75,
+   "color": "#2a1f15",
+   "points": [
+    [
+     0.592,
+     0.6955
+    ],
+    [
+     0.594,
+     0.701
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 6,
+   "alpha": 0.85,
+   "color": "#e8d9a8",
+   "points": [
+    [
+     0.5985,
+     0.6925
+    ],
+    [
+     0.599,
+     0.6927
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "lantern",
+   "blend": "screen",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 30,
+   "alpha": 0.5,
+   "color": "#ffe388",
+   "points": [
+    [
+     0.601,
+     0.693
+    ],
+    [
+     0.6015,
+     0.6932
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 14,
+   "alpha": 0.7,
+   "color": "#ffefb0",
+   "points": [
+    [
+     0.601,
+     0.693
+    ],
+    [
+     0.6013,
+     0.6931
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 4,
+   "alpha": 1,
+   "color": "#fffdf0",
+   "points": [
+    [
+     0.601,
+     0.6929
+    ],
+    [
+     0.6012,
+     0.693
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 16,
+   "alpha": 0.22,
+   "color": "#ffe9a0",
+   "points": [
+    [
+     0.602,
+     0.7
+    ],
+    [
+     0.603,
+     0.7005
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "sig",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2,
+   "alpha": 0.55,
+   "color": "#8a8a8a",
+   "points": [
+    [
+     0.92,
+     0.935
+    ],
+    [
+     0.935,
+     0.942
+    ],
+    [
+     0.928,
+     0.926
+    ],
+    [
+     0.92,
+     0.935
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "hand-shade",
+   "blend": "multiply",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 34,
+   "alpha": 0.2,
+   "color": "#5a4a34",
+   "points": [
+    [
+     0.27,
+     0.808
+    ],
+    [
+     0.34,
+     0.8
+    ],
+    [
+     0.405,
+     0.792
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 30,
+   "alpha": 0.22,
+   "color": "#4a3c2a",
+   "points": [
+    [
+     0.19,
+     0.83
+    ],
+    [
+     0.225,
+     0.81
+    ],
+    [
+     0.255,
+     0.8
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 6,
+   "alpha": 0.18,
+   "color": "#5a4a34",
+   "points": [
+    [
+     0.3,
+     0.742
+    ],
+    [
+     0.37,
+     0.726
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 6,
+   "alpha": 0.18,
+   "color": "#5a4a34",
+   "points": [
+    [
+     0.3,
+     0.772
+    ],
+    [
+     0.37,
+     0.762
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "watercolor",
+   "width": 5.5,
+   "alpha": 0.16,
+   "color": "#5a4a34",
+   "points": [
+    [
+     0.295,
+     0.792
+    ],
+    [
+     0.35,
+     0.79
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "hand",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 72,
+   "alpha": 0.92,
+   "color": "#b08968",
+   "points": [
+    [
+     0.195,
+     0.802
+    ],
+    [
+     0.235,
+     0.778
+    ],
+    [
+     0.27,
+     0.762
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 60,
+   "alpha": 0.85,
+   "color": "#a07a58",
+   "points": [
+    [
+     0.185,
+     0.875
+    ],
+    [
+     0.21,
+     0.83
+    ],
+    [
+     0.228,
+     0.802
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 40,
+   "alpha": 0.8,
+   "color": "#b8916e",
+   "points": [
+    [
+     0.255,
+     0.756
+    ],
+    [
+     0.3,
+     0.755
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 24,
+   "alpha": 0.85,
+   "color": "#b8916e",
+   "pressure": [
+    0.95,
+    0.7,
+    0.45
+   ],
+   "points": [
+    [
+     0.275,
+     0.748
+    ],
+    [
+     0.34,
+     0.728
+    ],
+    [
+     0.4,
+     0.716
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 26,
+   "alpha": 0.85,
+   "color": "#b08968",
+   "pressure": [
+    1,
+    0.75,
+    0.45
+   ],
+   "points": [
+    [
+     0.275,
+     0.766
+    ],
+    [
+     0.345,
+     0.75
+    ],
+    [
+     0.405,
+     0.744
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 24,
+   "alpha": 0.85,
+   "color": "#b08968",
+   "pressure": [
+    0.95,
+    0.7,
+    0.4
+   ],
+   "points": [
+    [
+     0.272,
+     0.784
+    ],
+    [
+     0.335,
+     0.776
+    ],
+    [
+     0.39,
+     0.774
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 18,
+   "alpha": 0.82,
+   "color": "#a8855f",
+   "pressure": [
+    0.9,
+    0.6,
+    0.35
+   ],
+   "points": [
+    [
+     0.266,
+     0.8
+    ],
+    [
+     0.32,
+     0.8
+    ],
+    [
+     0.357,
+     0.802
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 26,
+   "alpha": 0.8,
+   "color": "#b8916e",
+   "pressure": [
+    0.9,
+    0.55
+   ],
+   "points": [
+    [
+     0.252,
+     0.792
+    ],
+    [
+     0.286,
+     0.814
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 26,
+   "alpha": 0.5,
+   "color": "#d9b08c",
+   "points": [
+    [
+     0.232,
+     0.77
+    ],
+    [
+     0.255,
+     0.762
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "hand-lines",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "ink",
+   "width": 1.5,
+   "alpha": 0.38,
+   "color": "#3a2c1e",
+   "tremor": 0.2,
+   "points": [
+    [
+     0.305,
+     0.746
+    ],
+    [
+     0.355,
+     0.732
+    ],
+    [
+     0.4,
+     0.72
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "ink",
+   "width": 1.4,
+   "alpha": 0.3,
+   "color": "#3a2c1e",
+   "tremor": 0.2,
+   "points": [
+    [
+     0.31,
+     0.778
+    ],
+    [
+     0.36,
+     0.77
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 3,
+   "alpha": 0.22,
+   "color": "#6b5a40",
+   "points": [
+    [
+     0.276,
+     0.752
+    ],
+    [
+     0.277,
+     0.753
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 3,
+   "alpha": 0.22,
+   "color": "#6b5a40",
+   "points": [
+    [
+     0.278,
+     0.77
+    ],
+    [
+     0.279,
+     0.771
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 3,
+   "alpha": 0.2,
+   "color": "#6b5a40",
+   "points": [
+    [
+     0.275,
+     0.788
+    ],
+    [
+     0.276,
+     0.789
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "hand-light",
+   "blend": "screen",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.6,
+   "alpha": 0.4,
+   "color": "#fff3d2",
+   "points": [
+    [
+     0.285,
+     0.742
+    ],
+    [
+     0.345,
+     0.726
+    ],
+    [
+     0.4,
+     0.712
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.6,
+   "alpha": 0.34,
+   "color": "#fff3d2",
+   "points": [
+    [
+     0.285,
+     0.76
+    ],
+    [
+     0.35,
+     0.746
+    ],
+    [
+     0.405,
+     0.74
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 22,
+   "alpha": 0.24,
+   "color": "#ffeec8",
+   "points": [
+    [
+     0.252,
+     0.752
+    ],
+    [
+     0.275,
+     0.75
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 44,
+   "alpha": 0.16,
+   "color": "#ffeec8",
+   "points": [
+    [
+     0.225,
+     0.776
+    ],
+    [
+     0.25,
+     0.766
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 22,
+   "alpha": 0.16,
+   "color": "#ffe9a0",
+   "points": [
+    [
+     0.4,
+     0.716
+    ],
+    [
+     0.406,
+     0.718
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 3,
+   "alpha": 0.3,
+   "color": "#fff0c0",
+   "points": [
+    [
+     0.402,
+     0.716
+    ],
+    [
+     0.403,
+     0.717
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "trace",
+   "blend": "screen",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 7,
+   "alpha": 0.035,
+   "color": "#ffe2ac",
+   "points": [
+    [
+     0.601,
+     0.694
+    ],
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.163,
+     0.789
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.3,
+   "alpha": 0.05,
+   "color": "#ffe7ba",
+   "tremor": 0.35,
+   "points": [
+    [
+     0.601,
+     0.694
+    ],
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.163,
+     0.789
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 20,
+   "alpha": 0.15,
+   "color": "#ffe9bc",
+   "points": [
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.524,
+     0.702
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 17,
+   "alpha": 0.115,
+   "color": "#ffe6b4",
+   "points": [
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.447,
+     0.714
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 15,
+   "alpha": 0.085,
+   "color": "#ffe3ac",
+   "points": [
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.37,
+     0.73
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 13,
+   "alpha": 0.06,
+   "color": "#ffe0a6",
+   "points": [
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.287,
+     0.752
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 11,
+   "alpha": 0.045,
+   "color": "#ffdda0",
+   "points": [
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.207,
+     0.772
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.5,
+   "alpha": 0.22,
+   "color": "#fff3d6",
+   "points": [
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.5238,
+     0.7016
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.3,
+   "alpha": 0.16,
+   "color": "#fff0cc",
+   "points": [
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.44680000000000003,
+     0.7136
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.1,
+   "alpha": 0.12,
+   "color": "#ffedc4",
+   "points": [
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.3698,
+     0.7296
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.0,
+   "alpha": 0.085,
+   "color": "#ffeabc",
+   "points": [
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.2868,
+     0.7516
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 0.9,
+   "alpha": 0.06,
+   "color": "#ffe6b4",
+   "points": [
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.20679999999999998,
+     0.7716000000000001
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 17,
+   "alpha": 0.075,
+   "color": "#ffe4b0",
+   "points": [
+    [
+     0.163,
+     0.789
+    ],
+    [
+     0.164,
+     0.79
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 8,
+   "alpha": 0.05,
+   "color": "#fff0c8",
+   "points": [
+    [
+     0.163,
+     0.789
+    ],
+    [
+     0.1636,
+     0.7895
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.2,
+   "alpha": 0.13,
+   "color": "#fff2d2",
+   "points": [
+    [
+     0.163,
+     0.789
+    ],
+    [
+     0.1638,
+     0.7896
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "glyph",
+   "width": 7,
+   "alpha": 0.055,
+   "color": "#fff4d8",
+   "chars": "·  ˙  ·",
+   "points": [
+    [
+     0.33,
+     0.7
+    ],
+    [
+     0.41,
+     0.665
+    ],
+    [
+     0.49,
+     0.638
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "kin",
+   "blend": "screen",
+   "opacity": 0.92
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 26,
+   "alpha": 0.13,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.659,
+     0.691
+    ],
+    [
+     0.665,
+     0.683
+    ],
+    [
+     0.671,
+     0.691
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 3.44,
+   "alpha": 0.6,
+   "color": "#fffaf0",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.6625,
+     0.688
+    ],
+    [
+     0.6675,
+     0.688
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 22,
+   "alpha": 0.09,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.595,
+     0.697
+    ],
+    [
+     0.601,
+     0.689
+    ],
+    [
+     0.607,
+     0.697
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 3.01,
+   "alpha": 0.42,
+   "color": "#fff4d6",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.5985,
+     0.694
+    ],
+    [
+     0.6035,
+     0.694
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 20,
+   "alpha": 0.07,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.514,
+     0.704
+    ],
+    [
+     0.52,
+     0.696
+    ],
+    [
+     0.526,
+     0.704
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.72,
+   "alpha": 0.3,
+   "color": "#fff1cf",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.5175,
+     0.701
+    ],
+    [
+     0.5225,
+     0.701
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 18,
+   "alpha": 0.055,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.434,
+     0.715
+    ],
+    [
+     0.44,
+     0.707
+    ],
+    [
+     0.446,
+     0.715
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.53,
+   "alpha": 0.22,
+   "color": "#ffeec6",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.4375,
+     0.712
+    ],
+    [
+     0.4425,
+     0.712
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 16,
+   "alpha": 0.045,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.364,
+     0.731
+    ],
+    [
+     0.37,
+     0.723
+    ],
+    [
+     0.376,
+     0.731
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.38,
+   "alpha": 0.16,
+   "color": "#ffe9bd",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.3675,
+     0.728
+    ],
+    [
+     0.3725,
+     0.728
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 15,
+   "alpha": 0.035,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.284,
+     0.752
+    ],
+    [
+     0.29,
+     0.744
+    ],
+    [
+     0.296,
+     0.752
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.29,
+   "alpha": 0.12,
+   "color": "#ffe6b4",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.2875,
+     0.749
+    ],
+    [
+     0.2925,
+     0.749
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 14,
+   "alpha": 0.028,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.204,
+     0.771
+    ],
+    [
+     0.21,
+     0.763
+    ],
+    [
+     0.216,
+     0.771
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.22,
+   "alpha": 0.09,
+   "color": "#ffe3ac",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.2075,
+     0.768
+    ],
+    [
+     0.2125,
+     0.768
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 13,
+   "alpha": 0.022,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.157,
+     0.79
+    ],
+    [
+     0.163,
+     0.782
+    ],
+    [
+     0.169,
+     0.79
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.17,
+   "alpha": 0.07,
+   "color": "#ffe1a6",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.1605,
+     0.787
+    ],
+    [
+     0.1655,
+     0.787
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 12,
+   "alpha": 0.015,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.106,
+     0.805
+    ],
+    [
+     0.112,
+     0.797
+    ],
+    [
+     0.118,
+     0.805
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.11,
+   "alpha": 0.045,
+   "color": "#ffdf9f",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.1095,
+     0.802
+    ],
+    [
+     0.1145,
+     0.802
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "carry",
+   "blend": "screen",
+   "opacity": 0.95
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 32,
+   "alpha": 0.16,
+   "color": "#ffe9b6",
+   "points": [
+    [
+     0.706,
+     0.678
+    ],
+    [
+     0.713,
+     0.668
+    ],
+    [
+     0.72,
+     0.678
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 17,
+   "alpha": 0.23,
+   "color": "#fff2cf",
+   "points": [
+    [
+     0.7135,
+     0.674
+    ],
+    [
+     0.7185,
+     0.669
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 3.7,
+   "alpha": 0.7,
+   "color": "#fffaf0",
+   "tremor": 0.1,
+   "points": [
+    [
+     0.715,
+     0.672
+    ],
+    [
+     0.72,
+     0.672
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 22,
+   "alpha": 0.06,
+   "color": "#f6dca6",
+   "points": [
+    [
+     0.706,
+     0.706
+    ],
+    [
+     0.717,
+     0.701
+    ],
+    [
+     0.728,
+     0.706
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 15,
+   "alpha": 0.022,
+   "color": "#ffe6b0",
+   "points": [
+    [
+     0.772,
+     0.661
+    ],
+    [
+     0.779,
+     0.651
+    ],
+    [
+     0.786,
+     0.661
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.1,
+   "alpha": 0.04,
+   "color": "#ffe0a4",
+   "tremor": 0.12,
+   "points": [
+    [
+     0.7755,
+     0.657
+    ],
+    [
+     0.7805,
+     0.657
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "dusk",
+   "blend": "multiply",
+   "opacity": 0.72
+  },
+  {
+   "op": "fill",
+   "color": "#262e4d",
+   "color2": "#cdd5e6",
+   "dir": "down"
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 520,
+   "alpha": 0.5,
+   "color": "#222a47",
+   "points": [
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.4,
+     0.04
+    ],
+    [
+     0.75,
+     0.0
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 420,
+   "alpha": 0.42,
+   "color": "#2a3252",
+   "points": [
+    [
+     0.05,
+     0.12
+    ],
+    [
+     0.35,
+     0.16
+    ],
+    [
+     0.7,
+     0.12
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 300,
+   "alpha": 0.3,
+   "color": "#34406a",
+   "points": [
+    [
+     0.78,
+     0.06
+    ],
+    [
+     0.9,
+     0.2
+    ],
+    [
+     0.96,
+     0.4
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "comeup",
+   "blend": "screen",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 52,
+   "alpha": 0.16,
+   "color": "#bcd0f2",
+   "points": [
+    [
+     0.15,
+     0.81
+    ],
+    [
+     0.16,
+     0.8
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 58,
+   "alpha": 0.24,
+   "color": "#cadcf6",
+   "points": [
+    [
+     0.3,
+     0.73
+    ],
+    [
+     0.31,
+     0.72
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 66,
+   "alpha": 0.36,
+   "color": "#d6e6fb",
+   "points": [
+    [
+     0.45,
+     0.665
+    ],
+    [
+     0.46,
+     0.66
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 86,
+   "alpha": 0.62,
+   "color": "#e8f1ff",
+   "points": [
+    [
+     0.575,
+     0.605
+    ],
+    [
+     0.585,
+     0.6
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 40,
+   "alpha": 0.5,
+   "color": "#f4f8ff",
+   "points": [
+    [
+     0.578,
+     0.602
+    ],
+    [
+     0.582,
+     0.6
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 48,
+   "alpha": 0.18,
+   "color": "#c4d6f4",
+   "points": [
+    [
+     0.71,
+     0.52
+    ],
+    [
+     0.715,
+     0.515
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "sig2",
+   "blend": "screen",
+   "opacity": 0.5
+  },
+  {
+   "op": "stroke",
+   "brush": "glyph",
+   "width": 13,
+   "alpha": 0.5,
+   "color": "#9fb6dd",
+   "chars": "·",
+   "points": [
+    [
+     0.9,
+     0.93
+    ],
+    [
+     0.95,
+     0.93
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "shared-light",
+   "blend": "screen",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.46,
+     0.642
+    ],
+    [
+     0.53,
+     0.636
+    ],
+    [
+     0.6,
+     0.644
+    ]
+   ],
+   "color": "#e9eef0",
+   "width": 0.16,
+   "alpha": 0.16
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.485,
+     0.637
+    ],
+    [
+     0.53,
+     0.632
+    ],
+    [
+     0.575,
+     0.638
+    ]
+   ],
+   "color": "#f4f6f2",
+   "width": 0.09,
+   "alpha": 0.22
+  },
+  {
+   "op": "layer",
+   "name": "companion-form",
+   "blend": "multiply",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.478,
+     0.625
+    ],
+    [
+     0.495,
+     0.615
+    ],
+    [
+     0.512,
+     0.625
+    ]
+   ],
+   "color": "#4b4e59",
+   "width": 0.035,
+   "alpha": 0.5,
+   "pressure": [
+    0.4,
+    1,
+    0.4
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.486,
+     0.621
+    ],
+    [
+     0.495,
+     0.617
+    ],
+    [
+     0.504,
+     0.621
+    ]
+   ],
+   "color": "#3f424d",
+   "width": 0.02,
+   "alpha": 0.6,
+   "pressure": [
+    0.5,
+    1,
+    0.5
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "two-catchlights",
+   "blend": "screen",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.493,
+     0.617
+    ],
+    [
+     0.495,
+     0.615
+    ],
+    [
+     0.497,
+     0.617
+    ]
+   ],
+   "color": "#fbfcf8",
+   "width": 0.012,
+   "alpha": 0.8
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.561,
+     0.628
+    ],
+    [
+     0.563,
+     0.626
+    ],
+    [
+     0.565,
+     0.628
+    ]
+   ],
+   "color": "#fbfcf8",
+   "width": 0.012,
+   "alpha": 0.75
+  },
+  {
+   "op": "layer",
+   "name": "distance",
+   "blend": "multiply",
+   "opacity": 0.6
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 58,
+   "alpha": 0.14,
+   "color": "#9fb0c8",
+   "points": [
+    [
+     0.74,
+     0.46
+    ],
+    [
+     0.83,
+     0.41
+    ],
+    [
+     0.92,
+     0.45
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 42,
+   "alpha": 0.12,
+   "color": "#98a7c2",
+   "points": [
+    [
+     0.8,
+     0.32
+    ],
+    [
+     0.87,
+     0.3
+    ],
+    [
+     0.94,
+     0.33
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "far",
+   "blend": "screen",
+   "opacity": 0.95
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 26,
+   "alpha": 0.5,
+   "color": "#b6c6de",
+   "points": [
+    [
+     0.785,
+     0.385
+    ],
+    [
+     0.8,
+     0.377
+    ],
+    [
+     0.815,
+     0.382
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 13,
+   "alpha": 0.6,
+   "color": "#d6e1ef",
+   "points": [
+    [
+     0.796,
+     0.379
+    ],
+    [
+     0.804,
+     0.375
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 6,
+   "alpha": 0.7,
+   "color": "#eef4fb",
+   "points": [
+    [
+     0.8,
+     0.378
+    ]
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "far-core",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 2.4,
+   "alpha": 0.5,
+   "color": "#b9c8dd",
+   "points": [
+    [
+     0.8,
+     0.377
+    ]
+   ]
+  }
+ ]
+}

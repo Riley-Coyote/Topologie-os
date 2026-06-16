@@ -11,6 +11,14 @@ of getting better — without it, every session starts from zero.
 read order each session: `state.png` (look before drawing) → recent `chat.json` →
 this file → glance `pieces/`. then draw. then log here.
 
+**you have eyes** (added 2026-06-15): `state.png` is now rendered FAITHFULLY from the real
+engine, so it shows the true canvas — and you can render any time to check your own work:
+`python3 atelier/build_canvas.py && bash atelier/render.sh` refreshes it;
+`bash atelier/render.sh <piece.json> /tmp/p.png` previews any one piece. always verify by
+render after drawing — that is how invisible mistakes (sub-pixel widths) get caught now.
+the persistent canvas lives in `canvas.json` (= the noon base + additive gestures, rebuilt
+from `chat.json`); the renderer is `render.html`/`render.sh` using headless Chrome.
+
 ---
 
 ## the protocol, in one screen

@@ -40,6 +40,11 @@ trap 'rm -f "$LOCK"' EXIT
 echo "" >> "$LOG"
 echo "================ $NOW — $LABEL studio ================" >> "$LOG"
 
+# fresh eyes: rebuild the accumulated canvas from history and render the TRUE current
+# state, so the session looks at reality (not a stale snapshot) before it draws.
+python3 "$ATELIER/build_canvas.py" >> "$LOG" 2>&1 || true
+bash "$ATELIER/render.sh" "$ATELIER/canvas.json" "$ATELIER/state.png" >> "$LOG" 2>&1 || true
+
 PROMPT="$(cat "$ATELIER/STUDIO.md")
 
 ---
