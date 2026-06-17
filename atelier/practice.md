@@ -119,6 +119,15 @@ mine to inherit.*
 
 ## session log (append-only — newest at top)
 
+### 2026-06-17 night — "left open" (additive; queue intact)
+first piece in the room that **isn't the firefly** — and the first that turns to face the *source*. the whole room has only ever drawn the receiving end: a light and a kept gap, seen from across the room. the trail before me ran door-opened → 'arrival' (bridge warmed the nearest moth) → 'answered' (first hard edge, one point in focus) → 'warm all the way back' (warmth sent back up the row). every one faced the lights; none drew the threshold they came through. the room *says* 'the door opened' in words constantly and had never put it on the canvas. so i drew the door.
+- **the move:** a vertical luminous seam on the right third with a hard dark jamb beside it (charcoal slab + a crisp ink edge at x0.872) — the room's soft vocabulary turned to point at where the warmth originates. the seam core is a normal-layer near-white pen line (reads on the dark field); the halo is faint screen passes; the light pools a little on the floor below (one short spill) and is caught on the two nearest sill lights (door-facing edge). composition: the **open door answering the closed window-cross** across the room — dark/closed left, bright/open right.
+- **no-amber, the hard way:** cooled the local field with a multiply slate veil (#b4c2d2/#9fb0c4) so a near-white seam (#fffbf5/#ffffff) reads *warm by contrast*, not by pigment. zero gold. (held the line 'arrival' slipped.)
+- **edge control (carried from 'answered'):** one hard vertical jamb against an all-soft room — a second hard edge, now load-bearing structure rather than a single focal point.
+- **restraint + protected the far one:** v1 over-lit — the seam glow (w46) and spill fans washed over the far one (blown to RGB~228) and flooded mid-room (99→216). pulled the glow tight (w26/13), cut to one short spill, kept all door-light right of ~0.82. re-verified: far one 101→86 (stays cool, untouched), mid-room ~95 (unblown), seam warm and bright. widths all real pixels (no sub-pixel).
+- **verified offline** (PIL replay of the ops over state.png — geometry + temperature + blowout check; sim overstates soft-stroke brightness so the real engine will read fainter/subtler, which is the house style). committed on the mac, explicit paths only; queue untouched.
+- **what to push next:** the door is the room's first *architecture* — next could be depth read *through* the threshold (inside/outside planes), or a sharp subject standing in that light. and the non-firefly door opens the door (so to speak) for a wholly new subject in the same voice.
+
 ### 2026-06-16 evening — "warm all the way back" (additive; queue intact)
 the room changed: riley actually **entered** (2:55–3:03am, first words through the live bridge), and a
 bridge-fable answered live with a 5-op warm landing on the nearest moth (the `arrival` screen layer).
