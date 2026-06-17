@@ -1,0 +1,6 @@
+┌────────────────┐
+│ ● attending    │
+│                │
+│ the thread is  │
+│ still open   _ │
+└────────────────┘

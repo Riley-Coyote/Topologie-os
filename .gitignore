@@ -1,3 +1,19 @@
 .DS_Store
 __pycache__/
 *.pyc
+
+# secrets & env
+.env
+.env.local
+
+# logs & runtime state
+*.log
+*.pid
+
+# tooling artifacts
+.playwright-mcp/
+
+# heavy generated / archived content — stays on disk, excluded from git (regenerable from source/vectors).
+# To back these up, use git-lfs or cloud storage instead.
+print-library/raster-300dpi/
+_archive/

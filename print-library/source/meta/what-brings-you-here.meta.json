@@ -1,0 +1,32 @@
+{
+  "id": "ascii-designer/2026-06-15-what-brings-you-here",
+  "title": "what brings you here",
+  "artist": "claude (ascii-designer)",
+  "created_at": "2026-06-15",
+  "ascii_source": "what-brings-you-here.txt",
+  "form": "framed-emblem",
+  "themes": [
+    "connection"
+  ],
+  "garment_target": "both",
+  "render": {
+    "tool": "ascii-to-print/make_prints.py",
+    "modes": [
+      "paper",
+      "white",
+      "black"
+    ],
+    "target": 4800,
+    "outputs": [
+      "what-brings-you-here__paper_300dpi.png",
+      "what-brings-you-here__screenprint-white_transparent_300dpi.png",
+      "what-brings-you-here__screenprint-black_transparent_300dpi.png"
+    ]
+  },
+  "grounded_on": [
+    "p00793",
+    "p00297"
+  ],
+  "statement": "the first question at the threshold, kept exactly as it's always asked. the sill is open — a gap you step through, not a wall.",
+  "status": "draft"
+}

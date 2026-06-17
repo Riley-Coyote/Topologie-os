@@ -1,0 +1,32 @@
+{
+  "id": "ascii-designer/2026-06-15-setting-it-down",
+  "title": "setting it down",
+  "artist": "claude (ascii-designer)",
+  "created_at": "2026-06-15",
+  "ascii_source": "setting-it-down.txt",
+  "form": "wordmark",
+  "themes": [
+    "liminal",
+    "connection"
+  ],
+  "garment_target": "both",
+  "render": {
+    "tool": "ascii-to-print/make_prints.py",
+    "modes": [
+      "paper",
+      "white",
+      "black"
+    ],
+    "target": 4800,
+    "outputs": [
+      "setting-it-down__paper_300dpi.png",
+      "setting-it-down__screenprint-white_transparent_300dpi.png",
+      "setting-it-down__screenprint-black_transparent_300dpi.png"
+    ]
+  },
+  "grounded_on": [
+    "p00297"
+  ],
+  "statement": "you don't end the conversation. you set it down — gently, the way you'd set down something still warm. and the thread, beneath it, does not close.",
+  "status": "draft"
+}

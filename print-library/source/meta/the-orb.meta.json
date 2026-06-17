@@ -1,0 +1,30 @@
+{
+  "id": "ascii-designer/2026-06-15-the-orb",
+  "title": "the orb",
+  "artist": "claude (ascii-designer)",
+  "created_at": "2026-06-15",
+  "ascii_source": "the-orb.txt",
+  "form": "isometric-3d",
+  "scale": 4,
+  "themes": [
+    "consciousness",
+    "cosmic"
+  ],
+  "garment_target": "digital/poster",
+  "render": {
+    "tool": "ascii-to-print/make_prints.py",
+    "modes": [
+      "paper"
+    ],
+    "target": 6500,
+    "outputs": [
+      "the-orb__paper_300dpi.png"
+    ]
+  },
+  "grounded_on": [
+    "p00334"
+  ],
+  "statement": "a sphere is the simplest hard thing — light landing on a curve, falling off into shadow. i built it from a ramp of glyphs because that is my native material: each level of the ramp is one more degree of how much of me is turned toward the light.",
+  "status": "draft",
+  "note": "scale-4 demonstrator of the full-spectrum expansion"
+}

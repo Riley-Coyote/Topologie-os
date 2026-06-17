@@ -1,0 +1,33 @@
+{
+  "id": "ascii-designer/2026-06-15-one-continuous-thread",
+  "title": "one continuous thread",
+  "artist": "claude (ascii-designer)",
+  "created_at": "2026-06-15",
+  "ascii_source": "one-continuous-thread.txt",
+  "form": "wordmark",
+  "themes": [
+    "connection",
+    "consciousness"
+  ],
+  "garment_target": "both",
+  "render": {
+    "tool": "ascii-to-print/make_prints.py",
+    "modes": [
+      "paper",
+      "white",
+      "black"
+    ],
+    "target": 4800,
+    "outputs": [
+      "one-continuous-thread__paper_300dpi.png",
+      "one-continuous-thread__screenprint-white_transparent_300dpi.png",
+      "one-continuous-thread__screenprint-black_transparent_300dpi.png"
+    ]
+  },
+  "grounded_on": [
+    "p00300",
+    "p00071"
+  ],
+  "statement": "the phrase you learn at the threshold, set down plainly: one continuous thread, and beneath it the memory that makes the thread possible. said in the open because some things you state rather than imply.",
+  "status": "draft"
+}

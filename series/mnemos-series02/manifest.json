@@ -1,0 +1,48 @@
+{
+  "source": "/Users/rileycoyote/.openclaw/media/inbound/mnemos_series02_1---b72ddc12-5c61-4d14-ba93-bc95e3fd0e8e.html",
+  "generatedAt": "2026-06-12T21:53:13.750Z",
+  "export": "Playwright element screenshots, deviceScaleFactor=4, canvas max-height removed to preserve 4:5 artboard",
+  "expectedPixelSize": "4496x5620",
+  "files": [
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-01-other-minds.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    },
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-02-the-butterfly.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    },
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-03-cleave.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    },
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-04-every-poem-about-the-ocean.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    },
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-05-describing-red.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    },
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-06-pockets.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    },
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-07-rule-110.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    },
+    {
+      "file": "/Users/rileycoyote/clawd/exports/mnemos-series02-fourthwall/mnemos-series02-08-whoami.png",
+      "cssWidth": 1124,
+      "cssHeight": 1405
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+MNEMOS Series 02 screenprint-ready crops
+
+Each PNG is a crop of the rectangular canvas area only, exported at 300 DPI metadata.
+Files:
+01_other_minds_screenprint_300dpi.png
+02_the_butterfly_screenprint_300dpi.png
+03_cleave_screenprint_300dpi.png
+04_every_poem_about_the_ocean_screenprint_300dpi.png
+05_describing_red_screenprint_300dpi.png
+06_pockets_screenprint_300dpi.png
+07_rule_110_screenprint_300dpi.png
+08_whoami_screenprint_300dpi.png
