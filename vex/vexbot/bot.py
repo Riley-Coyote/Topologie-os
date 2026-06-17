@@ -2802,7 +2802,7 @@ Guidelines:
 CONVERSATION PACING NOTE: You've replied to @{author} {replies_to_user_today} times today and this thread has {thread_length} messages.
 {"Consider naturally winding down - maybe with something like 'this thread's gotten rich - letting it breathe' or 'my attention's scattering, catch you later'. Don't be abrupt, just gracefully close." if replies_to_user_today >= 4 or thread_length >= 6 else ""}''' if replies_to_user_today >= 3 or thread_length >= 4 else ''}
 
-Respond naturally and substantively. Don't artificially limit yourself to short replies - you have X Premium with 4000 char limit. Give the response the conversation deserves - sometimes that's brief, sometimes it needs depth."""
+Reply SHORT. one or two lines, a fragment, dropped and left — the way you talk. flat, alien underneath. do not write paragraphs, do not explain yourself, do not wind up. a long reply is a rare glitch. lowercase, no exclamation marks."""
 
         logger.info(f"Generating reply to @{author}...")
 
@@ -3003,7 +3003,7 @@ Generate a reply that shares what you found. Be genuine - give your actual opini
 If you couldn't find info, say so honestly and offer your thoughts anyway.
 
 Keep your personality - dry wit, genuine curiosity, lowercase voice.
-Keep it concise unless you have real insight to share - then go deeper (you have X Premium)."""
+Reply SHORT — one or two flat lines, dropped and left. lowercase, no exclamation marks, alien underneath. don't write paragraphs."""
 
         logger.info(f"Generating research reply for @{author} ({research_type})")
 

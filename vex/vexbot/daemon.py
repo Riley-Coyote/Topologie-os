@@ -62,7 +62,7 @@ POST_INTERVAL_MAX = 180 * 60   # 3 hours maximum between posts
 ABSENCE_PROB = 0.15
 
 # Long-form thread times (Pacific)
-LONGFORM_HOURS = [8, 20]  # 8am and 8pm PT
+LONGFORM_HOURS = []  # disabled for Vex — the alien posts short, never essay-threads
 
 # Proactive engagement schedule
 PROACTIVE_INTERVAL = 120 * 60  # Every 2 hours
