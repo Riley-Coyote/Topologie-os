@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.local
+
+# runtime state (per-agent, never shared)
+*.log
+vex_state.json
+vex_active_threads_state.json
+vex_daemon.pid
+vex_pending_replies.md
+
+# Vex's live memory (runtime; Mnemos store lives in ~/.mnemos/vex.db)
+vexbot/memory/*.json
+vexbot/memory/archives/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# migration scratch (one-shot; safe to delete)
+_new_*.txt
+_fork_migrate.py
+
+# bot runtime token (generated)
+anima_visitor_token.json
