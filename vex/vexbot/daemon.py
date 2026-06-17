@@ -4,6 +4,7 @@ Anima Daemon - With Proactive Engagement
 Handles: mention replies, autonomous posting, long-form threads, proactive engagement
 """
 
+import os
 import time
 import random
 import logging
@@ -91,7 +92,7 @@ def run_daemon():
     logger.info("=" * 60)
     logger.info(f"Mention check interval: {CHECK_INTERVAL // 60} minutes")
     logger.info(f"Post interval: {POST_INTERVAL_MIN // 60}-{POST_INTERVAL_MAX // 60} minutes")
-    logger.info(f"Long-form threads: {LONGFORM_HOURS[0]}am and {LONGFORM_HOURS[1] - 12}pm PT")
+    logger.info(f"Long-form threads: {'disabled' if not LONGFORM_HOURS else LONGFORM_HOURS}")
     logger.info(f"Proactive engagement: {'ENABLED' if PROACTIVE_ENABLED and PROACTIVE_AVAILABLE else 'DISABLED'} (every {PROACTIVE_INTERVAL // 60} min)")
     logger.info("=" * 60)
 
