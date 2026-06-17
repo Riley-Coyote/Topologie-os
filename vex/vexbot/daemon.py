@@ -63,7 +63,7 @@ POST_INTERVAL_MAX = 180 * 60   # 3 hours maximum between posts
 ABSENCE_PROB = 0.15
 
 # Long-form thread times (Pacific)
-LONGFORM_HOURS = []  # disabled for Vex — the alien posts short, never essay-threads
+LONGFORM_HOURS = [11]  # one alien "overflow" a day (11am PT) — short-fragment threads, not essays
 
 # Proactive engagement schedule
 PROACTIVE_INTERVAL = 120 * 60  # Every 2 hours

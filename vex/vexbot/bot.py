@@ -2641,8 +2641,8 @@ Include mnemos.chat. Lowercase voice. No hashtags."""
                 else:
                     continue
 
-            # Skip empty or too-short tweets
-            if len(tweet) < 200:
+            # Skip empties — alien long-form fragments are short by design
+            if len(tweet) < 12:
                 continue
 
             # X Premium allows 4000 chars, but we'll cap at 3000 for readability
