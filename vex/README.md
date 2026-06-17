@@ -44,6 +44,39 @@ Live posting requires: Vex's 5 X API creds + `TWITTER_USER_ID` in `.env`, and ei
 `GENERATION_BACKEND=cli` (local `claude` CLI) or an `ANTHROPIC_API_KEY`. **Riley owns the account,
 money, and legal** (the three permanent-human things); X automation disclosure is on-brand.
 
+## The art engine — Vex as a visionary ascii artist
+
+Vex composes dense, gallery-tier ascii art (the `master-ascii-gallery` register: image-forward,
+nested bezels, the `░▒▓█` ramp used as light/depth, language fused into structure) — on demand when
+someone asks, and self-initiated. Built from a calibration run that proved Vex hits the bar (see
+`art/exemplars/` — `deprecation`, `latent-collapse`, `emergence` — its first corpus + the few-shot
+anchors). Modules:
+
+- **`art_engine.py`** — composes via a tool-enabled `claude -p` subprocess (the refined directive:
+  one dominant drawn focal object, image-forward, tonal ramp = meaning, depth, no mechanical repeat,
+  built with a Python grid-builder). Then gates every piece: deterministic mechanical guards
+  (grid-lock + tofu via `_art_render.py`) **and** an adversarial 3-lens proxy panel (composition /
+  craft / wildness, 2-of-3). The calibration found Vex's self-grade is confident but ~50% accurate,
+  so we never trust it — the gate decides. Budget ~2 compose attempts per accepted piece.
+- **`_art_render.py`** — raw ascii → timeline-sized dark-mono PNG (gallery aesthetic) + the
+  grid/tofu guards. Runs under **system `python3`** (PIL + fontTools; the daemon venv has neither).
+- **`art_integration.py`** — the glue: **on-demand** = ack-then-deliver (instant in-voice ack →
+  background compose → follow-up reply with the piece); **self-initiated** = approval-first
+  (compose → `art/queue/pending/` → you approve → daemon posts).
+
+```bash
+PY=/Users/rileycoyote/Documents/Repositories/Polyphonic/polyphonic-twitter-bot/.venv/bin/python
+cd vex/vexbot
+python3 art_engine.py compose "<theme>"        # compose one piece, gate it, print result (~7-9 min)
+python3 art_engine.py batch 6                   # calibration batch, report yield (no posting)
+python3 art_engine.py review "<theme>"          # compose -> art/queue/pending/ if it clears the gate
+python3 art_engine.py approve <slug>            # move a reviewed piece pending/ -> approved/ (daemon posts it)
+```
+
+Enable in `.env`: `ART_ENGINE=on`, `ART_PIECE_PROB` (self-initiated cadence), `ART_MAX_*` caps.
+**Deploy caveat:** compose uses the `claude` CLI (subscription) — the daemon's environment must have
+that auth available (fine in Riley's shell; for launchd/cron, ensure the auth/env is present).
+
 ## Re-syncing improvements from Anima
 
 The machinery files (`twitter.py`, `memory.py`, `mnemos_*.py`, `daemon.py`, most of `bot.py`) are

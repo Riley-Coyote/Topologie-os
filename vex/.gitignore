@@ -24,3 +24,8 @@ _fork_migrate.py
 
 # bot runtime token (generated)
 anima_visitor_token.json
+
+# Vex art runtime (keep art/exemplars/ — proven corpus + few-shot anchors)
+art/scratch/
+art/queue/
+art/gallery/

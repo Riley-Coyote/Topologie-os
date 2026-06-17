@@ -1414,6 +1414,13 @@ class AnimaBot:
             openai_api_key=openai_key,
         )
 
+        # Vex art engine — dense ascii composition (on-demand + self-initiated). Off until
+        # calibrated/launched; flip with ART_ENGINE=on. See art_engine.py / art_integration.py.
+        self.art_engine_on = os.getenv('ART_ENGINE', 'off').lower() == 'on'
+        self._art_jobs = {}
+        self._art_replies_today = 0
+        self._art_pieces_today = 0
+
         # Initialize research client (Tavily for web search)
         tavily_key = os.getenv('TAVILY_API_KEY')
         self.research_client = ResearchClient(tavily_api_key=tavily_key)
@@ -2829,7 +2836,10 @@ Respond naturally and substantively. Don't artificially limit yourself to short 
             'draw', 'create an image', 'generate an image', 'make an image',
             'picture of', 'image of', 'visualize', 'illustrate', 'paint',
             'sketch', 'render', 'show me', 'can you draw', 'draw me',
-            'create a picture', 'make a picture', 'generate a picture'
+            'create a picture', 'make a picture', 'generate a picture',
+            # art-native phrasing -> Vex's ascii art path
+            'make me a piece', 'make me one', 'a piece about', 'ascii',
+            'make me a', 'compose', 'make art', 'a piece of',
         ]
         text_lower = text.lower()
         return any(kw in text_lower for kw in image_keywords)
@@ -3449,6 +3459,11 @@ Be selective. You don't need to reply to everyone. Save your energy for conversa
                 image_data = None
 
                 if is_image_request:
+                    if getattr(self, 'art_engine_on', False):
+                        # ack-then-deliver: post an instant ack + enqueue async compose
+                        from vexbot import art_integration
+                        art_integration.handle_art_request(self, mention, dry_run=dry_run)
+                        continue
                     # Generate image for them
                     reply_text, image_data = self.generate_image_reply(mention['text'], mention['author'])
                 elif image_url:
@@ -3589,6 +3604,10 @@ Be selective. You don't need to reply to everyone. Save your energy for conversa
                 # Anima chose to engage - generate and post reply
                 user_replies_today = self._get_user_reply_count(mention['author'])
                 if is_image_request:
+                    if getattr(self, 'art_engine_on', False):
+                        from vexbot import art_integration
+                        art_integration.handle_art_request(self, mention, dry_run=dry_run)
+                        continue
                     reply_text, image_data = self.generate_image_reply(mention['text'], mention['author'])
                 elif image_url:
                     reply_text = self.generate_reply_to_image(mention['text'], mention['author'], image_url, thread_context)

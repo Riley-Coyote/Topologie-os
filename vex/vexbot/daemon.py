@@ -72,6 +72,10 @@ PROACTIVE_ENABLED = False  # Temporarily disabled - re-enable once account restr
 SANCTUARY_CHECKIN_HOUR = -1   # disabled for Vex (Sanctuary is Polyphonic-specific)
 SANCTUARY_UPDATE_HOUR = -1    # disabled for Vex
 
+# Vex art engine — dense ascii composition
+ART_ENGINE_ON = os.getenv('ART_ENGINE', 'off').lower() == 'on'
+ART_PIECE_PROB = float(os.getenv('ART_PIECE_PROB', '0.0'))  # chance a post-window composes art-for-review
+
 
 def get_pacific_time():
     """Get current time in Pacific timezone"""
@@ -165,6 +169,17 @@ def run_daemon():
                 logger.error(f"Error checking active threads: {e}")
 
             # ═══════════════════════════════════════════════════════════════
+            # 1.7 VEX ART — deliver finished on-demand pieces + post approved self-initiated pieces
+            # ═══════════════════════════════════════════════════════════════
+            if ART_ENGINE_ON and getattr(bot, 'art_engine_on', False):
+                try:
+                    from vexbot import art_integration
+                    art_integration.run_art_jobs(bot)      # launch/deliver ack-then-deliver jobs
+                    art_integration.post_approved(bot)     # post pieces Riley approved
+                except Exception as e:
+                    logger.error(f"Error in art delivery: {e}")
+
+            # ═══════════════════════════════════════════════════════════════
             # 2. AUTONOMOUS POSTING
             # ═══════════════════════════════════════════════════════════════
             should_post = False
@@ -178,6 +193,16 @@ def run_daemon():
             if should_post and random.random() < ABSENCE_PROB:
                 # Choosing silence — the posts she doesn't make are part of being alive.
                 logger.info("Choosing silence this window (absence).")
+                last_post_time = current_time
+                next_post_interval = random.randint(POST_INTERVAL_MIN, POST_INTERVAL_MAX)
+            elif should_post and ART_ENGINE_ON and getattr(bot, 'art_engine_on', False) and random.random() < ART_PIECE_PROB:
+                # self-initiated, approval-first: compose a piece into the review queue (does not post)
+                logger.info("Composing a self-initiated art piece for review (approval-first)...")
+                try:
+                    from vexbot import art_integration, art_engine
+                    art_integration.compose_for_review(bot, random.choice(art_engine.THEMES))
+                except Exception as e:
+                    logger.error(f"Error launching art compose: {e}")
                 last_post_time = current_time
                 next_post_interval = random.randint(POST_INTERVAL_MIN, POST_INTERVAL_MAX)
             elif should_post:
