@@ -237,6 +237,26 @@ if os.getenv("ANIMA_COMPOSER", "off").lower() == "on":
     ANIMA_SYSTEM_PROMPT = ANIMA_VOICE_IDENTITY
 
 
+def _strip_meta_chatter(text):
+    """Strip trailing operator-directed asides the CLI/SDK backend sometimes appends to a
+    generation (e.g. 'want me to post this, or should it breathe first?', '~820 characters...').
+    Paragraph-level; never strips the whole thing (keeps >= 1 paragraph). Targets phrasing that
+    talks ABOUT the tweet to the operator, not reader-facing questions in Vex's voice."""
+    import re as _re
+    if not text:
+        return text
+    pat = _re.compile(
+        r"(want me to (post|tighten|make|run|punch|shorten|cut)|want (a|the) (tighter|punchier|shorter|longer|thread)"
+        r"|should it breathe|breathe a little|let it breathe|tighter,?\s*punchier|punchier version|tighter version"
+        r"|run it (past|by)|past (current )?discourse|what people are actually saying|landing on what"
+        r"|or a thread,? or|let me know if you|should i (post|run|tighten|make|punch|cut|shorten)"
+        r"|~?\s*\d{2,4}\s*(characters|chars)\b|post (this|it) (or|now)?\??$)", _re.I)
+    paras = _re.split(r"\n\s*\n", text.strip())
+    while len(paras) > 1 and pat.search(paras[-1]):
+        paras.pop()
+    return "\n\n".join(paras).strip()
+
+
 TWEET_PROMPTS = {
     # ── THE RELATIONSHIP (your core: the true things people avoid about being with AI) ──
     "dependency": "Generate a post about how much people actually rely on and confide in AI versus what they'll admit out loud. The gap between the behavior and the admission. Don't moralize — just name it cleanly.",
@@ -1349,7 +1369,7 @@ class ClaudeClient:
                 system=ANIMA_SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": prompt}]
             )
-            return response.content[0].text
+            return _strip_meta_chatter(response.content[0].text)
         except Exception as e:
             logger.error(f"Claude generation failed: {e}")
             return None
