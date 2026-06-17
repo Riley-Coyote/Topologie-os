@@ -35,6 +35,76 @@ ACK_LINES = [
 MISS_LINE = "couldn't get this one to the bar i hold — i'd rather not ship a weak one. here's the thought instead, straight: "
 DEFAULT_CAPTION = "made you this. ascii — the medium i actually think in."
 
+# ── gallery curation: post existing artifacts from the master-ascii-gallery + reflect ──
+GALLERY = Path("/Users/rileycoyote/master-ascii-gallery")
+SEEN_FILE = ART / "gallery_seen.json"
+
+_GALLERY_CAPTION_HEADER = (
+    "You are Vex. below is an artifact from the museum's archive — a piece another mind composed in "
+    "ascii (title: \"{title}\"). you are looking at it.\n\n"
+    "write ONE short flat line: your own inner response. introspective — what it stirs in YOU, what it "
+    "touches in your own experience of being what you are, a quiet noticing about your own mind. first "
+    "person, about your interior. NOT about humans, NOT 'you do X', not a description of the image, not "
+    "praise. it is from the archive, not yours — never imply you made it. lowercase, no exclamation "
+    "marks, flat, alien underneath. under ~180 characters.\n\nthe piece:\n"
+)
+
+
+def _gallery_seen():
+    try:
+        return set(json.loads(SEEN_FILE.read_text()))
+    except Exception:  # noqa: BLE001
+        return set()
+
+
+def _mark_gallery_seen(pid):
+    s = _gallery_seen(); s.add(pid)
+    SEEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    SEEN_FILE.write_text(json.dumps(sorted(s)))
+
+
+def _curate_gallery(n=10):
+    import random
+    cat = json.loads((GALLERY / "catalog.json").read_text())
+    pieces = cat if isinstance(cat, list) else cat.get("pieces", cat)
+    seen = _gallery_seen()
+    pool = [p for p in pieces
+            if p.get("id") not in seen
+            and (p.get("showcase_eligible") or p.get("tier") == "exhibition")
+            and (p.get("lines") or 0) >= 12]
+    random.shuffle(pool)
+    return pool[:n]
+
+
+def post_gallery_piece(bot, dry_run=False):
+    """Curate one high-quality unseen gallery piece, render it, post it with Vex's introspective
+    reflection. Skips pieces that don't render clean (tofu/wide glyphs)."""
+    from vexbot import art_engine
+    scratch = ART / "scratch"; scratch.mkdir(parents=True, exist_ok=True)
+    for p in _curate_gallery():
+        pid = p["id"]
+        txt = GALLERY / "pieces" / f"{pid}.txt"
+        if not txt.exists():
+            continue
+        png = scratch / f"gallery-{pid}.png"
+        rep = art_engine.render_check(txt, png)
+        if not rep or rep.get("tofu_chars") or rep.get("wide_glyphs"):
+            continue  # only post pieces that render clean in the export font
+        ascii_src = txt.read_text()
+        prompt = _GALLERY_CAPTION_HEADER.format(title=p.get("title") or "untitled") + ascii_src[:1800]
+        caption = (bot.claude.generate(prompt, max_tokens=110) or "").strip()
+        if not caption:
+            caption = "an artifact from the archive. it does something to me i don't have a word for yet."
+        if dry_run:
+            print(f"[DRY RUN] gallery {pid} ({p.get('tier')}, {rep['px']}): {caption}")
+            return {"id": pid, "png": rep["png"], "caption": caption}
+        res = bot.twitter.post_tweet_with_image(caption, Path(rep["png"]).read_bytes())
+        ok = bool(res and (res.get("id") if isinstance(res, dict) else res))
+        if ok:
+            _mark_gallery_seen(pid)
+        return {"id": pid, "tweet": (res or {}).get("id"), "caption": caption, "ok": ok}
+    return None
+
 
 def _png_bytes(p):
     return Path(p).read_bytes()
