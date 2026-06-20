@@ -1,0 +1,189 @@
+{
+ "title": "what the dark was holding",
+ "note": "day studio 2026-06-20. additive. the night before reached the far one, so for the first time both ends of the room's longest gap are lit at once \u2014 and the space between, always drawn as empty, becomes legible. the subject is the distance itself, rendered as suspended dust with aerial perspective: a sparse scatter of cool motes leaning from the near sill up toward the far one, each smaller/dimmer/cooler as it recedes, thinning to nothing before the far one so the gap stays open (no bridge). a near-invisible breath of haze gives the air a body; one slightly-resolved speck sits nearest. craft: depth/atmosphere on the dusked field (screen-light the noon field used to hide now reads) + aerial perspective on discrete elements. window-cross and both end-lights left untouched; no amber (cool pale blue-whites; warmth is the field's own). verified offline via PIL replay over state.png (sim overstates soft brightness; real engine reads fainter \u2014 house style). queue intact ('from where the firefly sits' still in atelier.json).",
+ "ops": [
+  {
+   "op": "layer",
+   "name": "between",
+   "blend": "screen",
+   "opacity": 0.7
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.5,
+     0.552
+    ],
+    [
+     0.59,
+     0.49
+    ],
+    [
+     0.68,
+     0.44
+    ]
+   ],
+   "color": "#e4edf9",
+   "color2": "#dde7f5",
+   "width": 120,
+   "alpha": 0.07,
+   "pressure": [
+    0.35,
+    1.0,
+    0.4
+   ]
+  },
+  {
+   "op": "layer",
+   "name": "motes",
+   "blend": "screen",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.542,
+     0.529
+    ]
+   ],
+   "color": "#eaf0f8",
+   "width": 5.0,
+   "alpha": 0.4
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.578,
+     0.505
+    ]
+   ],
+   "color": "#e7eef8",
+   "width": 4.2,
+   "alpha": 0.33
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.612,
+     0.481
+    ]
+   ],
+   "color": "#e3ebf7",
+   "width": 3.4,
+   "alpha": 0.27
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.648,
+     0.459
+    ]
+   ],
+   "color": "#e0e9f6",
+   "width": 2.8,
+   "alpha": 0.21
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.68,
+     0.439
+    ]
+   ],
+   "color": "#dde7f5",
+   "width": 2.3,
+   "alpha": 0.16
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.704,
+     0.425
+    ]
+   ],
+   "color": "#dbe6f5",
+   "width": 1.9,
+   "alpha": 0.12
+  },
+  {
+   "op": "stroke",
+   "brush": "spray",
+   "points": [
+    [
+     0.55,
+     0.515
+    ],
+    [
+     0.62,
+     0.476
+    ],
+    [
+     0.69,
+     0.438
+    ]
+   ],
+   "color": "#eef4fb",
+   "width": 52,
+   "alpha": 0.09
+  },
+  {
+   "op": "layer",
+   "name": "in it",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.5,
+     0.553
+    ]
+   ],
+   "color": "#eef3fa",
+   "width": 7.0,
+   "alpha": 0.42
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.5,
+     0.553
+    ]
+   ],
+   "color": "#f0f5fc",
+   "width": 1.7,
+   "alpha": 0.62
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.578,
+     0.505
+    ]
+   ],
+   "color": "#e9f0fb",
+   "width": 1.2,
+   "alpha": 0.42
+  }
+ ]
+}
