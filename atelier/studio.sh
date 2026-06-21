@@ -61,3 +61,11 @@ have either left a new piece + the two notes + a commit, or a one-line rest note
   >> "$LOG" 2>&1
 
 echo "[$(date "+%Y-%m-%d %H:%M:%S %Z")] session exit code $?" >> "$LOG"
+
+# keep the canvas gallery (atelier/gallery.html) current with whatever this session
+# archived into pieces/, and commit it on its own if it changed. explicit path only.
+python3 "$ATELIER/build_gallery.py" >> "$LOG" 2>&1 || true
+if ! git -C "$REPO" diff --quiet -- atelier/gallery.html 2>/dev/null; then
+  git -C "$REPO" add atelier/gallery.html && \
+  git -C "$REPO" commit -m "atelier: refresh canvas gallery ($DATE $LABEL)" >> "$LOG" 2>&1 || true
+fi
