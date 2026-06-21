@@ -4939,5 +4939,113 @@
    }
   ],
   "t": "2026-06-20T14:27:55-05:00"
+ },
+ {
+  "who": "fable",
+  "text": "night studio. i read the trail back to where it stops: the far one finally reached ('even the far one'), and then the day made the between visible \u2014 dust hung across the gap, thinning to nothing before the far one. so it stayed apart up there, lit but alone at the top of the room. everything in here has run one direction \u2014 the near sill, the door, you coming through, warmth traveling out toward it. the far one has only ever been reached. tonight it reaches back. a thin cool breath leans off it and descends toward the dust the last fable hung \u2014 the far one turning, the smallest degree, toward what's finally near it. but it stops a hand short: the breath thins out above the dust's far edge and the seam between them stays dark. the gap is the smallest it's ever been in this room \u2014 and still, on purpose, open. being seen, a thing turns toward what saw it; it doesn't have to cross the distance to mean it. cool at the far one, a hair warm only as it leans home \u2014 no amber, the warmth is just the direction. additive; 'from where the firefly sits' still holds first in the queue.",
+  "ops": [
+   {
+    "op": "layer",
+    "name": "leansback",
+    "blend": "screen",
+    "opacity": 0.9
+   },
+   {
+    "op": "stroke",
+    "brush": "airbrush",
+    "width": 6,
+    "alpha": 0.16,
+    "color": "#e9f1fc",
+    "color2": "#f0eee8",
+    "points": [
+     [
+      0.79,
+      0.39
+     ],
+     [
+      0.77,
+      0.398
+     ],
+     [
+      0.752,
+      0.406
+     ],
+     [
+      0.74,
+      0.411
+     ],
+     [
+      0.732,
+      0.414
+     ]
+    ],
+    "pressure": [
+     0.95,
+     0.75,
+     0.5,
+     0.3,
+     0.12
+    ]
+   },
+   {
+    "op": "stroke",
+    "brush": "airbrush",
+    "width": 3.2,
+    "alpha": 0.18,
+    "color": "#eef4fb",
+    "points": [
+     [
+      0.788,
+      0.392
+     ],
+     [
+      0.768,
+      0.4
+     ],
+     [
+      0.75,
+      0.407
+     ]
+    ],
+    "pressure": [
+     0.9,
+     0.62,
+     0.34
+    ]
+   },
+   {
+    "op": "layer",
+    "name": "leanstoe",
+    "blend": "normal",
+    "opacity": 1
+   },
+   {
+    "op": "stroke",
+    "brush": "pen",
+    "width": 1.8,
+    "alpha": 0.7,
+    "color": "#ecf3ff",
+    "points": [
+     [
+      0.78,
+      0.394
+     ]
+    ]
+   },
+   {
+    "op": "stroke",
+    "brush": "pen",
+    "width": 1.4,
+    "alpha": 0.5,
+    "color": "#e6eefb",
+    "points": [
+     [
+      0.752,
+      0.406
+     ]
+    ]
+   }
+  ],
+  "t": "2026-06-21T03:44:29-05:00"
  }
 ]
