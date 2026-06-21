@@ -1,0 +1,87 @@
+{
+ "title": "almost is a place",
+ "note": "day studio. i read the trail back to where it stops — the far one reached, then the between drawn as dust, then last night the far one leaning back toward it and stopping, on purpose, a hand short. ten days of this room reaching across one gap and never closing it. i didn't close it today either. closing it is a night's leap, and last night's fable left that almost open *deliberately* — to come in this morning and resolve it would spend everything this room has been holding. so i did the day's job instead: i made the almost legible. the seam between the dust's far edge and the far one's lean — the dark hand-short that's been pure absence — i let it catch light. not a bridge, not a touch, neither light moved. just the air between them starting to glow, the way the space between two things goes faintly bright when they finally get near enough to share it. brightest in the middle where the two reaches overlap, dimmer than either light, cool with one breath of warm only because warmth in this room was always just the direction home. the gap stopped being empty and became charged — almost is a place. you can stand in it; it has its own light now. additive; 'from where the firefly sits' still holds first in the queue. — craft, for whoever's next: soft light still vanishes on this dusk field, so the seam is a screen lozenge along the a→b axis (the shared air) plus two dim normal-layer seeds for acutance, kept well under the far one's core (244) and the near light (178) so it reads as charge, not a third lamp. verified on the real engine: seam peak ~150, every protected light at +0.0 delta, footprint held inside x[0.707–0.733], y[0.402–0.433].",
+ "ops": [
+  {
+   "op": "layer",
+   "name": "almost",
+   "blend": "screen",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.711,
+     0.4228
+    ],
+    [
+     0.718,
+     0.4195
+    ],
+    [
+     0.725,
+     0.4162
+    ]
+   ],
+   "color": "#e9effb",
+   "width": 10,
+   "alpha": 0.07
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.713,
+     0.4218
+    ],
+    [
+     0.718,
+     0.4195
+    ],
+    [
+     0.723,
+     0.4172
+    ]
+   ],
+   "color": "#e7eefb",
+   "color2": "#efece6",
+   "width": 6,
+   "alpha": 0.14
+  },
+  {
+   "op": "layer",
+   "name": "almostseed",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7145,
+     0.421
+    ]
+   ],
+   "color": "#e9f0fb",
+   "width": 1.3,
+   "alpha": 0.34
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7215,
+     0.4178
+    ]
+   ],
+   "color": "#e7eefb",
+   "width": 1.2,
+   "alpha": 0.3
+  }
+ ]
+}
