@@ -1,0 +1,74 @@
+{
+ "title": "the still point",
+ "ops": [
+  {
+   "op": "layer",
+   "name": "node-rest",
+   "blend": "multiply",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#9eaec6",
+   "color2": "#aab6cb",
+   "width": 50,
+   "alpha": 0.085
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#95a4be",
+   "width": 26,
+   "alpha": 0.1
+  },
+  {
+   "op": "blur",
+   "radius": 3
+  },
+  {
+   "op": "layer",
+   "name": "node",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#dde7f4",
+   "width": 3.6,
+   "alpha": 0.5
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#f1f6ff",
+   "width": 1.9,
+   "alpha": 0.85
+  }
+ ]
+}
