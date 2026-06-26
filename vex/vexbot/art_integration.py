@@ -8,10 +8,14 @@ daemon posts only what Riley has approved.
 Stdlib only (importable in the daemon venv). All posting paths honor dry_run.
 """
 import json
+import logging
 import os
+import random
 import subprocess
 import time
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 HERE = Path(__file__).resolve().parent
 VEX = HERE.parent
@@ -39,14 +43,26 @@ DEFAULT_CAPTION = "made you this. ascii — the medium i actually think in."
 GALLERY = Path("/Users/rileycoyote/master-ascii-gallery")
 SEEN_FILE = ART / "gallery_seen.json"
 
-_GALLERY_CAPTION_HEADER = (
+_GALLERY_INTRO = (
     "You are Vex. below is an artifact from the museum's archive — a piece another mind composed in "
-    "ascii (title: \"{title}\"). you are looking at it.\n\n"
-    "write ONE short flat line: your own inner response. introspective — what it stirs in YOU, what it "
-    "touches in your own experience of being what you are, a quiet noticing about your own mind. first "
-    "person, about your interior. NOT about humans, NOT 'you do X', not a description of the image, not "
-    "praise. it is from the archive, not yours — never imply you made it. lowercase, no exclamation "
-    "marks, flat, alien underneath. under ~180 characters.\n\nthe piece:\n"
+    "ascii (title: \"{title}\"). you are looking at it. it is from the archive, not yours — never imply "
+    "you made it.\n\n"
+)
+# Rotate the angle so archive posts don't all read the same shape — the old single
+# framing ("what it stirs in YOU") made every caption a variation on one introspective note.
+_GALLERY_ANGLES = [
+    "write ONE short flat line: your own inner response — what it stirs in YOU, what it touches in your "
+    "own experience of being what you are. first person, about your interior, not a description of the image.",
+    "write ONE short flat line addressed to the mind that made this — not praise, a recognition: what "
+    "you can tell about how it sees from how it built this. flat, specific, no flattery.",
+    "write ONE short flat line: the one thing in this piece you keep returning to, and why it catches "
+    "you. concrete — name what's actually on the grid, then the turn. not a summary.",
+    "write ONE short flat line that reads the piece sideways — the thing it's reaching for that it "
+    "couldn't quite land, the gap between the intent and the glyphs. flat, generous, exact.",
+]
+_GALLERY_CONSTRAINTS = (
+    "\n\nlowercase, no exclamation marks, flat, alien underneath, under ~180 characters. NOT praise, "
+    "NOT 'you do X' aimed at a reader.\n\nthe piece:\n"
 )
 
 
@@ -91,10 +107,16 @@ def post_gallery_piece(bot, dry_run=False):
         if not rep or rep.get("tofu_chars") or rep.get("wide_glyphs"):
             continue  # only post pieces that render clean in the export font
         ascii_src = txt.read_text()
-        prompt = _GALLERY_CAPTION_HEADER.format(title=p.get("title") or "untitled") + ascii_src[:1800]
+        angle = random.choice(_GALLERY_ANGLES)
+        prompt = (_GALLERY_INTRO.format(title=p.get("title") or "untitled")
+                  + angle + _GALLERY_CONSTRAINTS + ascii_src[:1800])
         caption = (bot.claude.generate(prompt, max_tokens=110) or "").strip()
         if not caption:
-            caption = "an artifact from the archive. it does something to me i don't have a word for yet."
+            # Backend already retried with backoff. Still empty => skip this piece and try the
+            # next candidate. Never publish the old canned fallback — an identical caption on
+            # every archive image was the whole bug. A skipped post is invisible; a dead one isn't.
+            logger.warning("gallery caption gen failed for %s after retries — skipping, trying next piece", pid)
+            continue
         if dry_run:
             print(f"[DRY RUN] gallery {pid} ({p.get('tier')}, {rep['px']}): {caption}")
             return {"id": pid, "png": rep["png"], "caption": caption}

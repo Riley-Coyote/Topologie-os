@@ -21,8 +21,18 @@ It mimics the only slice of the anthropic.Anthropic client that bot.py uses:
 import asyncio
 import logging
 import os
+import time
 
 logger = logging.getLogger(__name__)
+
+# The Claude Code subscription path is a coding-agent harness pressed into service
+# as a plain text generator. It is intermittently flaky: the CLI occasionally emits
+# a result flagged is_error=True (surfacing as "Claude Code returned an error result:
+# success") or returns no text, then succeeds on a fresh attempt seconds later. These
+# are transient, so we retry with backoff inside the backend — every call site benefits
+# (especially the no-retry gallery-caption path). Tunable via env.
+_CLI_RETRIES = int(os.getenv("CLI_BACKEND_RETRIES", "3"))         # total attempts
+_CLI_BACKOFF = [float(s) for s in os.getenv("CLI_BACKEND_BACKOFF", "3,10").split(",")]
 
 # Used for the few call sites that pass no `system` (the should-reply JSON
 # decision and the image-description path). Keeps Claude Code's coding-agent
@@ -128,14 +138,25 @@ class _Messages:
         # Safe: the daemon is single-threaded.
         previous_key = os.environ.pop("ANTHROPIC_API_KEY", None)
         try:
-            text = asyncio.run(_generate(prompt, system, model))
+            last_err = None
+            attempts = max(1, _CLI_RETRIES)
+            for i in range(attempts):
+                try:
+                    text = asyncio.run(_generate(prompt, system, model))
+                    if text:
+                        if i:
+                            logger.info("CLI backend recovered on attempt %d/%d", i + 1, attempts)
+                        return _Response(text)
+                    last_err = RuntimeError("CLI backend returned an empty response")
+                except Exception as e:  # noqa: BLE001 — transient CLI faults; retry below
+                    last_err = e
+                logger.warning("CLI backend attempt %d/%d failed: %s", i + 1, attempts, last_err)
+                if i < attempts - 1:
+                    time.sleep(_CLI_BACKOFF[min(i, len(_CLI_BACKOFF) - 1)])
+            raise last_err if last_err else RuntimeError("CLI backend returned an empty response")
         finally:
             if previous_key is not None:
                 os.environ["ANTHROPIC_API_KEY"] = previous_key
-
-        if not text:
-            raise RuntimeError("CLI backend returned an empty response")
-        return _Response(text)
 
 
 class CLIBackendClient:
