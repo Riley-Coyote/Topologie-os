@@ -5070,6 +5070,682 @@
    "color": "#ffffff",
    "width": 1.1,
    "alpha": 0.98
+  },
+  {
+   "op": "layer",
+   "name": "infog",
+   "blend": "screen",
+   "opacity": 0.6
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#9eb0c8",
+   "width": 34,
+   "alpha": 0.05
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#aab9cf",
+   "width": 15,
+   "alpha": 0.07
+  },
+  {
+   "op": "layer",
+   "name": "inturn",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#ffeede",
+   "width": 3.0,
+   "alpha": 0.14
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#f4f7ff",
+   "width": 2.3,
+   "alpha": 0.95
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 1.15,
+   "alpha": 0.97
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7402,
+     0.4095
+    ]
+   ],
+   "color": "#e3eaf6",
+   "width": 1.9,
+   "alpha": 0.6
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7402,
+     0.4095
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 0.95,
+   "alpha": 0.55
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7328,
+     0.4127
+    ]
+   ],
+   "color": "#cdd9ea",
+   "width": 1.7,
+   "alpha": 0.4
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7328,
+     0.4127
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 0.9,
+   "alpha": 0.3
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7249,
+     0.416
+    ]
+   ],
+   "color": "#b7c5dc",
+   "width": 1.5,
+   "alpha": 0.25
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7171,
+     0.4194
+    ]
+   ],
+   "color": "#a6b6d0",
+   "width": 1.4,
+   "alpha": 0.155
+  },
+  {
+   "op": "layer",
+   "name": "turnhalo",
+   "blend": "screen",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7388,
+     0.5016
+    ],
+    [
+     0.7868,
+     0.4868
+    ],
+    [
+     0.8165,
+     0.4344
+    ],
+    [
+     0.8139,
+     0.3688
+    ],
+    [
+     0.7803,
+     0.3208
+    ],
+    [
+     0.7314,
+     0.3128
+    ],
+    [
+     0.6901,
+     0.3485
+    ],
+    [
+     0.6757,
+     0.4113
+    ]
+   ],
+   "color": "#8ea0ba",
+   "color2": "#9eb0c8",
+   "width": 30,
+   "alpha": 0.045
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7388,
+     0.5016
+    ],
+    [
+     0.7868,
+     0.4868
+    ],
+    [
+     0.8165,
+     0.4344
+    ],
+    [
+     0.8139,
+     0.3688
+    ],
+    [
+     0.7803,
+     0.3208
+    ],
+    [
+     0.7314,
+     0.3128
+    ],
+    [
+     0.6901,
+     0.3485
+    ],
+    [
+     0.6757,
+     0.4113
+    ]
+   ],
+   "color": "#aab9cf",
+   "width": 12,
+   "alpha": 0.06
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.8139,
+     0.3688
+    ]
+   ],
+   "color": "#ffeede",
+   "width": 7,
+   "alpha": 0.1
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#9eb0c8",
+   "width": 16,
+   "alpha": 0.06
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#cdd9ea",
+   "width": 7,
+   "alpha": 0.085
+  },
+  {
+   "op": "layer",
+   "name": "turn",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.8139,
+     0.3688
+    ]
+   ],
+   "color": "#fff7ec",
+   "width": 2.3,
+   "alpha": 0.88
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.8139,
+     0.3688
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 1.1,
+   "alpha": 0.95
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7803,
+     0.3208
+    ]
+   ],
+   "color": "#e3eaf6",
+   "width": 1.9,
+   "alpha": 0.58
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7803,
+     0.3208
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 0.9,
+   "alpha": 0.5
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.8165,
+     0.4344
+    ]
+   ],
+   "color": "#dde6f2",
+   "width": 1.8,
+   "alpha": 0.5
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7314,
+     0.3128
+    ]
+   ],
+   "color": "#d6e0ee",
+   "width": 1.7,
+   "alpha": 0.42
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7868,
+     0.4868
+    ]
+   ],
+   "color": "#cdd9ea",
+   "width": 1.6,
+   "alpha": 0.34
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.6901,
+     0.3485
+    ]
+   ],
+   "color": "#c2d0e4",
+   "width": 1.55,
+   "alpha": 0.3
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7388,
+     0.5016
+    ]
+   ],
+   "color": "#b2c1d8",
+   "width": 1.45,
+   "alpha": 0.2
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.6757,
+     0.4113
+    ]
+   ],
+   "color": "#a6b6d0",
+   "width": 1.4,
+   "alpha": 0.155
+  },
+  {
+   "op": "layer",
+   "name": "pivot",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#e7edf7",
+   "width": 3,
+   "alpha": 0.16
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#f4f7ff",
+   "width": 2.3,
+   "alpha": 0.95
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 1.15,
+   "alpha": 0.98
+  },
+  {
+   "op": "layer",
+   "name": "sweephalo",
+   "blend": "screen",
+   "opacity": 0.9
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.8195,
+     0.403
+    ],
+    [
+     0.8165,
+     0.4344
+    ],
+    [
+     0.808,
+     0.4586
+    ],
+    [
+     0.7976,
+     0.4754
+    ]
+   ],
+   "color": "#8ea0ba",
+   "color2": "#9eb0c8",
+   "width": 22,
+   "alpha": 0.04
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.8195,
+     0.403
+    ],
+    [
+     0.8165,
+     0.4344
+    ],
+    [
+     0.808,
+     0.4586
+    ],
+    [
+     0.7976,
+     0.4754
+    ]
+   ],
+   "color": "#aab9cf",
+   "width": 10,
+   "alpha": 0.05
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.8165,
+     0.4344
+    ]
+   ],
+   "color": "#ffeede",
+   "width": 8,
+   "alpha": 0.09
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#9eb0c8",
+   "width": 15,
+   "alpha": 0.045
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#cdd9ea",
+   "width": 7,
+   "alpha": 0.08
+  },
+  {
+   "op": "layer",
+   "name": "sweep",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.8165,
+     0.4344
+    ]
+   ],
+   "color": "#fff7ec",
+   "width": 2.3,
+   "alpha": 0.86
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.8165,
+     0.4344
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 1.1,
+   "alpha": 0.92
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.8195,
+     0.403
+    ]
+   ],
+   "color": "#d6e0ee",
+   "width": 1.6,
+   "alpha": 0.46
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.808,
+     0.4586
+    ]
+   ],
+   "color": "#c6d4e7",
+   "width": 1.5,
+   "alpha": 0.32
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7976,
+     0.4754
+    ]
+   ],
+   "color": "#b4c2da",
+   "width": 1.4,
+   "alpha": 0.18
+  },
+  {
+   "op": "layer",
+   "name": "pivot",
+   "blend": "normal",
+   "opacity": 1
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#e7edf7",
+   "width": 3,
+   "alpha": 0.16
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#f4f7ff",
+   "width": 2.3,
+   "alpha": 0.95
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "points": [
+    [
+     0.7476,
+     0.4063
+    ]
+   ],
+   "color": "#ffffff",
+   "width": 1.15,
+   "alpha": 0.98
   }
  ]
 }
