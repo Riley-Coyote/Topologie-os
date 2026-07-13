@@ -226,15 +226,29 @@ function tick(){
 }
 tick(); setInterval(tick, 15000);
 
-/* lazy-load + scale iframes */
-const io = new IntersectionObserver((ents)=>{
-  for(const e of ents){
-    if(!e.isIntersecting) continue;
-    const thumb = e.target, f = thumb.querySelector('iframe');
-    if(f && !f.src){ f.src = f.dataset.src; }
-    io.unobserve(thumb);
-  }
-},{root:document.querySelector('.body'),rootMargin:'300px'});
+/* thumbnail loader — deterministic, concurrency-limited, document (visible-first) order.
+   Guarantees every thumb loads without depending on IntersectionObserver timing, and
+   caps concurrent iframes so 38 pages don't all boot at once. A per-frame timeout keeps
+   a slow/backend page from stalling the queue. */
+const LOAD_CONCURRENCY = 5, LOAD_TIMEOUT = 8000;
+let loadGen = 0;
+function startLoading(){
+  const gen = ++loadGen;
+  const frames = [...grid.querySelectorAll('.thumb iframe')].filter(f=>!f.src);
+  let idx = 0, active = 0;
+  (function pump(){
+    if(gen !== loadGen) return;              // a newer render superseded this queue
+    while(active < LOAD_CONCURRENCY && idx < frames.length){
+      const f = frames[idx++]; active++;
+      let done = false;
+      const finish = ()=>{ if(done) return; done = true; active--; pump(); };
+      f.addEventListener('load', finish, {once:true});
+      f.addEventListener('error', finish, {once:true});
+      setTimeout(finish, LOAD_TIMEOUT);
+      f.src = f.dataset.src;
+    }
+  })();
+}
 
 function scaleThumb(thumb){
   const f = thumb.querySelector('iframe'); if(!f) return;
@@ -271,7 +285,10 @@ function render(){
     }
     grid.appendChild(cell(e,i));
   });
-  requestAnimationFrame(scaleAll);
+  // Call directly (not via requestAnimationFrame) — rAF is suspended for hidden/
+  // background tabs, which would leave thumbnails unscaled and unloaded. Reading
+  // clientWidth in scaleAll forces the synchronous layout we need.
+  scaleAll(); startLoading();
 }
 
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -287,7 +304,6 @@ function cell(e,i){
   const f = c.querySelector('iframe');
   f.addEventListener('load',()=>{ if(f.src){ f.classList.add('ready'); c.querySelector('.ph').style.display='none'; }});
   c.addEventListener('click',()=>openLb(i,c));
-  io.observe(c.querySelector('.thumb'));
   return c;
 }
 
