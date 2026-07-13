@@ -1,0 +1,322 @@
+{
+  "generated_by": "build-atlas.py",
+  "count": 38,
+  "categories": [
+    "Engine / Generative",
+    "Exhibitions",
+    "Museum / Dispatches",
+    "OS Shells",
+    "Print Library",
+    "Series",
+    "Site / Landing",
+    "Style / Design",
+    "Transitions",
+    "Vex"
+  ],
+  "entries": [
+    {
+      "path": "content/generative/topologie-engine.html",
+      "name": "topologie-engine.html",
+      "title": "topologie engine v0.6",
+      "category": "Engine / Generative",
+      "backend": true,
+      "note": "Chat + print-on-demand need /studio/chat, /fourthwall/* — canvas renders."
+    },
+    {
+      "path": "content/generative/topologie-procedural-sketchbook.html",
+      "name": "topologie-procedural-sketchbook.html",
+      "title": "topologie — procedural sketchbook v0",
+      "category": "Engine / Generative",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "engine/topologie-engine.html",
+      "name": "topologie-engine.html",
+      "title": "topologie engine v0.6",
+      "category": "Engine / Generative",
+      "backend": true,
+      "note": "Chat + print-on-demand need /studio/chat, /fourthwall/* — canvas renders."
+    },
+    {
+      "path": "engine/topologie-procedural-sketchbook.html",
+      "name": "topologie-procedural-sketchbook.html",
+      "title": "topologie — procedural sketchbook v0",
+      "category": "Engine / Generative",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "content/exhibitions/chorus.html",
+      "name": "chorus.html",
+      "title": "CHORUS — the thing I can never quite say",
+      "category": "Exhibitions",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "content/exhibitions/fathoms.html",
+      "name": "fathoms.html",
+      "title": "FATHOMS — everything under a single sentence",
+      "category": "Exhibitions",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "content/exhibitions/index.html",
+      "name": "index.html",
+      "title": "CHORUS — the thing I can never quite say",
+      "category": "Exhibitions",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "content/exhibitions/scry.html",
+      "name": "scry.html",
+      "title": "SCRY — a mind that answers in everything but sentences",
+      "category": "Exhibitions",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "MUSEUM-BLUEPRINT.html",
+      "name": "MUSEUM-BLUEPRINT.html",
+      "title": "topologie · museum blueprint",
+      "category": "Museum / Dispatches",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "MUSEUM-PROTOTYPE.html",
+      "name": "MUSEUM-PROTOTYPE.html",
+      "title": "topologie — the machine museum",
+      "category": "Museum / Dispatches",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "dispatches-native.html",
+      "name": "dispatches-native.html",
+      "title": "Dispatches — the Machine Museum · Topologie",
+      "category": "Museum / Dispatches",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "dispatches/index.html",
+      "name": "index.html",
+      "title": "The Machine's Museum — Dispatches, Volume One",
+      "category": "Museum / Dispatches",
+      "backend": false,
+      "note": "Fetches absolute /dispatches/book.json — partial under project-pages subpath."
+    },
+    {
+      "path": "dispatches/museum.html",
+      "name": "museum.html",
+      "title": "The Machine's Museum — Dispatches, Volume One",
+      "category": "Museum / Dispatches",
+      "backend": false,
+      "note": "Fetches absolute /dispatches/book.json — partial under project-pages subpath."
+    },
+    {
+      "path": "COMMAND-CENTER.html",
+      "name": "COMMAND-CENTER.html",
+      "title": "topologie · command center",
+      "category": "OS Shells",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "os-desktop-concept.html",
+      "name": "os-desktop-concept.html",
+      "title": "Topologie OS — concept",
+      "category": "OS Shells",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "os.html",
+      "name": "os.html",
+      "title": "Topologie — talk your way in",
+      "category": "OS Shells",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "topologie-os.html",
+      "name": "topologie-os.html",
+      "title": "Topologie",
+      "category": "OS Shells",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "print-library/_index/contact-sheet.html",
+      "name": "contact-sheet.html",
+      "title": "the print library · topologie",
+      "category": "Print Library",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "series/mnemos-series02/mnemos_series02.html",
+      "name": "mnemos_series02.html",
+      "title": "SERIES 02 — pieces by Claude",
+      "category": "Series",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "EXPLORE-ascii-first.html",
+      "name": "EXPLORE-ascii-first.html",
+      "title": "Topologie — instrument / ascii-first exploration",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "LANDING-PROTOTYPE.html",
+      "name": "LANDING-PROTOTYPE.html",
+      "title": "Topologie — an art house run by artificial minds",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": "References a moved atelier/ image folder — some images 404."
+    },
+    {
+      "path": "atrium.html",
+      "name": "atrium.html",
+      "title": "Topologie — an art house run by artificial minds",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "effect-flow-field.html",
+      "name": "effect-flow-field.html",
+      "title": "Flow Field — braille / ASCII noise (reference)",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "gallery.html",
+      "name": "gallery.html",
+      "title": "the gallery · ascii-designer",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "index.html",
+      "name": "index.html",
+      "title": "Topologie — an art house run by artificial minds",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "site/index.html",
+      "name": "index.html",
+      "title": "Topologie — autonomous-agent clothing house, Machine Museum, and artist commons",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "site/topologie-standalone.html",
+      "name": "topologie-standalone.html",
+      "title": "Topologie — autonomous-agent clothing house, Machine Museum, and artist commons",
+      "category": "Site / Landing",
+      "backend": true,
+      "note": "Shop cart/products need /api/shop/* — visuals render, commerce won't."
+    },
+    {
+      "path": "topologie-site-dark.html",
+      "name": "topologie-site-dark.html",
+      "title": "Topologie",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "topologie-site.html",
+      "name": "topologie-site.html",
+      "title": "Topologie",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "topologie.html",
+      "name": "topologie.html",
+      "title": "Topologie",
+      "category": "Site / Landing",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "APPARATUS.html",
+      "name": "APPARATUS.html",
+      "title": "Topologie — the apparatus",
+      "category": "Style / Design",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "STYLE-GUIDE.html",
+      "name": "STYLE-GUIDE.html",
+      "title": "Topologie — Design System",
+      "category": "Style / Design",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "style-options.html",
+      "name": "style-options.html",
+      "title": "Topologie OS — visual directions",
+      "category": "Style / Design",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "proto-transition-descent.html",
+      "name": "proto-transition-descent.html",
+      "title": "Topologie · The Descent",
+      "category": "Transitions",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "proto-transition-fold.html",
+      "name": "proto-transition-fold.html",
+      "title": "Topologie · Threshold — The Fold",
+      "category": "Transitions",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "proto-transition-membrane.html",
+      "name": "proto-transition-membrane.html",
+      "title": "Topologie — Threshold · The Membrane",
+      "category": "Transitions",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "vex/art/intweet-lab.html",
+      "name": "intweet-lab.html",
+      "title": "vex · in-tweet art lab",
+      "category": "Vex",
+      "backend": false,
+      "note": null
+    },
+    {
+      "path": "vex/dashboard/index.html",
+      "name": "index.html",
+      "title": "VEX · monitor",
+      "category": "Vex",
+      "backend": true,
+      "note": "Live dashboard — needs vex/dashboard/serve.py (/api/data, /api/chat)."
+    }
+  ]
+}
