@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flow Field — braille / ASCII noise (reference)</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FLOW FIELD — a reference for "that effect behind the sentence"
+   what it is: a domain-warped fBm (fractal) noise field, rendered
+   into Unicode braille dots via ordered (Bayer) dithering.
+   engine: DÆMON  ·  scenes: bg (calm drift) / field (cursor-reactive)
+   ============================================================ */
+:root{
+  --void:#06070a; --bone:#f4f1ea;
+  --cel:hsl(152 46% 62%); --cel-glow:rgba(150,232,200,.45);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --chi:'DotGothic16',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--void);overflow:hidden}
+body{color:var(--bone);font-family:var(--mono)}
+
+/* the field fills the screen, bright + clear */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--void)}
+.stage pre{
+  margin:0;font-family:var(--mono);font-weight:400;
+  font-size:13px;line-height:.92;letter-spacing:0;white-space:pre;
+  color:var(--bone);
+  text-shadow:0 0 6px var(--cel-glow);
+  display:none;
+}
+.stage pre.on{display:block}
+
+/* legend / controls */
+.legend{
+  position:fixed;left:20px;bottom:18px;z-index:10;max-width:min(92vw,560px);
+  background:rgba(6,7,10,.55);backdrop-filter:blur(8px);
+  border:1px solid rgba(244,241,234,.14);padding:14px 16px;
+}
+.legend .name{font-family:var(--chi);font-size:15px;letter-spacing:.04em;color:var(--cel);
+  filter:drop-shadow(0 0 6px var(--cel-glow));margin-bottom:8px}
+.legend .what{font-size:11.5px;line-height:1.6;color:rgba(244,241,234,.78);margin:0 0 10px}
+.legend .what b{color:var(--bone);font-weight:500}
+.legend .ask{font-size:10.5px;line-height:1.6;color:rgba(244,241,234,.5);border-top:1px solid rgba(244,241,234,.12);padding-top:9px;margin-bottom:11px}
+.legend .ask code{color:var(--cel);font-family:var(--mono)}
+.row{display:flex;flex-wrap:wrap;gap:7px}
+.btn{font-family:var(--chi);font-size:10.5px;letter-spacing:.03em;color:var(--bone);
+  background:transparent;border:1px solid rgba(244,241,234,.2);padding:7px 11px;cursor:pointer;
+  transition:border-color .2s,color .2s,background .2s}
+.btn:hover{border-color:var(--cel);color:var(--cel)}
+.btn.on{background:var(--cel);color:var(--void);border-color:var(--cel)}
+.hint{position:fixed;right:20px;top:16px;z-index:10;font-family:var(--mono);font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.32)}
+@media(max-width:640px){.stage pre{font-size:10px}}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <pre class="on" data-braille data-scene="bg"        data-cols="150" data-rows="72" data-fps="26" aria-hidden="true"></pre>
+  <pre          data-braille data-scene="field"     data-cols="150" data-rows="72" data-fps="30" aria-hidden="true"></pre>
+  <pre          data-braille data-scene="wave"      data-cols="150" data-rows="72" data-fps="26" aria-hidden="true"></pre>
+  <pre          data-braille data-scene="physarum"  data-cols="150" data-rows="72" data-fps="30" aria-hidden="true"></pre>
+</div>
+
+<div class="hint">move your cursor</div>
+
+<div class="legend">
+  <div class="name" id="nm">FLOW FIELD · bg (calm drift)</div>
+  <p class="what">a <b>domain-warped fBm noise field</b> (fractal value-noise, flow-warped), rendered into <b>Unicode braille</b> dots by <b>ordered (Bayer) dithering</b>. monochrome bone + one celadon accent. <span id="reactive" style="display:none">— this one <b>ripples away from your cursor.</b></span></p>
+  <p class="ask">ask for it like: <code>a procedural braille flow-field — domain-warped fractal noise, dot-matrix rendered</code> · engine = DÆMON, scene = the name below.</p>
+  <div class="row">
+    <button class="btn on" data-scene="bg">bg · calm drift</button>
+    <button class="btn" data-scene="field">field · cursor-reactive</button>
+    <button class="btn" data-scene="wave">wave · oscillation</button>
+    <button class="btn" data-scene="physarum">physarum · slime-mould</button>
+  </div>
+</div>
+
+<script src="system/braille.js"></script>
+<script>
+(() => {
+  'use strict';
+  const stage = document.getElementById('stage');
+  const nm = document.getElementById('nm');
+  const reactive = document.getElementById('reactive');
+  const pres = [...stage.querySelectorAll('pre')];
+  const NAMES = {
+    bg:'FLOW FIELD · bg (calm drift)',
+    field:'FLOW FIELD · field (cursor-reactive)',
+    wave:'WAVE · stacked oscillation',
+    physarum:'PHYSARUM · slime-mould network',
+  };
+  function show(scene){
+    pres.forEach(p => p.classList.toggle('on', p.dataset.scene === scene));
+    document.querySelectorAll('.btn').forEach(b => b.classList.toggle('on', b.dataset.scene === scene));
+    nm.textContent = NAMES[scene] || scene;
+    reactive.style.display = (scene === 'field' || scene === 'physarum') ? 'inline' : 'none';
+  }
+  document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => show(b.dataset.scene)));
+  // pointer → engine (cursor-reactive scenes), and tracked for the reduced-motion fallback
+  const ptr = { x:-9999, y:-9999, active:false };
+  window.addEventListener('pointermove', e => {
+    ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
+    if (window.DAEMON_BRAILLE) window.DAEMON_BRAILLE.setMouse(e.clientX, e.clientY, true);
+  }, { passive:true });
+  window.addEventListener('pointerleave', () => { ptr.active = false; }, { passive:true });
+
+  // The engine freezes under prefers-reduced-motion. But this page IS a motion
+  // reference — the whole point is to SEE it move — so when the engine is in its
+  // reduced (frozen) mode, drive the visible field ourselves, every frame.
+  function force(){
+    const dbl = window.DAEMON_BRAILLE;
+    if (dbl && dbl.reduced){
+      const c = dbl.canvases.find(c => c.el.classList.contains('on'));
+      if (c){
+        const t = performance.now()/1000;
+        try {
+          const r = c.el.getBoundingClientRect();
+          if (r.width){
+            c.mouse.x = Math.min(1, Math.max(0, (ptr.x - r.left)/r.width));
+            c.mouse.y = Math.min(1, Math.max(0, (ptr.y - r.top)/r.height));
+            c.mouse.active = ptr.active;
+          }
+          if (c.stepFn) c.stepFn(c.env(), 0.033, t);
+          c.render(t);
+        } catch(e){}
+      }
+    }
+    requestAnimationFrame(force);
+  }
+  requestAnimationFrame(force);
+})();
+</script>
+</body>
+</html>

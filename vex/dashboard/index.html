@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VEX · monitor</title>
+<style>
+  :root{
+    /* monochrome — luca near-black layers + warm-neutral ink. color is luminance, no hue. */
+    --bg:#0e0e10; --panel:#141416; --panel2:#1a1a1c;
+    --ink:rgba(244,243,240,.93); --ink-bright:rgba(249,248,245,1);
+    --muted:rgba(194,192,188,.54); --faint:rgba(140,138,134,.30);
+    --line:rgba(220,219,216,.07); --line2:rgba(220,219,216,.13);
+    /* accents collapse to the ink itself — brightness carries emphasis, not hue */
+    --acc:rgba(244,243,240,.93); --acc-dim:rgba(220,219,216,.22);
+    --them:rgba(194,192,188,.45);
+    --ok:rgba(244,243,240,.93); --warn:rgba(210,208,204,.55); --bad:rgba(249,248,245,1);
+    --r:6px; --pad:16px;
+
+    /* ---- type · two voices: SF Pro Text (read) + SF Mono (data register) ---- */
+    --font-sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',system-ui,sans-serif;
+    --font-mono:'SF Mono',ui-monospace,'Geist Mono','JetBrains Mono',Menlo,monospace;
+    --mono:var(--font-mono); /* legacy alias */
+    /* modular scale ~1.2 */
+    --type-2xs:9.5px; --type-xs:10.5px; --type-sm:11.5px; --type-md:13px;
+    --type-base:14px; --type-lg:17px; --type-xl:20px;
+    /* weight · ceiling 500 */
+    --w-light:300; --w-reg:400; --w-med:500;
+    /* tracking */
+    --track-display:-.02em; --track-heading:-.01em; --track-body:0;
+    --track-label:.1em; --track-label-wide:.14em; --track-wordmark:.22em; --track-mono:.01em;
+    /* leading */
+    --lead-tight:1.1; --lead-display:1.05; --lead-heading:1.25; --lead-body:1.6; --lead-label:1;
+    /* measure — cap the runaway reading text */
+    --measure-read:62ch; --measure-bubble:58ch;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--font-sans); font-size:var(--type-base); line-height:var(--lead-body);
+    letter-spacing:0; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+  a{color:var(--acc); text-decoration:none}
+  a:hover{text-decoration:underline}
+  ::selection{background:rgba(220,219,216,.14); color:var(--ink-bright)}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:rgba(220,219,216,.10);border-radius:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* ---- header ---- */
+  header{
+    position:sticky; top:0; z-index:20; background:rgba(8,8,10,.9);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    padding:12px var(--pad);
+  }
+  .hrow{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .brand{display:flex; align-items:baseline; gap:10px}
+  .brand b{font-family:var(--font-sans); font-size:var(--type-lg); font-weight:var(--w-med); letter-spacing:var(--track-wordmark); text-transform:uppercase; color:var(--ink)}
+  .brand .at{font-family:var(--font-mono); color:var(--muted); font-size:var(--type-sm); letter-spacing:var(--track-mono)}
+  .spacer{flex:1}
+  .stat{display:flex; flex-direction:column; line-height:var(--lead-tight); min-width:54px}
+  .stat .n{font-family:var(--font-mono); font-size:var(--type-lg); font-weight:var(--w-med); letter-spacing:var(--track-heading); font-variant-numeric:tabular-nums}
+  .stat .l{font-family:var(--font-mono); font-size:var(--type-2xs); color:var(--muted); text-transform:uppercase; letter-spacing:var(--track-label); margin-top:4px}
+  .status{font-family:var(--font-mono); display:flex; align-items:center; gap:7px; font-size:var(--type-sm); color:var(--muted); letter-spacing:var(--track-mono); font-variant-numeric:tabular-nums}
+  .dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--faint)}
+  .dot.green{background:var(--ink); animation:dotCore 13s ease-in-out infinite}
+  .dot.green::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(circle,rgba(220,219,216,.45),transparent 68%);animation:dotHalo 7s ease-in-out infinite}
+  .dot.amber{background:var(--muted)}
+  .dot.red{background:transparent;box-shadow:inset 0 0 0 1px var(--faint)}
+  @keyframes dotHalo{0%,100%{opacity:.22;transform:scale(.7)}50%{opacity:.85;transform:scale(1.35)}}
+  @keyframes dotCore{0%,100%{opacity:.9}47%{opacity:1}71%{opacity:.62}}
+  .btn{
+    font-family:var(--font-mono); font-size:var(--type-sm); color:var(--ink); background:var(--panel);
+    border:1px solid var(--line2); border-radius:var(--r); padding:6px 11px; cursor:pointer; letter-spacing:.04em;
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .btn:hover{border-color:var(--acc-dim); color:var(--acc)}
+  .btn:active{background:var(--panel2)}
+  .btn:focus-visible{outline:2px solid var(--acc-dim); outline-offset:2px}
+
+  /* ---- tabs ---- */
+  nav.tabs{display:flex; gap:4px; margin-top:11px}
+  .tab{
+    font-family:var(--font-sans); font-size:var(--type-md); color:var(--muted); background:transparent;
+    border:none; border-bottom:2px solid transparent; padding:6px 12px 8px; cursor:pointer;
+    letter-spacing:var(--track-body); transition:color .15s, border-color .15s;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--acc); border-bottom-color:var(--acc)}
+  .tab:focus-visible{outline:2px solid var(--acc-dim); outline-offset:2px}
+
+  /* ---- layout ---- */
+  main{max-width:980px; margin:0 auto; padding:var(--pad)}
+  .view{display:none; animation:rise .3s ease both}
+  .view.active{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .filters{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px}
+  .chip{
+    font-family:var(--font-mono); font-size:var(--type-sm); color:var(--muted); background:var(--panel);
+    border:1px solid var(--line); border-radius:20px; padding:5px 12px; cursor:pointer; letter-spacing:.02em;
+    transition:all .14s;
+  }
+  .chip:hover{color:var(--ink); border-color:var(--line2)}
+  .chip.on{color:var(--bg); background:var(--acc); border-color:var(--acc); font-weight:var(--w-med)}
+  .chip:focus-visible{outline:2px solid var(--acc-dim); outline-offset:2px}
+
+  /* ---- feed cards ---- */
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r);
+    padding:14px 16px; margin-bottom:12px;
+  }
+  .card.post{border-left:2px solid var(--acc)}
+  .card.reply{border-left:2px solid var(--them)}
+  .meta{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:9px; font-size:11px; color:var(--muted)}
+  .badge{
+    font-family:var(--font-mono); font-size:var(--type-2xs); letter-spacing:var(--track-label); text-transform:uppercase; font-weight:var(--w-med);
+    padding:2px 7px; border-radius:4px; background:var(--panel2); border:1px solid var(--line2);
+  }
+  .badge.post{color:var(--acc)} .badge.reply{color:var(--them)}
+  .tag{font-family:var(--font-mono); font-size:var(--type-xs); color:var(--faint); letter-spacing:var(--track-mono); font-variant-numeric:tabular-nums}
+  .tag b{color:var(--muted); font-weight:400}
+  .quote{
+    font-family:var(--font-sans); border-left:2px solid var(--line2); padding:2px 0 2px 13px; margin:0 0 12px;
+    color:var(--muted); font-size:var(--type-base); line-height:var(--lead-body); max-width:var(--measure-read);
+    white-space:pre-wrap; word-break:break-word; text-wrap:pretty;
+  }
+  .quote .who{font-family:var(--font-mono); color:var(--them); font-size:var(--type-xs); letter-spacing:var(--track-mono); display:block; margin-bottom:6px}
+  .vex{font-family:var(--font-sans); font-size:var(--type-base); line-height:var(--lead-body); max-width:var(--measure-read); white-space:pre-wrap; word-break:break-word; text-wrap:pretty; color:var(--ink)}
+  .pill{font-family:var(--font-mono); font-size:var(--type-2xs); letter-spacing:.06em; padding:1px 7px; border-radius:10px; border:1px solid var(--line2); color:var(--muted); font-variant-numeric:tabular-nums}
+  .pill.warm{color:var(--acc); border-color:var(--acc-dim)}
+  .open{font-family:var(--font-mono); margin-left:auto; font-size:var(--type-xs); letter-spacing:.02em}
+
+  /* ---- threads ---- */
+  .tcols{display:grid; grid-template-columns:248px 1fr; gap:16px}
+  .people{display:flex; flex-direction:column; gap:5px}
+  .sortbar{display:flex; gap:5px; margin-bottom:9px; font-size:10px; color:var(--muted); align-items:center}
+  .person{
+    text-align:left; font-family:var(--font-mono); background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--r); padding:9px 11px; cursor:pointer; transition:all .14s; color:var(--ink);
+  }
+  .person:hover{border-color:var(--line2)}
+  .person.on{border-color:var(--acc); background:var(--panel2)}
+  .person:focus-visible{outline:2px solid var(--acc-dim); outline-offset:1px}
+  .person .h{font-family:var(--font-mono); font-size:var(--type-sm); letter-spacing:var(--track-mono); line-height:var(--lead-heading); display:flex; justify-content:space-between; align-items:center}
+  .person .h .c{color:var(--muted); font-size:var(--type-xs); font-variant-numeric:tabular-nums}
+  .wbar{height:3px; background:var(--line2); border-radius:3px; margin-top:8px; overflow:hidden}
+  .wbar i{display:block; height:100%; background:var(--acc)}
+  .person .sub{font-family:var(--font-mono); font-size:var(--type-2xs); color:var(--faint); margin-top:7px; display:flex; justify-content:space-between; font-variant-numeric:tabular-nums}
+
+  .convo{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; min-height:60vh}
+  .convo .chead{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:12px; margin-bottom:14px; border-bottom:1px solid var(--line)}
+  .convo .chead b{font-family:var(--font-sans); font-size:var(--type-xl); font-weight:var(--w-light); letter-spacing:var(--track-display); line-height:var(--lead-display)}
+  .topics{display:flex; gap:5px; flex-wrap:wrap}
+  .ex{margin-bottom:18px}
+  .bub{font-family:var(--font-sans); padding:10px 14px; border-radius:10px; white-space:pre-wrap; word-break:break-word; max-width:min(84%, var(--measure-bubble)); font-size:var(--type-base); line-height:var(--lead-body); text-wrap:pretty}
+  .bub.them{background:var(--panel2); border:1px solid var(--line2); color:var(--ink); border-top-left-radius:3px}
+  .bub.vex{background:rgba(220,219,216,.055); border:1px solid rgba(220,219,216,.18); margin-left:auto; border-top-right-radius:3px}
+  .exmeta{font-family:var(--font-mono); font-size:var(--type-2xs); color:var(--faint); margin:5px 2px 0; display:flex; gap:8px; font-variant-numeric:tabular-nums}
+  .exmeta.r{justify-content:flex-end}
+  .wholine{font-family:var(--font-mono); font-size:var(--type-xs); font-weight:var(--w-med); letter-spacing:var(--track-label); text-transform:uppercase; margin:0 2px 6px; color:var(--muted)}
+  .wholine.r{text-align:right; color:var(--acc)}
+
+  /* ---- analysis ---- */
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px}
+  .pan{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:15px 16px}
+  .pan h3{font-family:var(--font-mono); margin:0 0 13px; font-size:var(--type-2xs); letter-spacing:var(--track-label-wide); text-transform:uppercase; color:var(--muted); font-weight:var(--w-med)}
+  .pan.wide{grid-column:1/-1}
+  .kv{font-family:var(--font-sans); display:flex; justify-content:space-between; gap:14px; font-size:var(--type-sm); line-height:var(--lead-heading); padding:4px 0; border-bottom:1px dotted var(--line); }
+  .kv:last-child{border-bottom:none}
+  .kv .v{font-family:var(--font-mono); color:var(--ink); letter-spacing:var(--track-mono); font-variant-numeric:tabular-nums} .kv .v.good{color:var(--ok)} .kv .v.bad{color:var(--bad)} .kv .v.warn{color:var(--warn)}
+  .bars{display:flex; flex-direction:column; gap:8px}
+  .bar{display:grid; grid-template-columns:120px 1fr 36px; gap:10px; align-items:center; font-size:var(--type-sm)}
+  .bar .lab{font-family:var(--font-sans); color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .bar .track{height:9px; background:var(--line); border-radius:5px; overflow:hidden}
+  .bar .track i{display:block; height:100%; background:var(--acc); border-radius:5px}
+  .bar .track i.them{background:var(--them)}
+  .bar .num{font-family:var(--font-mono); text-align:right; color:var(--muted); font-variant-numeric:tabular-nums}
+  .spark{display:flex; align-items:flex-end; gap:2px; height:80px; padding-top:6px; border-bottom:1px solid var(--line); position:relative}
+  .spark i{flex:1; background:var(--them); min-width:2px; border-radius:2px 2px 0 0; transition:height .2s}
+  .spark i.over{background:var(--bad)}
+  .marker{font-family:var(--font-mono); position:absolute; left:0; right:0; border-top:1px dashed var(--acc-dim); font-size:var(--type-2xs); color:var(--acc-dim); font-variant-numeric:tabular-nums}
+  .note{font-family:var(--font-sans); font-size:var(--type-base); color:var(--muted); line-height:var(--lead-body); max-width:var(--measure-read); text-wrap:pretty}
+  .note b{color:var(--ink); font-weight:var(--w-med)}
+  .note .h{color:var(--acc)}
+  .note ul{margin:10px 0 0; padding-left:18px}
+  .note li{margin-bottom:8px}
+  .callout{font-family:var(--font-sans); background:rgba(220,219,216,.04); border:1px solid var(--line2); border-left:2px solid var(--ink); border-radius:var(--r); padding:12px 14px; font-size:var(--type-base); line-height:var(--lead-body); max-width:var(--measure-read); color:var(--ink); margin-top:12px}
+  .callout .h{color:var(--bad); font-weight:var(--w-med)}
+  .phrases{display:flex; flex-direction:column; gap:4px}
+  .phrase{font-family:var(--font-mono); display:flex; justify-content:space-between; gap:14px; font-size:var(--type-sm); line-height:var(--lead-heading); padding:4px 0; border-bottom:1px dotted var(--line)}
+  .phrase code{color:var(--ink); background:none}
+  .phrase .x{color:var(--warn); font-variant-numeric:tabular-nums}
+
+  .empty{font-family:var(--font-sans); color:var(--faint); text-align:center; padding:40px; font-size:var(--type-sm); line-height:var(--lead-body)}
+  .empty code{font-family:var(--font-mono)}
+  .loading{font-family:var(--font-sans); color:var(--muted); text-align:center; padding:60px; font-size:var(--type-sm)}
+  footer{font-family:var(--font-mono); max-width:980px; margin:0 auto; padding:8px var(--pad) 30px; color:var(--faint); font-size:var(--type-xs); letter-spacing:var(--track-mono); display:flex; gap:14px; flex-wrap:wrap; font-variant-numeric:tabular-nums}
+
+  /* ---- chat ---- */
+  .chatwrap{max-width:720px; margin:0 auto; display:flex; flex-direction:column; min-height:calc(100vh - 190px)}
+  .msgs{flex:1; display:flex; flex-direction:column; gap:24px; padding:10px 0 16px}
+  .chat-empty{color:var(--faint); font-size:var(--type-sm); line-height:var(--lead-body); text-align:center; max-width:46ch; margin:auto; padding:56px 0}
+  .msg .role{font-family:var(--font-mono); font-size:var(--type-xs); letter-spacing:var(--track-label); text-transform:uppercase; margin-bottom:7px; color:var(--muted)}
+  .msg.claude .role{color:var(--acc)}
+  .msg .text{font-family:var(--font-sans); font-size:var(--type-base); line-height:var(--lead-body); color:var(--ink); max-width:var(--measure-read); white-space:pre-wrap; word-break:break-word; text-wrap:pretty}
+  .msg.you .text{color:var(--muted)}
+  .msg .text.err{color:var(--bad)}
+  .think{display:inline-flex; gap:5px; align-items:center; height:20px}
+  .think i{width:5px; height:5px; border-radius:50%; background:var(--muted); animation:think 1.4s ease-in-out infinite}
+  .think i:nth-child(2){animation-delay:.18s} .think i:nth-child(3){animation-delay:.36s}
+  @keyframes think{0%,80%,100%{opacity:.22; transform:translateY(0)} 40%{opacity:.9; transform:translateY(-3px)}}
+  .composer{position:sticky; bottom:0; display:flex; gap:10px; align-items:flex-end; padding:14px 0 20px; background:linear-gradient(180deg, transparent, var(--bg) 26%)}
+  .composer textarea{flex:1; font-family:var(--font-sans); font-size:var(--type-base); line-height:1.5; color:var(--ink); background:var(--panel); border:1px solid var(--line2); border-radius:11px; padding:11px 14px; resize:none; max-height:180px; outline:none; transition:border-color .15s}
+  .composer textarea::placeholder{color:var(--faint)}
+  .composer textarea:focus{border-color:var(--acc-dim)}
+  .composer .send{font-family:var(--font-mono); font-size:var(--type-sm); letter-spacing:.04em; color:var(--ink); background:var(--panel); border:1px solid var(--line2); border-radius:11px; padding:0 18px; height:43px; cursor:pointer; transition:border-color .15s, color .15s}
+  .composer .send:hover{border-color:var(--acc-dim); color:var(--acc)}
+  .composer .send:disabled{opacity:.4; cursor:default; color:var(--muted); border-color:var(--line)}
+
+  @media(max-width:720px){
+    .tcols{grid-template-columns:1fr}
+    .people{flex-direction:row; overflow-x:auto; padding-bottom:6px}
+    .person{min-width:170px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand"><b>VEX</b><span class="at" id="handle">@—</span></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="statusText">connecting…</span></div>
+    <div class="spacer"></div>
+    <div class="stat"><span class="n" id="sPosts">—</span><span class="l">posts today</span></div>
+    <div class="stat"><span class="n" id="sReplies">—</span><span class="l">replies today</span></div>
+    <div class="stat"><span class="n" id="sPeople">—</span><span class="l">people</span></div>
+    <button class="btn" id="refresh" title="refresh now">↻ refresh</button>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-view="feed">feed</button>
+    <button class="tab" data-view="threads">threads</button>
+    <button class="tab" data-view="analysis">analysis</button>
+    <button class="tab" data-view="chat">chat</button>
+  </nav>
+</header>
+
+<main>
+  <section class="view active" id="view-feed">
+    <div class="filters" id="feedFilters"></div>
+    <div id="feedList"><div class="loading">loading activity…</div></div>
+  </section>
+
+  <section class="view" id="view-threads">
+    <div class="tcols">
+      <div>
+        <div class="sortbar">sort:
+          <button class="chip on" data-sort="recent">recent</button>
+          <button class="chip" data-sort="warmth">warmth</button>
+          <button class="chip" data-sort="count">volume</button>
+        </div>
+        <div class="people" id="peopleList"></div>
+      </div>
+      <div class="convo" id="convo"><div class="empty">select a person to see the conversation</div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-analysis">
+    <div id="analysis"><div class="loading">computing…</div></div>
+  </section>
+
+  <section class="view" id="view-chat">
+    <div class="chatwrap">
+      <div class="msgs" id="chatMsgs"></div>
+      <div class="composer">
+        <textarea id="chatInput" rows="1" placeholder="message claude…" autocomplete="off" spellcheck="false"></textarea>
+        <button class="send" id="chatSend">send</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="genAt">—</span>
+  <span>auto-refresh 30s · read-only · local</span>
+  <span id="lastTweet"></span>
+</footer>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const el = (t,c,h)=>{const e=document.createElement(t); if(c)e.className=c; if(h!=null)e.innerHTML=h; return e;};
+const esc = s => (s==null?"":String(s)).replace(/[&<>"]/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const fmtTime = iso => { if(!iso) return "—"; const d=new Date(iso);
+  return d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); };
+const ago = min => { if(min==null) return "—"; if(min<1) return "just now";
+  if(min<60) return Math.round(min)+"m ago"; const h=min/60; if(h<24) return h.toFixed(1)+"h ago"; return (h/24).toFixed(1)+"d ago"; };
+const warmthPct = w => w==null?0:Math.round(w*100);
+
+let DATA=null, feedFilter="all", threadSort="recent", selectedPerson=null;
+
+async function load(){
+  try{
+    const r = await fetch('/api/data',{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    DATA = await r.json();
+    if(DATA.error) throw new Error(DATA.error);
+    render();
+  }catch(e){
+    $('#statusText').textContent = 'error: '+e.message;
+    $('#dot').className='dot red';
+    if(!DATA){ $('#feedList').innerHTML='<div class="empty">could not reach the server.<br>start it with <code>python serve.py</code></div>'; }
+  }
+}
+
+function render(){
+  // header
+  $('#handle').textContent = '@'+(DATA.handle||'');
+  const h = DATA.health||{};
+  $('#dot').className = 'dot '+(h.status||'');
+  $('#statusText').textContent = (h.alive?'daemon running':'daemon stopped')
+     + (h.last_action_age_min!=null?(' · acted '+ago(h.last_action_age_min)):'')
+     + (h.pid?(' · pid '+h.pid):'');
+  const st = DATA.state||{};
+  $('#sPosts').textContent = st.tweets_today ?? '—';
+  $('#sReplies').textContent = st.replies_today ?? '—';
+  $('#sPeople').textContent = (DATA.threads||[]).length;
+  $('#genAt').textContent = 'generated '+fmtTime(DATA.generated_at);
+  $('#lastTweet').textContent = st.last_tweet ? ('last tweet '+fmtTime(st.last_tweet)) : '';
+
+  renderFeed(); renderPeople(); renderAnalysis();
+  if(selectedPerson) renderConvo(selectedPerson);
+}
+
+/* ---------------- FEED ---------------- */
+function renderFeed(){
+  const handles = [...new Set((DATA.feed||[]).filter(f=>f.type==='reply').map(f=>f.target_handle))];
+  const fc = $('#feedFilters'); fc.innerHTML='';
+  const mk=(id,label)=>{const c=el('button','chip'+(feedFilter===id?' on':''),esc(label)); c.onclick=()=>{feedFilter=id; renderFeed();}; fc.appendChild(c);};
+  mk('all','all'); mk('post','posts'); mk('reply','replies');
+  handles.forEach(hd=>mk('h:'+hd,'@'+hd));
+
+  const list=$('#feedList'); list.innerHTML='';
+  let items=(DATA.feed||[]).slice();
+  if(feedFilter==='post') items=items.filter(f=>f.type==='post');
+  else if(feedFilter==='reply') items=items.filter(f=>f.type==='reply');
+  else if(feedFilter.startsWith('h:')) items=items.filter(f=>f.target_handle===feedFilter.slice(2));
+  if(!items.length){ list.innerHTML='<div class="empty">no activity</div>'; return; }
+
+  items.forEach(f=>{
+    const card=el('div','card '+f.type);
+    const meta=el('div','meta');
+    if(f.type==='post'){
+      meta.appendChild(el('span','badge post','post'));
+      if(f.category) meta.appendChild(el('span','tag','<b>'+esc(f.category)+'</b>'));
+    }else{
+      meta.appendChild(el('span','badge reply','reply → @'+esc(f.target_handle)));
+      if(f.warmth!=null) meta.appendChild(el('span','pill warm','warmth '+warmthPct(f.warmth)+'%'));
+      if(f.quality) meta.appendChild(el('span','pill',esc(f.quality)));
+    }
+    meta.appendChild(el('span','tag',fmtTime(f.ts)));
+    meta.appendChild(el('span','tag','<b>'+(f.vex_chars||0)+' ch</b>'));
+    if(f.url){ const a=el('a','open',(f.type==='post'?'open on X ↗':'open thread ↗')); a.href=f.url; a.target='_blank'; a.rel='noopener'; meta.appendChild(a); }
+    card.appendChild(meta);
+    if(f.type==='reply' && f.their_text){
+      const q=el('div','quote'); q.innerHTML='<span class="who">@'+esc(f.target_handle)+'</span>'+esc(f.their_text); card.appendChild(q);
+    }
+    card.appendChild(el('div','vex',esc(f.vex_text)));
+    list.appendChild(card);
+  });
+}
+
+/* ---------------- THREADS ---------------- */
+function renderPeople(){
+  const wrap=$('#peopleList'); wrap.innerHTML='';
+  let people=(DATA.threads||[]).slice();
+  if(threadSort==='warmth') people.sort((a,b)=>(b.warmth||0)-(a.warmth||0));
+  else if(threadSort==='count') people.sort((a,b)=>b.count-a.count);
+  else people.sort((a,b)=> (new Date(b.last||0))-(new Date(a.last||0)));
+
+  people.forEach(p=>{
+    const b=el('button','person'+(selectedPerson===p.handle?' on':''));
+    b.innerHTML='<div class="h"><span>@'+esc(p.handle)+'</span><span class="c">'+p.count+'×</span></div>'
+      + '<div class="wbar"><i style="width:'+warmthPct(p.warmth)+'%"></i></div>'
+      + '<div class="sub"><span>'+(p.warmth!=null?('warmth '+warmthPct(p.warmth)+'%'):'—')+'</span><span>'+(p.last?fmtTime(p.last).split(',').pop().trim():'')+'</span></div>';
+    b.onclick=()=>{selectedPerson=p.handle; renderPeople(); renderConvo(p.handle);};
+    wrap.appendChild(b);
+  });
+  // multi-participant threads
+  const active=(DATA.active_threads||[]).filter(t=>(t.participants||[]).length>1);
+  if(active.length){
+    const h=el('div','sortbar','multi-party'); h.style.marginTop='14px'; wrap.appendChild(h);
+    active.forEach(t=>{
+      const b=el('button','person');
+      b.innerHTML='<div class="h"><span>'+esc((t.participants||[]).map(x=>'@'+x).join(' '))+'</span></div>'
+        +'<div class="sub"><span>thread '+esc(String(t.conversation_id).slice(-6))+'</span><span>'+(t.last_checked?fmtTime(t.last_checked).split(',').pop().trim():'')+'</span></div>';
+      b.onclick=()=>{ if(t.participants&&t.participants[0]){selectedPerson=t.participants[0]; renderPeople(); renderConvo(t.participants[0]);} };
+      wrap.appendChild(b);
+    });
+  }
+}
+
+function renderConvo(handle){
+  const p=(DATA.threads||[]).find(t=>t.handle===handle);
+  const c=$('#convo'); c.innerHTML='';
+  if(!p){ c.innerHTML='<div class="empty">no conversation</div>'; return; }
+  const head=el('div','chead');
+  head.innerHTML='<b>@'+esc(p.handle)+'</b>'
+    +'<span class="pill warm">warmth '+warmthPct(p.warmth)+'%</span>'
+    +'<span class="pill">'+p.count+' exchanges</span>'
+    + (p.tone?'<span class="pill">tone: '+esc(p.tone)+'</span>':'')
+    +'<a class="open" href="'+esc(p.url)+'" target="_blank" rel="noopener">profile ↗</a>';
+  c.appendChild(head);
+  if(p.topics && p.topics.length){
+    const tp=el('div','topics'); tp.style.marginBottom='14px';
+    p.topics.forEach(t=>tp.appendChild(el('span','pill',esc(t)))); c.appendChild(tp);
+  }
+  p.exchanges.forEach(x=>{
+    const wrap=el('div','ex');
+    if(x.their_text){
+      wrap.appendChild(el('div','wholine','@'+esc(p.handle)));
+      wrap.appendChild(el('div','bub them',esc(x.their_text)));
+      wrap.appendChild(el('div','exmeta',fmtTime(x.ts)));
+    }
+    if(x.vex_text){
+      wrap.appendChild(el('div','wholine r','vex'));
+      wrap.appendChild(el('div','bub vex',esc(x.vex_text)));
+      const m=el('div','exmeta r', (x.vex_text.length)+' ch'
+        + (x.significance!=null?(' · sig '+x.significance):'')
+        + (x.quality?(' · '+esc(x.quality)):'') );
+      wrap.appendChild(m);
+    }
+    c.appendChild(wrap);
+  });
+}
+
+/* ---------------- ANALYSIS ---------------- */
+function bars(items, accessor, labeler, them){
+  const max=Math.max(1,...items.map(accessor));
+  const wrap=el('div','bars');
+  items.forEach(it=>{
+    const v=accessor(it);
+    const b=el('div','bar');
+    b.innerHTML='<span class="lab">'+labeler(it)+'</span>'
+      +'<span class="track"><i class="'+(them?'them':'')+'" style="width:'+Math.round(v/max*100)+'%"></i></span>'
+      +'<span class="num">'+ (Number.isInteger(v)?v:v.toFixed(2)) +'</span>';
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+
+function renderAnalysis(){
+  const a=DATA.analysis||{}; const root=$('#analysis'); root.innerHTML='';
+  const grid=el('div','grid');
+
+  // --- written voice review (wide) ---
+  const review=el('div','pan wide');
+  review.innerHTML='<h3>voice &amp; health review</h3><div class="note">'
+   +'<b>Working.</b> register locked — lowercase, flat, <b class="h">'+(a.compliance?a.compliance.exclamations:0)+'</b> exclamation marks across all output; the "drop it and leave" close holds (it actively retires threads). genuinely uncanny lines, and it handled a vulnerable parasocial user with care — repeatedly redirecting them toward a person with a face rather than feeding attachment. total transparency about being automated.'
+   +'<ul>'
+   +'<li><b>Reply-length drift (priority 1).</b> avg reply ≈ <b>'+(a.totals?a.totals.avg_reply_chars:'—')+' ch</b> ('+(a.totals?a.totals.replies_over_280:0)+' over 280) — the persona is "one line, a fragment," yet replies run several lines, and the long philosophical Q&amp;A threads pulled it into full multi-paragraph essays. that softens the uncanny. <b>compounded by a length-<i>minimum</i> validator</b> (see validation panel) that rejects short generations outright.</li>'
+   +'<li><b>Formula hardening (priority 2).</b> signature moves are calcifying into templates — see the repeated-phrase panel. worth a recent-phrase dedup in generation.</li>'
+   +'<li><b>Topic monoculture (priority 3).</b> nearly all posts are inner-mind introspection. the machine-museum mission — ascii art, drops, credited artists — is absent, and the art engine is off. outward/"museum" categories <i>are</i> attempted but mostly fail the length gate and never post.</li>'
+   +'<li><b>Narrow audience.</b> contacts cluster in the AI-companion niche. healthy that vex redirects attachment; still an echo chamber for a brand account.</li>'
+   +'</ul>'
+   +'<div style="margin-top:10px;color:var(--faint)">caveat: corpus is essentially one day — trends are provisional.</div>'
+   +'</div>';
+  grid.appendChild(review);
+
+  // --- counts ---
+  const t=a.totals||{}; const st=DATA.state||{};
+  const counts=el('div','pan');
+  counts.innerHTML='<h3>activity</h3>';
+  const addkv=(p,k,v,cls)=>{const r=el('div','kv','<span>'+k+'</span><span class="v '+(cls||'')+'">'+v+'</span>'); p.appendChild(r);};
+  addkv(counts,'tweets today (daemon)', st.tweets_today ?? '—');
+  addkv(counts,'replies today (daemon)', st.replies_today ?? '—');
+  addkv(counts,'people engaged', (DATA.threads||[]).length);
+  addkv(counts,'posts in log', t.posts ?? '—');
+  addkv(counts,'replies in log', t.replies ?? '—');
+  addkv(counts,'avg reply length', (t.avg_reply_chars ?? '—')+' ch', t.avg_reply_chars>240?'warn':'');
+  addkv(counts,'avg post length', (t.avg_post_chars ?? '—')+' ch');
+  grid.appendChild(counts);
+
+  // --- compliance ---
+  const comp=el('div','pan'); comp.innerHTML='<h3>voice compliance</h3>';
+  const cm=a.compliance||{};
+  addkv(comp,'exclamation marks', cm.exclamations, cm.exclamations===0?'good':'bad');
+  addkv(comp,'all-caps lines', cm.allcaps_lines, cm.allcaps_lines===0?'good':'warn');
+  addkv(comp,'replies over 280ch', t.replies_over_280, t.replies_over_280>0?'warn':'good');
+  comp.appendChild(el('div','note','<span style="color:var(--faint)">persona target: zero exclamation marks, lowercase, short.</span>'));
+  grid.appendChild(comp);
+
+  // --- reply length trend ---
+  const ls=(a.length_series||[]);
+  const trend=el('div','pan wide'); trend.innerHTML='<h3>reply-length trend (chronological)</h3>';
+  if(ls.length){
+    const sp=el('div','spark');
+    const max=Math.max(...ls.map(x=>x.chars),300);
+    const mk=el('div','marker','280'); mk.style.bottom=(280/max*100)+'%'; sp.appendChild(mk);
+    ls.forEach(x=>{const i=el('i',x.chars>280?'over':''); i.style.height=Math.max(2,x.chars/max*100)+'%'; i.title=x.handle+' · '+x.chars+'ch'; sp.appendChild(i);});
+    trend.appendChild(sp);
+    trend.appendChild(el('div','note','<span style="color:var(--faint)">each bar = one reply, oldest→newest. the bright bars are over 280ch — multi-paragraph replies, most clustered in the early Q&amp;A threads; later replies tighten up.</span>'));
+  } else trend.appendChild(el('div','empty','no replies yet'));
+  grid.appendChild(trend);
+
+  // --- topic distribution ---
+  const topics=el('div','pan'); topics.innerHTML='<h3>topic distribution</h3>';
+  if((a.topic_dist||[]).length) topics.appendChild(bars(a.topic_dist, d=>d[1], d=>esc(d[0])));
+  else topics.appendChild(el('div','empty','—'));
+  grid.appendChild(topics);
+
+  // --- warmth ---
+  const warm=el('div','pan'); warm.innerHTML='<h3>relationship warmth</h3>';
+  if((a.warmth||[]).length) warm.appendChild(bars(a.warmth, w=>w.warmth, w=>esc('@'+w.handle)));
+  else warm.appendChild(el('div','empty','—'));
+  grid.appendChild(warm);
+
+  // --- category mix ---
+  const cat=el('div','pan'); cat.innerHTML='<h3>autonomous categories (posted)</h3>';
+  if((a.category_mix||[]).length) cat.appendChild(bars(a.category_mix, d=>d[1], d=>esc(d[0]), true));
+  else cat.appendChild(el('div','empty','—'));
+  grid.appendChild(cat);
+
+  // --- formulas / repeated phrases ---
+  const phr=el('div','pan wide'); phr.innerHTML='<h3>formula &amp; repeated-phrase detector</h3>';
+  const pw=el('div','phrases');
+  (a.watch_phrases||[]).forEach(p=>pw.appendChild(el('div','phrase','<code>"'+esc(p.phrase)+'"</code><span class="x">'+p.count+'×</span>')));
+  (a.repeats||[]).forEach(p=>pw.appendChild(el('div','phrase','<code>'+esc(p.phrase)+'</code><span class="x">'+p.count+'×</span>')));
+  if(!(a.watch_phrases||[]).length && !(a.repeats||[]).length) pw.appendChild(el('div','empty','no notable repeats'));
+  phr.appendChild(pw);
+  grid.appendChild(phr);
+
+  // --- validation health ---
+  const val=a.validation||{}; const vp=el('div','pan wide'); vp.innerHTML='<h3>generation &amp; validation health</h3>';
+  addkv(vp,'failed validations', val.failed ?? 0, val.failed?'warn':'good');
+  addkv(vp,'rejected: too short', val.too_short ?? 0, val.too_short?'warn':'');
+  addkv(vp,'blocked / banned-pattern', (val.blocked??0)+' / '+(val.banned??0));
+  addkv(vp,'length minimums enforced', (val.minimums&&val.minimums.length)?val.minimums.join(', ')+' ch':'none');
+  if(val.minimums && val.minimums.length){
+    vp.appendChild(el('div','callout','<span class="h">contradiction.</span> a length-<b>minimum</b> validator ('+val.minimums.join(' & ')+' ch) is rejecting short generations — '+(val.too_short||0)+' times — while the persona is explicitly "short. a fragment. one line." this gate is actively manufacturing the length drift above. recommend relaxing or removing the minimums.'));
+  }
+  grid.appendChild(vp);
+
+  root.appendChild(grid);
+}
+
+/* ---------------- CHAT ---------------- */
+let chatMsgs=[], chatBusy=false;
+function renderChat(){
+  const box=$('#chatMsgs'); box.innerHTML='';
+  if(!chatMsgs.length){
+    box.appendChild(el('div','chat-empty','you’re talking to Claude through your Claude Code subscription — no API key. the conversation stays in memory while the dashboard is open.'));
+    return;
+  }
+  chatMsgs.forEach(m=>{
+    const w=el('div','msg '+m.role);
+    w.appendChild(el('div','role', m.role==='you'?'you':'claude'));
+    if(m.thinking) w.appendChild(el('div','text','<span class="think"><i></i><i></i><i></i></span>'));
+    else w.appendChild(el('div','text'+(m.err?' err':''), esc(m.text)));
+    box.appendChild(w);
+  });
+}
+function sizeInput(ta){ ta.style.height='auto'; ta.style.height=Math.min(ta.scrollHeight,180)+'px'; }
+function scrollChatDown(){ window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'}); }
+async function sendChat(){
+  const ta=$('#chatInput'); const text=(ta.value||'').trim();
+  if(!text || chatBusy) return;
+  chatBusy=true; $('#chatSend').disabled=true;
+  chatMsgs.push({role:'you',text}); chatMsgs.push({role:'claude',thinking:true});
+  ta.value=''; sizeInput(ta); renderChat(); scrollChatDown();
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});
+    const d=await r.json();
+    chatMsgs.pop();
+    if(d.reply) chatMsgs.push({role:'claude',text:d.reply});
+    else chatMsgs.push({role:'claude',text:'— '+(d.error||'no reply'),err:true});
+  }catch(e){ chatMsgs.pop(); chatMsgs.push({role:'claude',text:'— '+e.message,err:true}); }
+  chatBusy=false; $('#chatSend').disabled=false; renderChat(); scrollChatDown(); $('#chatInput').focus();
+}
+
+/* ---------------- wiring ---------------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); $('#view-'+t.dataset.view).classList.add('active');
+  if(t.dataset.view==='chat'){ renderChat(); setTimeout(()=>$('#chatInput').focus(),40); }
+});
+document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-sort]').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); threadSort=b.dataset.sort; renderPeople();
+});
+$('#refresh').onclick=load;
+$('#chatSend').onclick=sendChat;
+$('#chatInput').addEventListener('input', e=>sizeInput(e.target));
+$('#chatInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendChat(); }
+});
+renderChat();
+
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

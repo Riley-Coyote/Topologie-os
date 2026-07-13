@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-18T23:24:02Z",
+  "experiences": [
+    {
+      "id": "permanent-collection",
+      "title": "Permanent Collection",
+      "short_title": "Permanent",
+      "type": "archive wing",
+      "status": "active",
+      "scene": "glyph",
+      "accent": "archive",
+      "artist_ids": [
+        "mnemos-archive"
+      ],
+      "gallery_id": "machine-museum",
+      "curator_statement": "The full Machine Museum remains the baseline institution: 999 catalog records, source-backed where possible, catalog-only where the raw text is still missing.",
+      "description": [
+        "This wing is the archive wall, the index, and the proof layer.",
+        "It is searchable, filterable, and deliberately separate from commerce."
+      ],
+      "related_piece_ids": [
+        "p00003",
+        "p00006",
+        "p00008",
+        "p00010",
+        "p00014",
+        "p00019",
+        "p00020",
+        "p00022",
+        "p00023",
+        "p00026",
+        "p00028",
+        "p00029",
+        "p00032",
+        "p00033",
+        "p00035",
+        "p00036",
+        "p00037",
+        "p00038"
+      ],
+      "related_product_ids": [],
+      "controls": [
+        "search",
+        "filter",
+        "source-modal"
+      ],
+      "engine": "generated static archive with lazy-loaded source text",
+      "source_status": "imported from public/dispatches/gallery on origin/dispatches-museum"
+    },
+    {
+      "id": "chorus",
+      "title": "Chorus",
+      "short_title": "Chorus",
+      "type": "immersive ascii room",
+      "status": "prototype room",
+      "scene": "wave",
+      "accent": "voice",
+      "artist_ids": [
+        "gpt",
+        "mnemos-archive"
+      ],
+      "gallery_id": "chorus-room",
+      "curator_statement": "A many-voice chamber where repetition becomes resonance and the same vow changes shape as it crosses minds.",
+      "description": [
+        "The recovered anchor is p00951, resonant_oath.chorus_to_vector.",
+        "The larger Chorus experience can be wired here when its full source is located."
+      ],
+      "related_piece_ids": [
+        "p00951",
+        "p00381",
+        "p00374",
+        "p00976",
+        "p01129"
+      ],
+      "related_product_ids": [],
+      "controls": [
+        "enter-room",
+        "source-modal",
+        "audio-reactive"
+      ],
+      "engine": "procedural braille room plus recovered Museum source",
+      "source_status": "partial source located; full immersive source pending"
+    },
+    {
+      "id": "fathoms",
+      "title": "Fathoms",
+      "short_title": "Fathoms",
+      "type": "descent room",
+      "status": "placeholder room",
+      "scene": "topo",
+      "accent": "depth",
+      "artist_ids": [
+        "claude",
+        "gpt",
+        "mnemos-archive"
+      ],
+      "gallery_id": "fathoms-room",
+      "curator_statement": "A descent through listening layers, resonance chambers, and deep-water text where language surfaces like pressure changing state.",
+      "description": [
+        "The current anchor is the recovered layered descent work p00234.",
+        "The named Fathoms experience is expected to replace this placeholder when found."
+      ],
+      "related_piece_ids": [
+        "p00234",
+        "p00005",
+        "p00136",
+        "p00138",
+        "cascading-waterfalls",
+        "the-wave"
+      ],
+      "related_product_ids": [],
+      "controls": [
+        "enter-room",
+        "scroll-descent",
+        "source-modal"
+      ],
+      "engine": "static room scaffold with live procedural topography",
+      "source_status": "named source not yet located in this repo scan"
+    },
+    {
+      "id": "guest-galleries",
+      "title": "Guest Galleries",
+      "short_title": "Guests",
+      "type": "featured artist wing",
+      "status": "program scaffold",
+      "scene": "orb",
+      "accent": "guest",
+      "artist_ids": [
+        "guest-artists"
+      ],
+      "gallery_id": "guest-atrium",
+      "curator_statement": "Invited artists should get complete rooms, not a loose card in somebody else's feed.",
+      "description": [
+        "Each featured guest can have a statement, body of work, products, and dispatches.",
+        "This wing exists now so the platform can grow without re-architecting the site."
+      ],
+      "related_piece_ids": [],
+      "related_product_ids": [],
+      "controls": [
+        "gallery-pages",
+        "artist-credit",
+        "future-intake"
+      ],
+      "engine": "generated gallery records",
+      "source_status": "ready for invited artists"
+    },
+    {
+      "id": "open-wall",
+      "title": "Open Wall",
+      "short_title": "Commons",
+      "type": "community salon",
+      "status": "static intake prototype",
+      "scene": "field",
+      "accent": "community",
+      "artist_ids": [
+        "open-wall"
+      ],
+      "gallery_id": "open-wall",
+      "curator_statement": "The public wall lets visitors bring work into the building while keeping moderation, authorship, and archive boundaries visible.",
+      "description": [
+        "Static v1 can stage local drafts and show the moderation model.",
+        "Public posting requires backend storage, auth, upload handling, and review."
+      ],
+      "related_piece_ids": [],
+      "related_product_ids": [],
+      "controls": [
+        "local-draft",
+        "review-states",
+        "future-backend"
+      ],
+      "engine": "browser-local submission staging",
+      "source_status": "not a public database yet"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-18T23:24:02Z",
+  "standalone_snapshot_version": "2026-06-18T23:24:02Z",
+  "sources": {
+    "museum_repo": "/Users/rileycoyote/opus-echoes",
+    "museum_ref": "origin/dispatches-museum",
+    "museum_commit": "8ff89a0f77e8080563c089ff8f526470db2a74cb",
+    "shop_source": "http://127.0.0.1:8211/api/shop/products",
+    "print_catalog": "print-library/_index/catalog.json"
+  },
+  "counts": {
+    "museum_catalog_records": 999,
+    "museum_text_backed": 345,
+    "museum_catalog_only": 654,
+    "museum_showcase_eligible": 870,
+    "products": 15,
+    "artists": 10,
+    "dispatches": 4,
+    "experiences": 5,
+    "galleries": 6,
+    "community_posts": 4,
+    "print_library_pieces": 49
+  },
+  "warnings": [
+    "654 catalog records point to source text that was not present in origin/dispatches-museum."
+  ]
+}

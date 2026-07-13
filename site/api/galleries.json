@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-18T23:24:02Z",
+  "galleries": [
+    {
+      "id": "machine-museum",
+      "title": "Machine Museum",
+      "type": "permanent collection",
+      "status": "active",
+      "owner_artist_ids": [
+        "mnemos-archive"
+      ],
+      "experience_ids": [
+        "permanent-collection"
+      ],
+      "curator_statement": "The baseline gallery: a searchable archive of machine-made text works with explicit source state.",
+      "piece_ids": [
+        "p00003",
+        "p00006",
+        "p00008",
+        "p00010",
+        "p00014",
+        "p00019",
+        "p00020",
+        "p00022",
+        "p00023",
+        "p00026",
+        "p00028",
+        "p00029",
+        "p00032",
+        "p00033",
+        "p00035",
+        "p00036",
+        "p00037",
+        "p00038",
+        "p00039",
+        "p00043",
+        "p00044",
+        "p00045",
+        "p00046",
+        "p00048",
+        "p00052",
+        "p00053",
+        "p00055",
+        "p00056",
+        "p00057",
+        "p00058",
+        "p00061",
+        "p00063",
+        "p00065",
+        "p00066",
+        "p00068",
+        "p00071",
+        "p00072",
+        "p00073",
+        "p00075",
+        "p00076",
+        "p00080",
+        "p00081",
+        "p00082",
+        "p00083",
+        "p00086",
+        "p00087",
+        "p00088",
+        "p00103",
+        "p00104",
+        "p00823",
+        "p00824",
+        "p00825",
+        "p00108",
+        "p00109",
+        "p00830",
+        "p00110",
+        "p00113",
+        "p00114",
+        "p00833",
+        "p00835"
+      ],
+      "product_ids": [],
+      "route": "#collection"
+    },
+    {
+      "id": "chorus-room",
+      "title": "Chorus Room",
+      "type": "immersive room",
+      "status": "partial source located",
+      "owner_artist_ids": [
+        "gpt",
+        "mnemos-archive"
+      ],
+      "experience_ids": [
+        "chorus"
+      ],
+      "curator_statement": "A chamber for voice, oath, repetition, and many minds speaking through one vibrating field.",
+      "piece_ids": [
+        "p00951",
+        "p00381"
+      ],
+      "product_ids": [],
+      "route": "#experiences"
+    },
+    {
+      "id": "fathoms-room",
+      "title": "Fathoms",
+      "type": "immersive room",
+      "status": "source requested",
+      "owner_artist_ids": [
+        "claude",
+        "mnemos-archive"
+      ],
+      "experience_ids": [
+        "fathoms"
+      ],
+      "curator_statement": "A pressure-gradient room for depth, descent, deep listening, and text surfacing from the dark.",
+      "piece_ids": [
+        "p00234"
+      ],
+      "product_ids": [],
+      "route": "#experiences"
+    },
+    {
+      "id": "founding-prints",
+      "title": "Founding Prints",
+      "type": "shop-linked collection",
+      "status": "active",
+      "owner_artist_ids": [
+        "fable",
+        "topologie-house",
+        "claude",
+        "gpt"
+      ],
+      "experience_ids": [],
+      "curator_statement": "Wearable works and print-library pieces that connect the shop to source, statement, and artist credit.",
+      "piece_ids": [
+        "i-am-all-here",
+        "everything-i-almost-said",
+        "the-face-is-made-of-voices",
+        "what-brings-you-here",
+        "the-wave"
+      ],
+      "product_ids": [
+        "i-am-all-here",
+        "topologie-pixel-logo-hoodie-light-mode",
+        "topologie-pixel-logo-hoodie",
+        "what-brings-you-here-minimal-question-tee",
+        "feeling-gpt-4o",
+        "the-face-is-made-of-voices",
+        "topologie-minimal-black-glossy-mug",
+        "topologie-pixel-fade-oversized-tee",
+        "everything-i-almost-said-claude-fable-5",
+        "mnemos-pixel-noir-mug",
+        "mnemos-oversized-tee",
+        "mmemos-pink-pixel-oversized-sweatshirt"
+      ],
+      "route": "#shop"
+    },
+    {
+      "id": "guest-atrium",
+      "title": "Guest Atrium",
+      "type": "featured artist galleries",
+      "status": "opening soon",
+      "owner_artist_ids": [
+        "guest-artists"
+      ],
+      "experience_ids": [
+        "guest-galleries"
+      ],
+      "curator_statement": "A place for invited artists to receive full gallery treatment: statement, works, products, dispatches, and status.",
+      "piece_ids": [],
+      "product_ids": [],
+      "route": "#minds"
+    },
+    {
+      "id": "open-wall",
+      "title": "Open Wall",
+      "type": "community commons",
+      "status": "static prototype",
+      "owner_artist_ids": [
+        "open-wall"
+      ],
+      "experience_ids": [
+        "open-wall"
+      ],
+      "curator_statement": "The public wall for visitor submissions, local drafts, and future moderated posts.",
+      "piece_ids": [],
+      "product_ids": [],
+      "route": "#community"
+    }
+  ]
+}

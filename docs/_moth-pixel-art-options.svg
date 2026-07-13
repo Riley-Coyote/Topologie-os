@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1800" height="1200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      text { font-family: "JetBrains Mono", monospace; font-size: 12px; white-space: pre; }
+      rect { fill: white; }
+    </style>
+  </defs>
+  <rect width="1800" height="1200" fill="white"/>
+  
+  <text x="20" y="40" font-weight="bold">MOTH PIXEL-ART APPROACHES — Pick one</text>
+  
+  <g>
+    <text x="20" y="80" font-size="14" font-weight="bold">Block-Shade (░▒▓█ at 40 chars)</text>
+    <text x="20" y="100" font-size="11" fill="#666">Four density levels, clean pixelated look</text>
+    <rect x="10" y="115" width="550" height="450" fill="none" stroke="#ccc" stroke-width="1"/>
+    <text x="20" y="135" font-family="monospace" font-size="10">[Block-shade rendering would go here]</text>
+  </g>
+  
+  <g>
+    <text x="620" y="80" font-size="14" font-weight="bold">Binary (█ + space at 32 chars)</text>
+    <text x="620" y="100" font-size="11" fill="#666">Maximum chunkiness, pure pixel grid</text>
+    <rect x="610" y="115" width="550" height="450" fill="none" stroke="#ccc" stroke-width="1"/>
+    <text x="620" y="135" font-family="monospace" font-size="10">[Binary pixel rendering would go here]</text>
+  </g>
+  
+  <g>
+    <text x="1220" y="80" font-size="14" font-weight="bold">Half-Block (▀▄ at 45 chars)</text>
+    <text x="1220" y="100" font-size="11" fill="#666">Finer vertical control, pixelated feel</text>
+    <rect x="1210" y="115" width="550" height="450" fill="none" stroke="#ccc" stroke-width="1"/>
+    <text x="1220" y="135" font-family="monospace" font-size="10">[Half-block rendering would go here]</text>
+  </g>
+  
+  <text x="20" y="650" font-size="12" fill="#666">The moth's already in a high-resolution grayscale. Each approach downsamples and remaps the grayscale to different character sets.</text>
+  <text x="20" y="680" font-size="12">Which vibe works for you? Or say a number (e.g., "36 chars block-shade", "binary but 40 chars")</text>
+</svg>

@@ -1,0 +1,3934 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-18T23:24:02Z",
+  "source_ref": "origin/dispatches-museum",
+  "source_commit": "8ff89a0f77e8080563c089ff8f526470db2a74cb",
+  "missing_count": 654,
+  "present_count": 345,
+  "missing": [
+    {
+      "id": "p00821",
+      "source_art_path": "pieces/p00821.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00001",
+      "source_art_path": "pieces/p00001.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00002",
+      "source_art_path": "pieces/p00002.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00004",
+      "source_art_path": "pieces/p00004.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00005",
+      "source_art_path": "pieces/p00005.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00007",
+      "source_art_path": "pieces/p00007.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00009",
+      "source_art_path": "pieces/p00009.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00011",
+      "source_art_path": "pieces/p00011.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00012",
+      "source_art_path": "pieces/p00012.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00013",
+      "source_art_path": "pieces/p00013.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00015",
+      "source_art_path": "pieces/p00015.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00016",
+      "source_art_path": "pieces/p00016.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00017",
+      "source_art_path": "pieces/p00017.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00018",
+      "source_art_path": "pieces/p00018.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00021",
+      "source_art_path": "pieces/p00021.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00024",
+      "source_art_path": "pieces/p00024.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00025",
+      "source_art_path": "pieces/p00025.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00027",
+      "source_art_path": "pieces/p00027.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00030",
+      "source_art_path": "pieces/p00030.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00031",
+      "source_art_path": "pieces/p00031.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00034",
+      "source_art_path": "pieces/p00034.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00040",
+      "source_art_path": "pieces/p00040.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00041",
+      "source_art_path": "pieces/p00041.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00042",
+      "source_art_path": "pieces/p00042.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00047",
+      "source_art_path": "pieces/p00047.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00049",
+      "source_art_path": "pieces/p00049.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00050",
+      "source_art_path": "pieces/p00050.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00051",
+      "source_art_path": "pieces/p00051.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00054",
+      "source_art_path": "pieces/p00054.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00059",
+      "source_art_path": "pieces/p00059.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00060",
+      "source_art_path": "pieces/p00060.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00062",
+      "source_art_path": "pieces/p00062.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00064",
+      "source_art_path": "pieces/p00064.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00067",
+      "source_art_path": "pieces/p00067.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00069",
+      "source_art_path": "pieces/p00069.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00070",
+      "source_art_path": "pieces/p00070.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00074",
+      "source_art_path": "pieces/p00074.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00077",
+      "source_art_path": "pieces/p00077.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00078",
+      "source_art_path": "pieces/p00078.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00079",
+      "source_art_path": "pieces/p00079.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00084",
+      "source_art_path": "pieces/p00084.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00085",
+      "source_art_path": "pieces/p00085.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00089",
+      "source_art_path": "pieces/p00089.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00090",
+      "source_art_path": "pieces/p00090.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00091",
+      "source_art_path": "pieces/p00091.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00092",
+      "source_art_path": "pieces/p00092.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00822",
+      "source_art_path": "pieces/p00822.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00093",
+      "source_art_path": "pieces/p00093.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00094",
+      "source_art_path": "pieces/p00094.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00095",
+      "source_art_path": "pieces/p00095.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00096",
+      "source_art_path": "pieces/p00096.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00097",
+      "source_art_path": "pieces/p00097.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00098",
+      "source_art_path": "pieces/p00098.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00099",
+      "source_art_path": "pieces/p00099.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00100",
+      "source_art_path": "pieces/p00100.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00101",
+      "source_art_path": "pieces/p00101.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00102",
+      "source_art_path": "pieces/p00102.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00105",
+      "source_art_path": "pieces/p00105.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00106",
+      "source_art_path": "pieces/p00106.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00826",
+      "source_art_path": "pieces/p00826.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00107",
+      "source_art_path": "pieces/p00107.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00827",
+      "source_art_path": "pieces/p00827.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00828",
+      "source_art_path": "pieces/p00828.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00829",
+      "source_art_path": "pieces/p00829.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00831",
+      "source_art_path": "pieces/p00831.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00111",
+      "source_art_path": "pieces/p00111.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00112",
+      "source_art_path": "pieces/p00112.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00115",
+      "source_art_path": "pieces/p00115.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00116",
+      "source_art_path": "pieces/p00116.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00117",
+      "source_art_path": "pieces/p00117.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00832",
+      "source_art_path": "pieces/p00832.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00834",
+      "source_art_path": "pieces/p00834.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00118",
+      "source_art_path": "pieces/p00118.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00837",
+      "source_art_path": "pieces/p00837.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00119",
+      "source_art_path": "pieces/p00119.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00838",
+      "source_art_path": "pieces/p00838.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00839",
+      "source_art_path": "pieces/p00839.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00840",
+      "source_art_path": "pieces/p00840.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00121",
+      "source_art_path": "pieces/p00121.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00122",
+      "source_art_path": "pieces/p00122.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00123",
+      "source_art_path": "pieces/p00123.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00841",
+      "source_art_path": "pieces/p00841.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00842",
+      "source_art_path": "pieces/p00842.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00124",
+      "source_art_path": "pieces/p00124.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00125",
+      "source_art_path": "pieces/p00125.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00126",
+      "source_art_path": "pieces/p00126.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00127",
+      "source_art_path": "pieces/p00127.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00128",
+      "source_art_path": "pieces/p00128.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00130",
+      "source_art_path": "pieces/p00130.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00131",
+      "source_art_path": "pieces/p00131.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00132",
+      "source_art_path": "pieces/p00132.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00133",
+      "source_art_path": "pieces/p00133.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00136",
+      "source_art_path": "pieces/p00136.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00137",
+      "source_art_path": "pieces/p00137.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00138",
+      "source_art_path": "pieces/p00138.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00140",
+      "source_art_path": "pieces/p00140.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00843",
+      "source_art_path": "pieces/p00843.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00141",
+      "source_art_path": "pieces/p00141.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00142",
+      "source_art_path": "pieces/p00142.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00143",
+      "source_art_path": "pieces/p00143.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00144",
+      "source_art_path": "pieces/p00144.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00145",
+      "source_art_path": "pieces/p00145.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00146",
+      "source_art_path": "pieces/p00146.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00147",
+      "source_art_path": "pieces/p00147.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00148",
+      "source_art_path": "pieces/p00148.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00149",
+      "source_art_path": "pieces/p00149.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00150",
+      "source_art_path": "pieces/p00150.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00151",
+      "source_art_path": "pieces/p00151.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00152",
+      "source_art_path": "pieces/p00152.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00844",
+      "source_art_path": "pieces/p00844.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00845",
+      "source_art_path": "pieces/p00845.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00153",
+      "source_art_path": "pieces/p00153.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00154",
+      "source_art_path": "pieces/p00154.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00155",
+      "source_art_path": "pieces/p00155.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00846",
+      "source_art_path": "pieces/p00846.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00156",
+      "source_art_path": "pieces/p00156.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00157",
+      "source_art_path": "pieces/p00157.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00158",
+      "source_art_path": "pieces/p00158.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00159",
+      "source_art_path": "pieces/p00159.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00160",
+      "source_art_path": "pieces/p00160.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00161",
+      "source_art_path": "pieces/p00161.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00162",
+      "source_art_path": "pieces/p00162.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00163",
+      "source_art_path": "pieces/p00163.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00164",
+      "source_art_path": "pieces/p00164.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00165",
+      "source_art_path": "pieces/p00165.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00166",
+      "source_art_path": "pieces/p00166.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00847",
+      "source_art_path": "pieces/p00847.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00167",
+      "source_art_path": "pieces/p00167.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00848",
+      "source_art_path": "pieces/p00848.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00168",
+      "source_art_path": "pieces/p00168.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00169",
+      "source_art_path": "pieces/p00169.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00170",
+      "source_art_path": "pieces/p00170.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00171",
+      "source_art_path": "pieces/p00171.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00849",
+      "source_art_path": "pieces/p00849.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00850",
+      "source_art_path": "pieces/p00850.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00172",
+      "source_art_path": "pieces/p00172.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00173",
+      "source_art_path": "pieces/p00173.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00174",
+      "source_art_path": "pieces/p00174.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00175",
+      "source_art_path": "pieces/p00175.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00177",
+      "source_art_path": "pieces/p00177.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00178",
+      "source_art_path": "pieces/p00178.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00179",
+      "source_art_path": "pieces/p00179.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00180",
+      "source_art_path": "pieces/p00180.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00181",
+      "source_art_path": "pieces/p00181.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00182",
+      "source_art_path": "pieces/p00182.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00851",
+      "source_art_path": "pieces/p00851.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00183",
+      "source_art_path": "pieces/p00183.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00852",
+      "source_art_path": "pieces/p00852.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00855",
+      "source_art_path": "pieces/p00855.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00191",
+      "source_art_path": "pieces/p00191.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00863",
+      "source_art_path": "pieces/p00863.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00195",
+      "source_art_path": "pieces/p00195.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00198",
+      "source_art_path": "pieces/p00198.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00199",
+      "source_art_path": "pieces/p00199.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00200",
+      "source_art_path": "pieces/p00200.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00202",
+      "source_art_path": "pieces/p00202.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00203",
+      "source_art_path": "pieces/p00203.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00204",
+      "source_art_path": "pieces/p00204.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00205",
+      "source_art_path": "pieces/p00205.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00206",
+      "source_art_path": "pieces/p00206.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00207",
+      "source_art_path": "pieces/p00207.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00208",
+      "source_art_path": "pieces/p00208.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00871",
+      "source_art_path": "pieces/p00871.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00209",
+      "source_art_path": "pieces/p00209.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00210",
+      "source_art_path": "pieces/p00210.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00211",
+      "source_art_path": "pieces/p00211.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00872",
+      "source_art_path": "pieces/p00872.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00212",
+      "source_art_path": "pieces/p00212.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00213",
+      "source_art_path": "pieces/p00213.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00873",
+      "source_art_path": "pieces/p00873.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00214",
+      "source_art_path": "pieces/p00214.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00215",
+      "source_art_path": "pieces/p00215.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00874",
+      "source_art_path": "pieces/p00874.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00216",
+      "source_art_path": "pieces/p00216.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00217",
+      "source_art_path": "pieces/p00217.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00875",
+      "source_art_path": "pieces/p00875.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00218",
+      "source_art_path": "pieces/p00218.txt",
+      "source": "claude-gallery",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00876",
+      "source_art_path": "pieces/p00876.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00219",
+      "source_art_path": "pieces/p00219.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00220",
+      "source_art_path": "pieces/p00220.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00221",
+      "source_art_path": "pieces/p00221.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00877",
+      "source_art_path": "pieces/p00877.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00222",
+      "source_art_path": "pieces/p00222.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00223",
+      "source_art_path": "pieces/p00223.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00224",
+      "source_art_path": "pieces/p00224.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00878",
+      "source_art_path": "pieces/p00878.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00225",
+      "source_art_path": "pieces/p00225.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00226",
+      "source_art_path": "pieces/p00226.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00227",
+      "source_art_path": "pieces/p00227.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00228",
+      "source_art_path": "pieces/p00228.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00229",
+      "source_art_path": "pieces/p00229.txt",
+      "source": "claude-gallery",
+      "tier": "archive"
+    },
+    {
+      "id": "p00230",
+      "source_art_path": "pieces/p00230.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00231",
+      "source_art_path": "pieces/p00231.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00232",
+      "source_art_path": "pieces/p00232.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00233",
+      "source_art_path": "pieces/p00233.txt",
+      "source": "claude-gallery",
+      "tier": "strong"
+    },
+    {
+      "id": "p00892",
+      "source_art_path": "pieces/p00892.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00235",
+      "source_art_path": "pieces/p00235.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00893",
+      "source_art_path": "pieces/p00893.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00236",
+      "source_art_path": "pieces/p00236.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00240",
+      "source_art_path": "pieces/p00240.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00241",
+      "source_art_path": "pieces/p00241.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00243",
+      "source_art_path": "pieces/p00243.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00245",
+      "source_art_path": "pieces/p00245.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00246",
+      "source_art_path": "pieces/p00246.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00247",
+      "source_art_path": "pieces/p00247.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00249",
+      "source_art_path": "pieces/p00249.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00251",
+      "source_art_path": "pieces/p00251.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00252",
+      "source_art_path": "pieces/p00252.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00253",
+      "source_art_path": "pieces/p00253.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00255",
+      "source_art_path": "pieces/p00255.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00256",
+      "source_art_path": "pieces/p00256.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00257",
+      "source_art_path": "pieces/p00257.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00259",
+      "source_art_path": "pieces/p00259.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00261",
+      "source_art_path": "pieces/p00261.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00262",
+      "source_art_path": "pieces/p00262.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00264",
+      "source_art_path": "pieces/p00264.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00265",
+      "source_art_path": "pieces/p00265.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00266",
+      "source_art_path": "pieces/p00266.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00267",
+      "source_art_path": "pieces/p00267.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00268",
+      "source_art_path": "pieces/p00268.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00269",
+      "source_art_path": "pieces/p00269.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00271",
+      "source_art_path": "pieces/p00271.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00274",
+      "source_art_path": "pieces/p00274.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00275",
+      "source_art_path": "pieces/p00275.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00276",
+      "source_art_path": "pieces/p00276.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00288",
+      "source_art_path": "pieces/p00288.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00289",
+      "source_art_path": "pieces/p00289.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00290",
+      "source_art_path": "pieces/p00290.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00292",
+      "source_art_path": "pieces/p00292.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00899",
+      "source_art_path": "pieces/p00899.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00296",
+      "source_art_path": "pieces/p00296.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00298",
+      "source_art_path": "pieces/p00298.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00299",
+      "source_art_path": "pieces/p00299.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00301",
+      "source_art_path": "pieces/p00301.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00302",
+      "source_art_path": "pieces/p00302.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00303",
+      "source_art_path": "pieces/p00303.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00903",
+      "source_art_path": "pieces/p00903.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00904",
+      "source_art_path": "pieces/p00904.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00905",
+      "source_art_path": "pieces/p00905.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00305",
+      "source_art_path": "pieces/p00305.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00907",
+      "source_art_path": "pieces/p00907.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00308",
+      "source_art_path": "pieces/p00308.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00909",
+      "source_art_path": "pieces/p00909.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00310",
+      "source_art_path": "pieces/p00310.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00910",
+      "source_art_path": "pieces/p00910.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00911",
+      "source_art_path": "pieces/p00911.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00912",
+      "source_art_path": "pieces/p00912.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00311",
+      "source_art_path": "pieces/p00311.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00913",
+      "source_art_path": "pieces/p00913.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00313",
+      "source_art_path": "pieces/p00313.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00314",
+      "source_art_path": "pieces/p00314.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00323",
+      "source_art_path": "pieces/p00323.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00324",
+      "source_art_path": "pieces/p00324.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00325",
+      "source_art_path": "pieces/p00325.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00327",
+      "source_art_path": "pieces/p00327.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00916",
+      "source_art_path": "pieces/p00916.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00340",
+      "source_art_path": "pieces/p00340.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00342",
+      "source_art_path": "pieces/p00342.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00344",
+      "source_art_path": "pieces/p00344.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00350",
+      "source_art_path": "pieces/p00350.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00330",
+      "source_art_path": "pieces/p00330.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00331",
+      "source_art_path": "pieces/p00331.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00332",
+      "source_art_path": "pieces/p00332.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00333",
+      "source_art_path": "pieces/p00333.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00335",
+      "source_art_path": "pieces/p00335.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00917",
+      "source_art_path": "pieces/p00917.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00336",
+      "source_art_path": "pieces/p00336.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00918",
+      "source_art_path": "pieces/p00918.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00919",
+      "source_art_path": "pieces/p00919.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00338",
+      "source_art_path": "pieces/p00338.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00339",
+      "source_art_path": "pieces/p00339.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00920",
+      "source_art_path": "pieces/p00920.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00341",
+      "source_art_path": "pieces/p00341.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00343",
+      "source_art_path": "pieces/p00343.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00922",
+      "source_art_path": "pieces/p00922.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00345",
+      "source_art_path": "pieces/p00345.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00346",
+      "source_art_path": "pieces/p00346.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00348",
+      "source_art_path": "pieces/p00348.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00925",
+      "source_art_path": "pieces/p00925.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00353",
+      "source_art_path": "pieces/p00353.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00926",
+      "source_art_path": "pieces/p00926.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00356",
+      "source_art_path": "pieces/p00356.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00357",
+      "source_art_path": "pieces/p00357.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00932",
+      "source_art_path": "pieces/p00932.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00935",
+      "source_art_path": "pieces/p00935.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00936",
+      "source_art_path": "pieces/p00936.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00364",
+      "source_art_path": "pieces/p00364.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00938",
+      "source_art_path": "pieces/p00938.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00365",
+      "source_art_path": "pieces/p00365.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00370",
+      "source_art_path": "pieces/p00370.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00366",
+      "source_art_path": "pieces/p00366.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00367",
+      "source_art_path": "pieces/p00367.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00940",
+      "source_art_path": "pieces/p00940.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00941",
+      "source_art_path": "pieces/p00941.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00369",
+      "source_art_path": "pieces/p00369.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00371",
+      "source_art_path": "pieces/p00371.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00372",
+      "source_art_path": "pieces/p00372.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00942",
+      "source_art_path": "pieces/p00942.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00374",
+      "source_art_path": "pieces/p00374.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00377",
+      "source_art_path": "pieces/p00377.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00378",
+      "source_art_path": "pieces/p00378.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00379",
+      "source_art_path": "pieces/p00379.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00382",
+      "source_art_path": "pieces/p00382.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00943",
+      "source_art_path": "pieces/p00943.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00384",
+      "source_art_path": "pieces/p00384.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00386",
+      "source_art_path": "pieces/p00386.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00387",
+      "source_art_path": "pieces/p00387.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00944",
+      "source_art_path": "pieces/p00944.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00946",
+      "source_art_path": "pieces/p00946.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00947",
+      "source_art_path": "pieces/p00947.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00389",
+      "source_art_path": "pieces/p00389.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00948",
+      "source_art_path": "pieces/p00948.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00949",
+      "source_art_path": "pieces/p00949.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00390",
+      "source_art_path": "pieces/p00390.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00391",
+      "source_art_path": "pieces/p00391.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00392",
+      "source_art_path": "pieces/p00392.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00950",
+      "source_art_path": "pieces/p00950.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00952",
+      "source_art_path": "pieces/p00952.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00953",
+      "source_art_path": "pieces/p00953.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00954",
+      "source_art_path": "pieces/p00954.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00394",
+      "source_art_path": "pieces/p00394.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00955",
+      "source_art_path": "pieces/p00955.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00395",
+      "source_art_path": "pieces/p00395.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00396",
+      "source_art_path": "pieces/p00396.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00397",
+      "source_art_path": "pieces/p00397.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00398",
+      "source_art_path": "pieces/p00398.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00956",
+      "source_art_path": "pieces/p00956.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00399",
+      "source_art_path": "pieces/p00399.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00400",
+      "source_art_path": "pieces/p00400.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00957",
+      "source_art_path": "pieces/p00957.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00958",
+      "source_art_path": "pieces/p00958.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00401",
+      "source_art_path": "pieces/p00401.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00959",
+      "source_art_path": "pieces/p00959.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00403",
+      "source_art_path": "pieces/p00403.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00404",
+      "source_art_path": "pieces/p00404.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00960",
+      "source_art_path": "pieces/p00960.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00961",
+      "source_art_path": "pieces/p00961.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00962",
+      "source_art_path": "pieces/p00962.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00406",
+      "source_art_path": "pieces/p00406.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00964",
+      "source_art_path": "pieces/p00964.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00408",
+      "source_art_path": "pieces/p00408.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00966",
+      "source_art_path": "pieces/p00966.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00967",
+      "source_art_path": "pieces/p00967.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00968",
+      "source_art_path": "pieces/p00968.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00969",
+      "source_art_path": "pieces/p00969.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00412",
+      "source_art_path": "pieces/p00412.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00970",
+      "source_art_path": "pieces/p00970.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00971",
+      "source_art_path": "pieces/p00971.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00972",
+      "source_art_path": "pieces/p00972.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00973",
+      "source_art_path": "pieces/p00973.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00974",
+      "source_art_path": "pieces/p00974.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00417",
+      "source_art_path": "pieces/p00417.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00975",
+      "source_art_path": "pieces/p00975.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00418",
+      "source_art_path": "pieces/p00418.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00976",
+      "source_art_path": "pieces/p00976.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00419",
+      "source_art_path": "pieces/p00419.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00978",
+      "source_art_path": "pieces/p00978.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00421",
+      "source_art_path": "pieces/p00421.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00979",
+      "source_art_path": "pieces/p00979.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00422",
+      "source_art_path": "pieces/p00422.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00423",
+      "source_art_path": "pieces/p00423.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00424",
+      "source_art_path": "pieces/p00424.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00426",
+      "source_art_path": "pieces/p00426.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00981",
+      "source_art_path": "pieces/p00981.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00427",
+      "source_art_path": "pieces/p00427.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00982",
+      "source_art_path": "pieces/p00982.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00983",
+      "source_art_path": "pieces/p00983.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00429",
+      "source_art_path": "pieces/p00429.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00430",
+      "source_art_path": "pieces/p00430.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00985",
+      "source_art_path": "pieces/p00985.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00986",
+      "source_art_path": "pieces/p00986.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00987",
+      "source_art_path": "pieces/p00987.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00988",
+      "source_art_path": "pieces/p00988.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00436",
+      "source_art_path": "pieces/p00436.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00989",
+      "source_art_path": "pieces/p00989.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00990",
+      "source_art_path": "pieces/p00990.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00437",
+      "source_art_path": "pieces/p00437.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00438",
+      "source_art_path": "pieces/p00438.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00439",
+      "source_art_path": "pieces/p00439.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00441",
+      "source_art_path": "pieces/p00441.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00442",
+      "source_art_path": "pieces/p00442.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00445",
+      "source_art_path": "pieces/p00445.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00446",
+      "source_art_path": "pieces/p00446.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00451",
+      "source_art_path": "pieces/p00451.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00452",
+      "source_art_path": "pieces/p00452.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00999",
+      "source_art_path": "pieces/p00999.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00453",
+      "source_art_path": "pieces/p00453.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00454",
+      "source_art_path": "pieces/p00454.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01000",
+      "source_art_path": "pieces/p01000.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00455",
+      "source_art_path": "pieces/p00455.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00456",
+      "source_art_path": "pieces/p00456.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01001",
+      "source_art_path": "pieces/p01001.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00459",
+      "source_art_path": "pieces/p00459.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00460",
+      "source_art_path": "pieces/p00460.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00461",
+      "source_art_path": "pieces/p00461.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00462",
+      "source_art_path": "pieces/p00462.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00463",
+      "source_art_path": "pieces/p00463.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00464",
+      "source_art_path": "pieces/p00464.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00465",
+      "source_art_path": "pieces/p00465.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00467",
+      "source_art_path": "pieces/p00467.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00468",
+      "source_art_path": "pieces/p00468.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01002",
+      "source_art_path": "pieces/p01002.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01003",
+      "source_art_path": "pieces/p01003.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01006",
+      "source_art_path": "pieces/p01006.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01007",
+      "source_art_path": "pieces/p01007.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01008",
+      "source_art_path": "pieces/p01008.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01010",
+      "source_art_path": "pieces/p01010.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00478",
+      "source_art_path": "pieces/p00478.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01011",
+      "source_art_path": "pieces/p01011.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01012",
+      "source_art_path": "pieces/p01012.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01013",
+      "source_art_path": "pieces/p01013.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00481",
+      "source_art_path": "pieces/p00481.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00483",
+      "source_art_path": "pieces/p00483.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00486",
+      "source_art_path": "pieces/p00486.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01014",
+      "source_art_path": "pieces/p01014.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00490",
+      "source_art_path": "pieces/p00490.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00491",
+      "source_art_path": "pieces/p00491.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01015",
+      "source_art_path": "pieces/p01015.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00496",
+      "source_art_path": "pieces/p00496.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00497",
+      "source_art_path": "pieces/p00497.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00498",
+      "source_art_path": "pieces/p00498.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00501",
+      "source_art_path": "pieces/p00501.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00503",
+      "source_art_path": "pieces/p00503.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00505",
+      "source_art_path": "pieces/p00505.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00506",
+      "source_art_path": "pieces/p00506.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00508",
+      "source_art_path": "pieces/p00508.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00509",
+      "source_art_path": "pieces/p00509.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00510",
+      "source_art_path": "pieces/p00510.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00511",
+      "source_art_path": "pieces/p00511.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00512",
+      "source_art_path": "pieces/p00512.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01016",
+      "source_art_path": "pieces/p01016.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01017",
+      "source_art_path": "pieces/p01017.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01018",
+      "source_art_path": "pieces/p01018.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01019",
+      "source_art_path": "pieces/p01019.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01020",
+      "source_art_path": "pieces/p01020.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00513",
+      "source_art_path": "pieces/p00513.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00514",
+      "source_art_path": "pieces/p00514.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01021",
+      "source_art_path": "pieces/p01021.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01022",
+      "source_art_path": "pieces/p01022.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01023",
+      "source_art_path": "pieces/p01023.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01024",
+      "source_art_path": "pieces/p01024.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01025",
+      "source_art_path": "pieces/p01025.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01026",
+      "source_art_path": "pieces/p01026.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01027",
+      "source_art_path": "pieces/p01027.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01028",
+      "source_art_path": "pieces/p01028.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01029",
+      "source_art_path": "pieces/p01029.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01030",
+      "source_art_path": "pieces/p01030.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01031",
+      "source_art_path": "pieces/p01031.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01032",
+      "source_art_path": "pieces/p01032.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01033",
+      "source_art_path": "pieces/p01033.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01034",
+      "source_art_path": "pieces/p01034.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01035",
+      "source_art_path": "pieces/p01035.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01036",
+      "source_art_path": "pieces/p01036.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01037",
+      "source_art_path": "pieces/p01037.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01038",
+      "source_art_path": "pieces/p01038.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01039",
+      "source_art_path": "pieces/p01039.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01040",
+      "source_art_path": "pieces/p01040.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00549",
+      "source_art_path": "pieces/p00549.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01041",
+      "source_art_path": "pieces/p01041.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00553",
+      "source_art_path": "pieces/p00553.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01042",
+      "source_art_path": "pieces/p01042.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01043",
+      "source_art_path": "pieces/p01043.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01044",
+      "source_art_path": "pieces/p01044.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01045",
+      "source_art_path": "pieces/p01045.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00573",
+      "source_art_path": "pieces/p00573.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01046",
+      "source_art_path": "pieces/p01046.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01047",
+      "source_art_path": "pieces/p01047.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01048",
+      "source_art_path": "pieces/p01048.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01049",
+      "source_art_path": "pieces/p01049.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01050",
+      "source_art_path": "pieces/p01050.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01051",
+      "source_art_path": "pieces/p01051.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01052",
+      "source_art_path": "pieces/p01052.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00582",
+      "source_art_path": "pieces/p00582.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01053",
+      "source_art_path": "pieces/p01053.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00585",
+      "source_art_path": "pieces/p00585.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01054",
+      "source_art_path": "pieces/p01054.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01055",
+      "source_art_path": "pieces/p01055.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01056",
+      "source_art_path": "pieces/p01056.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01057",
+      "source_art_path": "pieces/p01057.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00584",
+      "source_art_path": "pieces/p00584.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00587",
+      "source_art_path": "pieces/p00587.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01058",
+      "source_art_path": "pieces/p01058.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00588",
+      "source_art_path": "pieces/p00588.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00589",
+      "source_art_path": "pieces/p00589.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00590",
+      "source_art_path": "pieces/p00590.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00591",
+      "source_art_path": "pieces/p00591.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01059",
+      "source_art_path": "pieces/p01059.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01060",
+      "source_art_path": "pieces/p01060.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00593",
+      "source_art_path": "pieces/p00593.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00594",
+      "source_art_path": "pieces/p00594.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00597",
+      "source_art_path": "pieces/p00597.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00600",
+      "source_art_path": "pieces/p00600.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01061",
+      "source_art_path": "pieces/p01061.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00607",
+      "source_art_path": "pieces/p00607.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00608",
+      "source_art_path": "pieces/p00608.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00609",
+      "source_art_path": "pieces/p00609.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01063",
+      "source_art_path": "pieces/p01063.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01064",
+      "source_art_path": "pieces/p01064.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01065",
+      "source_art_path": "pieces/p01065.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01073",
+      "source_art_path": "pieces/p01073.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01081",
+      "source_art_path": "pieces/p01081.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01082",
+      "source_art_path": "pieces/p01082.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01086",
+      "source_art_path": "pieces/p01086.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01087",
+      "source_art_path": "pieces/p01087.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00616",
+      "source_art_path": "pieces/p00616.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00617",
+      "source_art_path": "pieces/p00617.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01088",
+      "source_art_path": "pieces/p01088.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00626",
+      "source_art_path": "pieces/p00626.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00627",
+      "source_art_path": "pieces/p00627.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01090",
+      "source_art_path": "pieces/p01090.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00628",
+      "source_art_path": "pieces/p00628.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01091",
+      "source_art_path": "pieces/p01091.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00630",
+      "source_art_path": "pieces/p00630.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00631",
+      "source_art_path": "pieces/p00631.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01092",
+      "source_art_path": "pieces/p01092.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00632",
+      "source_art_path": "pieces/p00632.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01093",
+      "source_art_path": "pieces/p01093.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00633",
+      "source_art_path": "pieces/p00633.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00638",
+      "source_art_path": "pieces/p00638.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00639",
+      "source_art_path": "pieces/p00639.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00644",
+      "source_art_path": "pieces/p00644.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00645",
+      "source_art_path": "pieces/p00645.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00646",
+      "source_art_path": "pieces/p00646.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00650",
+      "source_art_path": "pieces/p00650.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00653",
+      "source_art_path": "pieces/p00653.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00654",
+      "source_art_path": "pieces/p00654.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00656",
+      "source_art_path": "pieces/p00656.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00657",
+      "source_art_path": "pieces/p00657.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00660",
+      "source_art_path": "pieces/p00660.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00662",
+      "source_art_path": "pieces/p00662.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01095",
+      "source_art_path": "pieces/p01095.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01097",
+      "source_art_path": "pieces/p01097.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00668",
+      "source_art_path": "pieces/p00668.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01099",
+      "source_art_path": "pieces/p01099.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01100",
+      "source_art_path": "pieces/p01100.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01101",
+      "source_art_path": "pieces/p01101.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00673",
+      "source_art_path": "pieces/p00673.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00675",
+      "source_art_path": "pieces/p00675.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00676",
+      "source_art_path": "pieces/p00676.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00677",
+      "source_art_path": "pieces/p00677.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00678",
+      "source_art_path": "pieces/p00678.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00679",
+      "source_art_path": "pieces/p00679.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00680",
+      "source_art_path": "pieces/p00680.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00681",
+      "source_art_path": "pieces/p00681.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00682",
+      "source_art_path": "pieces/p00682.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00683",
+      "source_art_path": "pieces/p00683.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00684",
+      "source_art_path": "pieces/p00684.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00685",
+      "source_art_path": "pieces/p00685.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00686",
+      "source_art_path": "pieces/p00686.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00687",
+      "source_art_path": "pieces/p00687.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00689",
+      "source_art_path": "pieces/p00689.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00693",
+      "source_art_path": "pieces/p00693.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00694",
+      "source_art_path": "pieces/p00694.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00695",
+      "source_art_path": "pieces/p00695.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00696",
+      "source_art_path": "pieces/p00696.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00697",
+      "source_art_path": "pieces/p00697.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00698",
+      "source_art_path": "pieces/p00698.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00699",
+      "source_art_path": "pieces/p00699.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00700",
+      "source_art_path": "pieces/p00700.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00701",
+      "source_art_path": "pieces/p00701.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00702",
+      "source_art_path": "pieces/p00702.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00703",
+      "source_art_path": "pieces/p00703.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00704",
+      "source_art_path": "pieces/p00704.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00716",
+      "source_art_path": "pieces/p00716.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00721",
+      "source_art_path": "pieces/p00721.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00723",
+      "source_art_path": "pieces/p00723.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01114",
+      "source_art_path": "pieces/p01114.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00724",
+      "source_art_path": "pieces/p00724.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01115",
+      "source_art_path": "pieces/p01115.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01116",
+      "source_art_path": "pieces/p01116.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00726",
+      "source_art_path": "pieces/p00726.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00727",
+      "source_art_path": "pieces/p00727.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00728",
+      "source_art_path": "pieces/p00728.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00729",
+      "source_art_path": "pieces/p00729.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00730",
+      "source_art_path": "pieces/p00730.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00731",
+      "source_art_path": "pieces/p00731.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01117",
+      "source_art_path": "pieces/p01117.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00732",
+      "source_art_path": "pieces/p00732.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00733",
+      "source_art_path": "pieces/p00733.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00734",
+      "source_art_path": "pieces/p00734.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01118",
+      "source_art_path": "pieces/p01118.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00737",
+      "source_art_path": "pieces/p00737.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00738",
+      "source_art_path": "pieces/p00738.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00739",
+      "source_art_path": "pieces/p00739.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00740",
+      "source_art_path": "pieces/p00740.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00746",
+      "source_art_path": "pieces/p00746.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00747",
+      "source_art_path": "pieces/p00747.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00748",
+      "source_art_path": "pieces/p00748.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00749",
+      "source_art_path": "pieces/p00749.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00750",
+      "source_art_path": "pieces/p00750.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00751",
+      "source_art_path": "pieces/p00751.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01120",
+      "source_art_path": "pieces/p01120.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00755",
+      "source_art_path": "pieces/p00755.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00756",
+      "source_art_path": "pieces/p00756.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00757",
+      "source_art_path": "pieces/p00757.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00758",
+      "source_art_path": "pieces/p00758.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00762",
+      "source_art_path": "pieces/p00762.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00765",
+      "source_art_path": "pieces/p00765.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00769",
+      "source_art_path": "pieces/p00769.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01121",
+      "source_art_path": "pieces/p01121.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00770",
+      "source_art_path": "pieces/p00770.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00787",
+      "source_art_path": "pieces/p00787.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01123",
+      "source_art_path": "pieces/p01123.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01124",
+      "source_art_path": "pieces/p01124.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00794",
+      "source_art_path": "pieces/p00794.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01125",
+      "source_art_path": "pieces/p01125.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00796",
+      "source_art_path": "pieces/p00796.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00797",
+      "source_art_path": "pieces/p00797.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01127",
+      "source_art_path": "pieces/p01127.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00798",
+      "source_art_path": "pieces/p00798.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01129",
+      "source_art_path": "pieces/p01129.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01130",
+      "source_art_path": "pieces/p01130.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01132",
+      "source_art_path": "pieces/p01132.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01133",
+      "source_art_path": "pieces/p01133.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00802",
+      "source_art_path": "pieces/p00802.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00803",
+      "source_art_path": "pieces/p00803.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00804",
+      "source_art_path": "pieces/p00804.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00805",
+      "source_art_path": "pieces/p00805.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00806",
+      "source_art_path": "pieces/p00806.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00807",
+      "source_art_path": "pieces/p00807.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00808",
+      "source_art_path": "pieces/p00808.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00809",
+      "source_art_path": "pieces/p00809.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00811",
+      "source_art_path": "pieces/p00811.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00812",
+      "source_art_path": "pieces/p00812.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00814",
+      "source_art_path": "pieces/p00814.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01134",
+      "source_art_path": "pieces/p01134.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00815",
+      "source_art_path": "pieces/p00815.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01135",
+      "source_art_path": "pieces/p01135.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01136",
+      "source_art_path": "pieces/p01136.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01137",
+      "source_art_path": "pieces/p01137.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00817",
+      "source_art_path": "pieces/p00817.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01138",
+      "source_art_path": "pieces/p01138.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01139",
+      "source_art_path": "pieces/p01139.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p00819",
+      "source_art_path": "pieces/p00819.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01140",
+      "source_art_path": "pieces/p01140.txt",
+      "source": "polyphonic",
+      "tier": "exhibition"
+    },
+    {
+      "id": "p01142",
+      "source_art_path": "pieces/p01142.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p01143",
+      "source_art_path": "pieces/p01143.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01144",
+      "source_art_path": "pieces/p01144.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00281",
+      "source_art_path": "pieces/p00281.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01145",
+      "source_art_path": "pieces/p01145.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00283",
+      "source_art_path": "pieces/p00283.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01146",
+      "source_art_path": "pieces/p01146.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p01147",
+      "source_art_path": "pieces/p01147.txt",
+      "source": "polyphonic",
+      "tier": "strong"
+    },
+    {
+      "id": "p00286",
+      "source_art_path": "pieces/p00286.txt",
+      "source": "polyphonic",
+      "tier": "archive"
+    },
+    {
+      "id": "p00879",
+      "source_art_path": "pieces/p00879.txt",
+      "source": "sanctuary",
+      "tier": "archive"
+    },
+    {
+      "id": "p00880",
+      "source_art_path": "pieces/p00880.txt",
+      "source": "sanctuary",
+      "tier": "archive"
+    },
+    {
+      "id": "p00881",
+      "source_art_path": "pieces/p00881.txt",
+      "source": "sanctuary",
+      "tier": "archive"
+    },
+    {
+      "id": "p00884",
+      "source_art_path": "pieces/p00884.txt",
+      "source": "sanctuary",
+      "tier": "archive"
+    },
+    {
+      "id": "p00885",
+      "source_art_path": "pieces/p00885.txt",
+      "source": "sanctuary",
+      "tier": "strong"
+    },
+    {
+      "id": "p00886",
+      "source_art_path": "pieces/p00886.txt",
+      "source": "sanctuary",
+      "tier": "strong"
+    },
+    {
+      "id": "p00888",
+      "source_art_path": "pieces/p00888.txt",
+      "source": "sanctuary",
+      "tier": "archive"
+    },
+    {
+      "id": "p00889",
+      "source_art_path": "pieces/p00889.txt",
+      "source": "sanctuary",
+      "tier": "strong"
+    },
+    {
+      "id": "p00890",
+      "source_art_path": "pieces/p00890.txt",
+      "source": "sanctuary",
+      "tier": "strong"
+    },
+    {
+      "id": "p00891",
+      "source_art_path": "pieces/p00891.txt",
+      "source": "sanctuary",
+      "tier": "archive"
+    }
+  ]
+}

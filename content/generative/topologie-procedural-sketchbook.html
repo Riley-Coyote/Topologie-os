@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>topologie — procedural sketchbook v0</title>
+<style>
+body{margin:0;background:#121211;color:#e8e6e3;font-family:ui-monospace,Menlo,monospace;display:flex;justify-content:center;padding:38px 18px;}
+main{width:min(1040px,100%);}
+h1{font-size:13px;font-weight:600;letter-spacing:3px;margin:0 0 4px;}
+p.sub{font-size:11px;color:#999690;margin:0 0 20px;}
+#psk{font-family:ui-monospace,Menlo,monospace;}
+#tabs{display:flex;flex-wrap:wrap;gap:2px 12px;padding:2px 2px 8px;}
+#tabs button{background:none;border:none;cursor:pointer;font:11px ui-monospace,Menlo,monospace;color:#999690;padding:3px 1px;border-bottom:1.5px solid transparent;}
+#tabs button.on{color:#e8e6e3;border-bottom-color:#7aa2f7;}
+#cv{width:100%;height:560px;display:block;border-radius:8px;border:1px solid #2a2a28;touch-action:none;}
+#cap{font-size:10.5px;color:#999690;padding:8px 2px 0;}
+</style>
+</head>
+<body>
+<main>
+<h1>topologie</h1>
+<p class="sub">procedural sketchbook v0 — nine generative styles for the brand. everything computed, nothing drawn. move your cursor inside each canvas.</p>
+<div id="psk">
+  <div id="tabs"></div>
+  <canvas id="cv"></canvas>
+  <div id="cap"></div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const INK='rgb(232,230,227)',INK2='rgb(153,150,144)',ACC='rgb(122,162,247)',BG='rgb(18,18,17)';
+const parseRGB=s=>{const m=s.match(/[\d.]+/g)||[0,0,0];return[m[0]|0,m[1]|0,m[2]|0];};
+let W,H;
+const M={x:-9e3,y:-9e3};
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();M.x=e.clientX-r.left;M.y=e.clientY-r.top;});
+cv.addEventListener('pointerleave',()=>{M.x=-9e3;M.y=-9e3;});
+
+// value noise
+const perm=new Uint8Array(512);{let p=[...Array(256).keys()],s=1337;const rnd=()=>(s=s*16807%2147483647)/2147483647;for(let i=255;i>0;i--){const j=rnd()*(i+1)|0;const t=p[i];p[i]=p[j];p[j]=t;}for(let i=0;i<512;i++)perm[i]=p[i&255];}
+const fade=t=>t*t*(3-2*t);
+function vn(x,y){const X=Math.floor(x),Y=Math.floor(y);const fx=x-X,fy=y-Y;const h=(i,j)=>perm[(perm[(X+i)&255]+(Y+j))&255]/255;const a=h(0,0),b=h(1,0),c=h(0,1),d=h(1,1);const u=fade(fx),v=fade(fy);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+function fbm(x,y){return 0.5*vn(x,y)+0.27*vn(x*2.1,y*2.1)+0.15*vn(x*4.3,y*4.3)+0.08*vn(x*8.9,y*8.9);}
+
+const halftone={cap:'halftone dot grid — the field breathes; your cursor is a lens. hero backgrounds, drop reveals.',
+draw(t){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);const s=15;for(let y=s/2;y<H;y+=s)for(let x=s/2;x<W;x+=s){let v=fbm(x*0.006+t*0.07,y*0.006-t*0.04);const dx=x-M.x,dy=y-M.y;const lens=Math.exp(-(dx*dx+dy*dy)/26000);v=v*0.85+lens*0.8;const r=v*s*0.62;if(r<0.35)continue;ctx.fillStyle=lens>0.45?ACC:INK;ctx.beginPath();ctx.arc(x,y,Math.min(r,s*0.52),0,7);ctx.fill();}}};
+
+const RAMP=' .:-=+*#%@';
+const glyphs={cap:'the same field, rendered in the native medium — brightness as characters. loading states, artist pages.',
+draw(t){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);const sx=11,sy=15;ctx.font='13px ui-monospace,Menlo,monospace';ctx.textBaseline='middle';ctx.textAlign='center';for(let y=sy/2;y<H;y+=sy)for(let x=sx/2;x<W;x+=sx){let v=fbm(x*0.006+t*0.07,y*0.006-t*0.04);const dx=x-M.x,dy=y-M.y;const lens=Math.exp(-(dx*dx+dy*dy)/26000);v=v*0.85+lens*0.8;const i=Math.min(RAMP.length-1,Math.max(0,v*RAMP.length|0));if(i<1)continue;ctx.fillStyle=lens>0.45?ACC:(i>5?INK:INK2);ctx.fillText(RAMP[i],x,y);}}};
+
+const topo={cap:'the namesake — contour lines of a living surface. hover to raise terrain.',
+draw(t){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);const cs=11,cols=Math.ceil(W/cs)+1,rows=Math.ceil(H/cs)+1;const f=new Float32Array(cols*rows);
+for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*cs,y=j*cs;let v=fbm(x*0.005+t*0.025,y*0.005+t*0.012);const dx=x-M.x,dy=y-M.y;v+=Math.exp(-(dx*dx+dy*dy)/30000)*0.55;f[j*cols+i]=v;}
+const levels=11;
+for(let l=0;l<levels;l++){const iso=0.18+l*(1.05/levels);const major=l%4===0;ctx.strokeStyle=major?INK:INK2;ctx.globalAlpha=major?0.9:0.45;ctx.lineWidth=major?1.4:1;ctx.beginPath();
+for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const a=f[j*cols+i],b=f[j*cols+i+1],c=f[(j+1)*cols+i+1],d=f[(j+1)*cols+i];const idx=(a>iso?8:0)|(b>iso?4:0)|(c>iso?2:0)|(d>iso?1:0);if(idx===0||idx===15)continue;const x=i*cs,y=j*cs;const ix=(p,q)=>(iso-p)/(q-p)*cs;
+const T=[x+ix(a,b),y],R=[x+cs,y+ix(b,c)],Bt=[x+ix(d,c),y+cs],L=[x,y+ix(a,d)];
+const seg=(p,q)=>{ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);};
+switch(idx){case 1:case 14:seg(L,Bt);break;case 2:case 13:seg(Bt,R);break;case 3:case 12:seg(L,R);break;case 4:case 11:seg(T,R);break;case 6:case 9:seg(T,Bt);break;case 7:case 8:seg(L,T);break;case 5:seg(L,T);seg(Bt,R);break;case 10:seg(T,R);seg(L,Bt);break;}}
+ctx.stroke();}
+ctx.globalAlpha=1;}};
+
+const BAYER=[[0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],[12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],[3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],[15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]];
+const dither={cap:'ordered dither — continuous tone faked from pure on/off. packaging, lookbook, zine texture.',
+draw(t){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);const c=6;ctx.fillStyle=INK;const cx=W/2+Math.cos(t*0.5)*W*0.25,cy=H/2+Math.sin(t*0.37)*H*0.25;
+for(let y=0,j=0;y<H;y+=c,j++)for(let x=0,i=0;x<W;x+=c,i++){const dx=x-cx,dy=y-cy;let v=1-Math.hypot(dx,dy)/(W*0.55);v+=fbm(x*0.004,y*0.004+t*0.05)*0.5-0.25;const mx=x-M.x,my=y-M.y;v+=Math.exp(-(mx*mx+my*my)/22000)*0.7;if(v>(BAYER[j&7][i&7]+0.5)/64)ctx.fillRect(x,y,c-1,c-1);}}};
+
+const flow={cap:'flow field — particles tracing an invisible current. plotter energy. your cursor repels.',ps:null,
+init(){this.ps=Array.from({length:900},()=>({x:Math.random()*W,y:Math.random()*H,l:(Math.random()*200)|0}));ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);},
+draw(t){ctx.globalAlpha=0.05;ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);ctx.globalAlpha=0.5;ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.beginPath();
+for(const p of this.ps){const a=fbm(p.x*0.0028,p.y*0.0028+t*0.02)*Math.PI*4;let vx=Math.cos(a)*1.6,vy=Math.sin(a)*1.6;const dx=p.x-M.x,dy=p.y-M.y,d2=dx*dx+dy*dy;if(d2<9000){const f=(1-d2/9000)*3/Math.sqrt(d2+1);vx+=dx*f;vy+=dy*f;}
+ctx.moveTo(p.x,p.y);p.x+=vx;p.y+=vy;ctx.lineTo(p.x,p.y);
+if(--p.l<0||p.x<0||p.x>W||p.y<0||p.y>H){p.x=Math.random()*W;p.y=Math.random()*H;p.l=(120+Math.random()*180)|0;}}
+ctx.stroke();ctx.globalAlpha=1;}};
+
+const moire={cap:'interference — two simple lattices, one impossible pattern. 404 pages, easter eggs. you move the second center.',
+draw(t){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);ctx.lineWidth=1;const sp=8,maxR=Math.hypot(W,H);
+const ax=W/2+Math.cos(t*0.3)*30,ay=H/2+Math.sin(t*0.23)*22;
+const bx=M.x>-100?M.x:W/2+70,by=M.x>-100?M.y:H/2+10;
+ctx.strokeStyle=INK;ctx.globalAlpha=0.5;
+for(let r=sp;r<maxR;r+=sp){ctx.beginPath();ctx.arc(ax,ay,r,0,7);ctx.stroke();}
+ctx.globalAlpha=0.42;
+for(let r=sp;r<maxR;r+=sp){ctx.beginPath();ctx.arc(bx,by,r,0,7);ctx.stroke();}
+ctx.globalAlpha=1;}};
+
+const truchet={cap:'truchet tiles — one tile, two orientations, infinite paths. repeating prints, borders, gift wrap.',g:null,cs:34,cols:0,rows:0,
+init(){this.cols=Math.ceil(W/this.cs);this.rows=Math.ceil(H/this.cs);this.g=Array.from({length:this.cols*this.rows},()=>({o:Math.random()<0.5?0:1,a:1}));},
+draw(t,dt){ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);const cs=this.cs;
+if(Math.random()<0.5){const k=(Math.random()*this.g.length)|0;const c=this.g[k];if(c.a>=1){c.o^=1;c.a=0;}}
+const mi=Math.floor(M.x/cs),mj=Math.floor(M.y/cs);
+if(mi>=0&&mi<this.cols&&mj>=0&&mj<this.rows&&Math.random()<0.35){const c=this.g[mj*this.cols+mi];if(c.a>=1){c.o^=1;c.a=0;}}
+ctx.lineWidth=2;
+for(let j=0;j<this.rows;j++)for(let i=0;i<this.cols;i++){const c=this.g[j*this.cols+i];c.a=Math.min(1,c.a+dt*3);const e=(1-Math.cos(Math.min(1,c.a)*Math.PI))/2;
+ctx.strokeStyle=c.a<1?ACC:INK;
+ctx.save();ctx.translate(i*cs+cs/2,j*cs+cs/2);ctx.rotate((c.o?e:1-e)*Math.PI/2);
+ctx.beginPath();ctx.arc(-cs/2,-cs/2,cs/2,0,Math.PI/2);ctx.stroke();
+ctx.beginPath();ctx.arc(cs/2,cs/2,cs/2,Math.PI,Math.PI*1.5);ctx.stroke();
+ctx.restore();}}};
+
+const rd={cap:'reaction-diffusion — two chemicals, four rules, organic worlds. limited-drop visuals. draw with your cursor.',w:0,h:0,A:null,B:null,A2:null,B2:null,off:null,octx:null,img:null,
+init(){this.w=Math.max(40,Math.floor(W/5));this.h=Math.max(30,Math.floor(H/5));const n=this.w*this.h;this.A=new Float32Array(n).fill(1);this.B=new Float32Array(n);this.A2=new Float32Array(n);this.B2=new Float32Array(n);
+for(let k=0;k<14;k++){const cx=(Math.random()*this.w)|0,cy=(Math.random()*this.h)|0;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const x=(cx+i+this.w)%this.w,y=(cy+j+this.h)%this.h;this.B[y*this.w+x]=1;}}
+this.off=document.createElement('canvas');this.off.width=this.w;this.off.height=this.h;this.octx=this.off.getContext('2d');this.img=this.octx.createImageData(this.w,this.h);},
+draw(){const w=this.w,h=this.h,F=0.0545,K=0.062;
+if(M.x>-100){const mx=Math.floor(M.x/5),my=Math.floor(M.y/5);for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const x=mx+i,y=my+j;if(x>=0&&x<w&&y>=0&&y<h)this.B[y*w+x]=1;}}
+for(let s=0;s<10;s++){const A=this.A,B=this.B,A2=this.A2,B2=this.B2;
+for(let y=0;y<h;y++){const ym=((y-1+h)%h)*w,yp=((y+1)%h)*w,y0=y*w;
+for(let x=0;x<w;x++){const xm=(x-1+w)%w,xp=(x+1)%w,k=y0+x;
+const la=A[y0+xm]+A[y0+xp]+A[ym+x]+A[yp+x]-4*A[k];
+const lb=B[y0+xm]+B[y0+xp]+B[ym+x]+B[yp+x]-4*B[k];
+const a=A[k],b=B[k],abb=a*b*b;
+A2[k]=a+(0.23*la-abb+F*(1-a));
+B2[k]=b+(0.115*lb+abb-(K+F)*b);}}
+this.A=A2;this.A2=A;this.B=B2;this.B2=B;}
+ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+const d=this.img.data,ink=parseRGB(INK),bg=parseRGB(BG),acc=parseRGB(ACC);
+for(let k=0;k<w*h;k++){const v=this.B[k],o=k*4;let c;if(v>0.25)c=ink;else if(v>0.13)c=acc;else c=bg;d[o]=c[0];d[o+1]=c[1];d[o+2]=c[2];d[o+3]=255;}
+this.octx.putImageData(this.img,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(this.off,0,0,w*5,h*5);}};
+
+const life={cap:'cellular automaton — computation as texture. footer idle, terminal screensaver. paint with your cursor.',w:0,h:0,g:null,g2:null,ghost:null,acc:0,
+init(){this.w=Math.ceil(W/8);this.h=Math.ceil(H/8);const n=this.w*this.h;this.g=new Uint8Array(n);this.g2=new Uint8Array(n);this.ghost=new Float32Array(n);for(let i=0;i<n;i++)this.g[i]=Math.random()<0.18?1:0;},
+draw(t,dt){this.acc+=dt;const w=this.w,h=this.h;
+if(M.x>-100){const mx=Math.floor(M.x/8),my=Math.floor(M.y/8);for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const x=mx+i,y=my+j;if(x>=0&&x<w&&y>=0&&y<h&&Math.random()<0.5)this.g[y*w+x]=1;}}
+if(this.acc>0.09){this.acc=0;let pop=0;
+for(let y=0;y<h;y++){const ym=((y-1+h)%h)*w,yp=((y+1)%h)*w,y0=y*w;
+for(let x=0;x<w;x++){const xm=(x-1+w)%w,xp=(x+1)%w;
+const n8=this.g[ym+xm]+this.g[ym+x]+this.g[ym+xp]+this.g[y0+xm]+this.g[y0+xp]+this.g[yp+xm]+this.g[yp+x]+this.g[yp+xp];
+const k=y0+x;const alive=this.g[k]?(n8===2||n8===3):(n8===3);this.g2[k]=alive?1:0;pop+=alive;}}
+const tmp=this.g;this.g=this.g2;this.g2=tmp;
+if(pop<w*h*0.02)for(let i=0;i<w*h;i++)if(Math.random()<0.12)this.g[i]=1;}
+ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=y*w+x;
+if(this.g[k]){this.ghost[k]=1;ctx.fillStyle=INK;ctx.fillRect(x*8,y*8,7,7);}
+else if(this.ghost[k]>0.05){this.ghost[k]*=0.9;ctx.globalAlpha=this.ghost[k]*0.35;ctx.fillStyle=ACC;ctx.fillRect(x*8,y*8,7,7);ctx.globalAlpha=1;}}}};
+
+const SKETCHES={halftone:halftone,glyphs:glyphs,topologie:topo,dither:dither,flow:flow,'moiré':moire,truchet:truchet,reaction:rd,life:life};
+let cur=null;
+const tabs=$('tabs');
+for(const name of Object.keys(SKETCHES)){const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(name);tabs.appendChild(b);}
+function select(name){cur=SKETCHES[name];const bs=tabs.children;for(let i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].textContent===name);$('cap').textContent=cur.cap;cur.init&&cur.init();}
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);cur&&cur.init&&cur.init();}
+addEventListener('resize',resize);
+let last=0;
+function loop(ts){const t=ts/1000,dt=Math.min(0.05,Math.max(0.001,t-last));last=t;if(cur)cur.draw(t,dt);requestAnimationFrame(loop);}
+resize();select('halftone');requestAnimationFrame(loop);
+})();
+</script>
+</main>
+</body>
+</html>

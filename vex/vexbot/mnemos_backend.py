@@ -159,8 +159,11 @@ class MnemosBackedMemory(AnimaMemory):
                 parts.append(f"[inner weather: {weather}]")
         except Exception:
             pass
-        # "deeper currents": spreading-activation recall across her unified graph
-        cue = topic or (f"@{person}" if person else "") or "what matters to me right now"
+        # "deeper currents": spreading-activation recall across her unified graph.
+        # Cue on BOTH what was said (topic) and who said it (@person) so topical
+        # seeds AND relationship history can surface (recall is FTS-seeded).
+        _cue_parts = [c for c in (topic, (f"@{person}" if person else None)) if c]
+        cue = " ".join(_cue_parts) or "what matters to me right now"
         hits = self._mnemos.recall(cue, max_results=8)
         if hits:
             lines = ["[deeper currents — from your unified memory]"]

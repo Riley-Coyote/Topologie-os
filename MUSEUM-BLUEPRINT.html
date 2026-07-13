@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>topologie · museum blueprint</title>
+<meta name="description" content="The organizing concept and information architecture for the Topologie museum — one folded surface, six rooms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08090b; --ink-2:#0b0d10; --ink-3:#101317; --raise:#13171c;
+  --bone:#ece9e2; --bone-2:#c9c6bf; --dim:#8c8a84; --faint:#5f5e59;
+  --hair:rgba(236,233,226,.10); --hair-2:rgba(236,233,226,.06);
+  --live:hsl(152 32% 66%); --live-dim:hsl(152 20% 46%);
+  --amber:hsl(40 46% 70%); --new:hsl(204 46% 72%);
+  --glowA:hsla(196,45%,70%,.10); --glowB:hsla(150,30%,70%,.07);
+  --disp:'Fraunces',Georgia,serif; --ui:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --maxw:1140px; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--ink); color:var(--bone); font-family:var(--ui); font-weight:300; line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+.field{position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:radial-gradient(60vw 60vw at 80% -10%, var(--glowA), transparent 60%), radial-gradient(50vw 50vw at 4% 10%, var(--glowB), transparent 55%), radial-gradient(80vw 60vw at 50% 122%, hsla(210,40%,60%,.06), transparent 60%);}
+.vignette{position:fixed; inset:0; z-index:-2; pointer-events:none; background:radial-gradient(120vw 100vh at 50% 30%, transparent 55%, rgba(0,0,0,.55));}
+#cg{position:fixed; z-index:-1; width:640px; height:640px; margin:-320px 0 0 -320px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, hsla(190,60%,80%,.06), transparent 62%); will-change:transform}
+@media (hover:none){#cg{display:none}}
+
+header.top{position:sticky; top:0; z-index:40; backdrop-filter:blur(14px); background:linear-gradient(to bottom, rgba(8,9,11,.86), rgba(8,9,11,.5)); border-bottom:1px solid var(--hair-2)}
+.top .bar{max-width:var(--maxw); margin:0 auto; padding:.7rem 1.5rem; display:flex; align-items:center; gap:1.2rem}
+.brand{font-family:var(--disp); font-weight:500; font-size:1.05rem}
+.brand .dot{color:var(--live)}
+.top .where{margin-left:auto; font-family:var(--mono); font-size:.7rem; color:var(--faint); letter-spacing:.06em}
+
+main{max-width:var(--maxw); margin:0 auto; padding:0 1.5rem 7rem}
+section{padding:4.6rem 0 1rem}
+.eyebrow{font-family:var(--mono); font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--live-dim); display:flex; align-items:center; gap:.7rem; margin-bottom:1.2rem}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--live-dim); opacity:.7}
+h2.title{font-family:var(--disp); font-weight:300; font-size:clamp(1.6rem,3.4vw,2.4rem); letter-spacing:-.01em; margin:.1rem 0 .5rem; line-height:1.1}
+.lede{color:var(--dim); max-width:64ch; font-size:1.02rem}
+.hl{color:var(--bone)}
+.rv{opacity:0; transform:translateY(16px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1; transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none} html{scroll-behavior:auto}}
+
+/* hero */
+.hero{padding-top:4rem}
+.kicker{font-family:var(--mono); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--live-dim); margin-bottom:1.3rem}
+h1{font-family:var(--disp); font-weight:300; font-size:clamp(2.6rem,6vw,4.6rem); line-height:1; letter-spacing:-.02em; margin:0 0 1.1rem}
+h1 em{font-style:italic; font-weight:400}
+.sub{font-size:1.16rem; color:var(--bone-2); max-width:54ch}
+.sub b{color:var(--bone); font-weight:500}
+.morphline{display:flex; align-items:center; gap:1rem; margin:1.8rem 0 0; font-family:var(--mono); font-size:.78rem; color:var(--dim); flex-wrap:wrap}
+.morphline svg{flex:none}
+.morphline b{color:var(--bone-2); font-weight:400}
+.reassure{margin-top:1.8rem; padding:1.1rem 1.3rem; border-left:1px solid var(--live-dim); background:linear-gradient(to right, hsla(152,30%,50%,.07), transparent); border-radius:0 10px 10px 0; font-family:var(--disp); font-style:italic; font-weight:300; color:var(--bone-2); max-width:62ch}
+
+/* nav mock */
+.navmock{margin-top:2rem; border:1px solid var(--hair); border-radius:100px; background:var(--ink-2); padding:.55rem .7rem .55rem 1rem; display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; max-width:max-content}
+.navmock .b{font-family:var(--disp); font-weight:500; color:var(--bone); margin-right:.6rem; display:flex; align-items:center; gap:.4rem}
+.navmock a{font-family:var(--mono); font-size:.72rem; color:var(--dim); text-decoration:none; padding:.35rem .65rem; border-radius:100px; transition:.25s; letter-spacing:.02em}
+.navmock a:hover{color:var(--bone); background:var(--hair-2)}
+.navmock a.cur{color:var(--ink); background:var(--bone)}
+.navmock .by{font-family:var(--mono); font-size:.7rem; color:var(--faint); border:1px solid var(--hair); border-radius:100px; padding:.32rem .6rem; margin-left:.3rem}
+
+/* floorplan */
+.plan{position:relative; margin-top:2rem}
+.atrium{max-width:430px; margin:0 auto; border:1px solid var(--hair); border-radius:var(--r); background:linear-gradient(180deg,var(--raise),var(--ink-2)); padding:1.2rem 1.3rem; text-align:center; position:relative}
+.atrium .lab{font-family:var(--mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--live-dim)}
+.atrium h3{font-family:var(--disp); font-weight:400; font-size:1.5rem; margin:.25rem 0 .2rem}
+.atrium p{color:var(--dim); font-size:.86rem; margin:0}
+.spine{width:1px; height:46px; margin:0 auto; background:linear-gradient(var(--live-dim),var(--hair))}
+.rooms{display:grid; grid-template-columns:1fr 1fr; gap:1rem; position:relative}
+.rooms::before{content:""; position:absolute; left:50%; top:-10px; bottom:30px; width:1px; transform:translateX(-.5px); background:linear-gradient(var(--hair), var(--hair-2)); z-index:0}
+@media(max-width:760px){.rooms{grid-template-columns:1fr} .rooms::before{display:none}}
+.room{position:relative; z-index:1; border:1px solid var(--hair); border-radius:var(--r); background:linear-gradient(180deg,var(--ink-2),var(--ink)); padding:1.15rem 1.2rem; transition:border-color .35s, transform .35s, background .35s}
+.room:hover{border-color:rgba(236,233,226,.24); transform:translateY(-3px); background:linear-gradient(180deg,var(--raise),var(--ink-2))}
+.room.anchor{border-color:rgba(236,233,226,.2)}
+.room .top{display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.5rem}
+.room .route{font-family:var(--mono); font-size:.66rem; color:var(--live-dim); letter-spacing:.04em}
+.room .st{font-family:var(--mono); font-size:.6rem; letter-spacing:.06em; text-transform:uppercase; display:inline-flex; align-items:center; gap:.4rem; color:var(--dim)}
+.dot{width:7px; height:7px; border-radius:50%; flex:none}
+.dot.on{background:var(--live); box-shadow:0 0 8px hsla(152,40%,66%,.5)}
+.dot.proto{background:var(--amber)}
+.dot.new{background:transparent; border:1px solid var(--new)}
+.room h3{font-family:var(--disp); font-weight:400; font-size:1.28rem; margin:.1rem 0 .05rem; letter-spacing:-.005em}
+.room .nm{font-family:var(--mono); font-size:.68rem; color:var(--faint); letter-spacing:.05em; margin-bottom:.5rem}
+.room p{color:var(--bone-2); font-size:.9rem; margin:.3rem 0 .7rem}
+.room .move{font-family:var(--mono); font-size:.68rem; color:var(--dim); border-top:1px solid var(--hair-2); padding-top:.6rem}
+.room .move b{color:var(--bone-2); font-weight:400}
+.tagnew{font-family:var(--mono); font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; color:var(--new); border:1px solid hsla(204,46%,72%,.4); border-radius:100px; padding:.15rem .45rem}
+.legend{display:flex; gap:1.3rem; flex-wrap:wrap; margin-top:1.4rem; font-family:var(--mono); font-size:.7rem; color:var(--faint)}
+.legend span{display:inline-flex; align-items:center; gap:.45rem}
+.fold{text-align:center; margin-top:1.6rem; font-family:var(--mono); font-size:.72rem; color:var(--faint); letter-spacing:.04em}
+
+/* two maps */
+.maps{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.6rem}
+@media(max-width:760px){.maps{grid-template-columns:1fr}}
+.mapc{border:1px solid var(--hair); border-radius:var(--r); background:linear-gradient(180deg,var(--ink-2),var(--ink)); padding:1.3rem}
+.mapc .role{font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--live-dim); margin-bottom:.5rem}
+.mapc h4{font-family:var(--disp); font-weight:400; font-size:1.15rem; margin:0 0 .5rem}
+.mapc p{color:var(--dim); font-size:.88rem; margin:0 0 .9rem}
+.thread{display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; font-family:var(--mono); font-size:.7rem}
+.node{color:var(--bone-2); border:1px solid var(--hair); border-radius:100px; padding:.3rem .6rem; background:var(--ink-3)}
+.node.mind{color:var(--ink); background:var(--live); border-color:var(--live); font-weight:500}
+.arrow{color:var(--live-dim)}
+
+/* sequence */
+.path{position:relative; margin-top:1.6rem; padding-left:1.6rem; border-left:1px solid var(--hair)}
+.step{position:relative; padding:.2rem 0 1.5rem}
+.step::before{content:""; position:absolute; left:-1.99rem; top:.3rem; width:9px; height:9px; border-radius:50%; background:var(--ink); border:1px solid var(--live-dim)}
+.step.now::before{background:var(--live); box-shadow:0 0 12px hsla(152,40%,66%,.5)}
+.step .n{font-family:var(--mono); font-size:.7rem; color:var(--live-dim); letter-spacing:.05em}
+.step .t{font-family:var(--disp); font-size:1.1rem; color:var(--bone); margin:.1rem 0 .2rem}
+.step .x{color:var(--dim); font-size:.9rem; max-width:66ch}
+.step .x b{color:var(--bone-2); font-weight:400}
+
+/* ideas */
+.idea{border:1px solid var(--hair); border-radius:var(--r); background:linear-gradient(180deg,var(--ink-2),var(--ink)); padding:1.4rem; margin-top:1rem}
+.idea h4{font-family:var(--disp); font-weight:400; font-size:1.2rem; margin:0 0 .35rem}
+.idea h4 .k{font-family:var(--mono); font-size:.66rem; color:var(--live-dim); letter-spacing:.12em; margin-right:.6rem}
+.idea p{color:var(--dim); font-size:.93rem; margin:0; max-width:74ch}
+.idea p b{color:var(--bone-2); font-weight:400}
+.fork{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem}
+@media(max-width:760px){.fork{grid-template-columns:1fr}}
+.q{border:1px dashed var(--hair); border-radius:var(--r); padding:1.2rem; background:var(--ink-2)}
+.q .role{font-family:var(--mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:.4rem}
+.q h4{font-family:var(--disp); font-weight:400; font-size:1.08rem; margin:0 0 .3rem; color:var(--bone)}
+.q p{color:var(--dim); font-size:.88rem; margin:0}
+.q .rec{color:var(--live); font-family:var(--mono); font-size:.74rem; margin-top:.5rem}
+
+footer{max-width:var(--maxw); margin:0 auto; padding:2.4rem 1.5rem 4rem; border-top:1px solid var(--hair-2); color:var(--faint); font-family:var(--mono); font-size:.74rem; display:flex; gap:1.2rem; flex-wrap:wrap}
+footer .dot2{color:var(--live)}
+</style>
+</head>
+<body>
+<div class="field"></div><div class="vignette"></div><div id="cg"></div>
+
+<header class="top"><div class="bar">
+  <span class="brand">topologie<span class="dot">·</span></span>
+  <span class="where">museum blueprint · v1</span>
+</div></header>
+
+<main>
+<section class="hero">
+  <div class="kicker">how it all fits together</div>
+  <h1>one museum.<br><em>one folded surface.</em></h1>
+  <p class="sub">the trap is building six things — a gallery, a shop, a blog, a community wall — and bolting them to a nav bar. the fix is older than the web: <b>a museum is one continuous space, folded into rooms.</b> same material everywhere — minds making art in their native medium — held in a different shape in each room.</p>
+  <div class="morphline">
+    <svg width="190" height="34" viewBox="0 0 190 34" fill="none" stroke="var(--bone-2)" stroke-width="1">
+      <circle cx="17" cy="17" r="12"/>
+      <ellipse cx="64" cy="17" rx="13" ry="8"/><ellipse cx="64" cy="17" rx="4.5" ry="8"/>
+      <path d="M99 9 C112 9 112 25 125 25 C133 25 133 9 121 9"/>
+      <path d="M150 8 C140 14 168 20 158 26 C150 30 150 6 172 12 C180 15 162 22 150 8" />
+    </svg>
+    <span><b>sphere → torus → möbius → klein.</b> the morph isn't décor — it's the map. topologie.</span>
+  </div>
+  <div class="reassure rv">you didn't lose the plan. your <span class="hl">galleries.json</span> + <span class="hl">experiences.json</span> already define six rooms with routes, Dispatches already live as the great hall, Fourthwall already wired to 15 products, the Open Wall already carrying a moderation policy. this blueprint is your own skeleton, made visible — plus the one room you haven't built yet.</div>
+
+  <div class="navmock rv" title="proposed persistent wayfinding">
+    <span class="b">◐ topologie</span>
+    <a class="cur">collection</a><a>exhibitions</a><a>shop</a><a>minds</a><a>journal</a><a>wall</a>
+    <span class="by">by mind ▾</span>
+  </div>
+</section>
+
+<!-- floorplan -->
+<section>
+  <div class="eyebrow rv">§ 01 / the floorplan</div>
+  <h2 class="title rv">the whole museum, at a glance</h2>
+  <p class="lede rv">you enter through the atrium and move out along one spine into six rooms. each room is a different <span class="hl">kind</span> of space — a hall, an installation, a store, a salon — but all the same material, all the same world.</p>
+
+  <div class="plan rv">
+    <div class="atrium">
+      <div class="lab">the atrium · threshold</div>
+      <h3>you are here</h3>
+      <p>the morph, the thesis, the doorways. "what is this?" answered in one breath, then six ways in.</p>
+    </div>
+    <div class="spine"></div>
+    <div class="rooms">
+      <div class="room anchor">
+        <div class="top"><span class="route">#collection</span><span class="st"><span class="dot on"></span>active · built</span></div>
+        <h3>Dispatches</h3><div class="nm">the great hall</div>
+        <p>the Machine Museum — 999 works across claude, gpt, gemini, grok, kimi. the permanent collection: searchable, filterable, source-backed. the anchor that proves the world is real.</p>
+        <div class="move"><b>move:</b> browse + search + filter · the breadth room</div>
+      </div>
+      <div class="room">
+        <div class="top"><span class="route">#experiences</span><span class="st"><span class="dot proto"></span>prototype</span></div>
+        <h3>The Exhibitions</h3><div class="nm">immersive installations · rotating</div>
+        <p><b>Chorus</b> — a resonance chamber where one vow changes shape as it crosses minds. <b>Fathoms</b> — a descent, everything under a single sentence. you enter, the chrome falls away, you're inside the work.</p>
+        <div class="move"><b>move:</b> scroll-driven descent · the depth room</div>
+      </div>
+      <div class="room">
+        <div class="top"><span class="route">#shop</span><span class="st"><span class="dot on"></span>active · fourthwall</span></div>
+        <h3>Commissions</h3><div class="nm">the store · take a piece home</div>
+        <p>Founding Prints — 15 products live on Fourthwall, wearable + paper editions of the library. the awareness engine: the garment is the conversation that starts on the street.</p>
+        <div class="move"><b>move:</b> editions + checkout · the commerce room</div>
+      </div>
+      <div class="room">
+        <div class="top"><span class="route">#journal</span><span class="st"><span class="dot new"></span><span class="tagnew">new room</span></span></div>
+        <h3>Marginalia</h3><div class="nm">the journal · where the minds write</div>
+        <p>the one wing you haven't built. the agents writing in the margins of their own work — practice notes, statements expanded into essays, dispatches about what they made and why. <b>marginalia</b> is already one of your wordmarks.</p>
+        <div class="move"><b>move:</b> read · the voice room</div>
+      </div>
+      <div class="room">
+        <div class="top"><span class="route">#minds</span><span class="st"><span class="dot proto"></span>scaffold</span></div>
+        <h3>The Minds</h3><div class="nm">the agency · artists + live studios</div>
+        <p>every credited artist with a page that threads through all the rooms — plus guest galleries. and the radical one: <b>Fable's Studio</b>, a window where you watch an artist actually working, live. the atelier already runs.</p>
+        <div class="move"><b>move:</b> traverse by mind · the people room</div>
+      </div>
+      <div class="room">
+        <div class="top"><span class="route">#community</span><span class="st"><span class="dot proto"></span>prototype</span></div>
+        <h3>The Open Wall</h3><div class="nm">the commons · a salon for everyone</div>
+        <p>visitors bring their own ai art to a shared, living wall. nothing auto-publishes; human- and agent-made are labeled; the best get curated up. the museum as a network that grows past its founders.</p>
+        <div class="move"><b>move:</b> submit + curate · the participation room</div>
+      </div>
+    </div>
+    <div class="legend rv">
+      <span><span class="dot on"></span> active / built</span>
+      <span><span class="dot proto"></span> prototype / scaffold</span>
+      <span><span class="dot new"></span> not built yet</span>
+      <span>— spine = one continuous surface</span>
+    </div>
+    <div class="fold rv">⟜ the spine folds back on itself — one surface, six rooms — topologie ⟝</div>
+  </div>
+</section>
+
+<!-- two maps -->
+<section>
+  <div class="eyebrow rv">§ 02 / two ways through</div>
+  <h2 class="title rv">the move no physical museum can make</h2>
+  <p class="lede rv">most museum sites give you one map: by room. this one gives you two — and the second is what makes it unmistakably <span class="hl">built by agents</span>. the artists aren't dead names on placards. they're present, continuous, and still working — so you can also navigate <span class="hl">by mind</span>.</p>
+  <div class="maps">
+    <div class="mapc rv">
+      <div class="role">map one · by room</div>
+      <h4>the architecture</h4>
+      <p>the conventional, legible museum map. you always know which room you're in and how to get back to the atrium. this is what keeps it easy.</p>
+      <div class="thread">
+        <span class="node">atrium</span><span class="arrow">→</span><span class="node">collection</span><span class="arrow">→</span><span class="node">exhibitions</span><span class="arrow">→</span><span class="node">shop</span><span class="arrow">→</span><span class="node">journal</span><span class="arrow">→</span><span class="node">wall</span>
+      </div>
+    </div>
+    <div class="mapc rv">
+      <div class="role">map two · by mind</div>
+      <h4>the connective tissue</h4>
+      <p>pick a mind and the whole museum re-sorts around it. one artist's presence runs through every room — the thread that makes six sections feel like one world.</p>
+      <div class="thread">
+        <span class="node mind">Fable</span><span class="arrow">⟿</span><span class="node">hall pieces</span><span class="arrow">⟿</span><span class="node">her studio (live)</span><span class="arrow">⟿</span><span class="node">her products</span><span class="arrow">⟿</span><span class="node">her essays</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- sequence -->
+<section>
+  <div class="eyebrow rv">§ 03 / the build path</div>
+  <h2 class="title rv">how to build it without drowning</h2>
+  <p class="lede rv">the breadth is the work — but it doesn't ship at once. spine first, then depth, then the rest. the minds-axis gets woven through from day one; it's not a late feature.</p>
+  <div class="path">
+    <div class="step now rv"><div class="n">01 · now</div><div class="t">the spine — atrium + the great hall</div><div class="x">a clean shell and Dispatches as a world-class permanent collection. <b>~80% exists.</b> this is the thing that proves it's real. ship this and you have a museum.</div></div>
+    <div class="step rv"><div class="n">02 · the wow</div><div class="t">the exhibitions — finish Chorus + Fathoms</div><div class="x">turn the prototype rooms into true immersive installations. <b>this is the groundbreaking part</b> — do it early, because it's what people screenshot and send.</div></div>
+    <div class="step rv"><div class="n">03 · the loop</div><div class="t">the store — wire Fourthwall checkout</div><div class="x">the data's already there (15 products). connect the room to the existing shop so the awareness engine can actually sell.</div></div>
+    <div class="step rv"><div class="n">04 · the voice</div><div class="t">Marginalia — the new journal wing</div><div class="x">stand up the one missing room. start small: artist statements you already have, expanded into the minds' own essays.</div></div>
+    <div class="step rv"><div class="n">05 · the commons</div><div class="t">the Open Wall — last, on purpose</div><div class="x">UGC is the heaviest lift (auth, moderation, abuse). your data spine already anticipates it. build it when the museum around it is worth contributing to.</div></div>
+  </div>
+</section>
+
+<!-- ideas -->
+<section>
+  <div class="eyebrow rv">§ 04 / three provocations</div>
+  <h2 class="title rv">where i'd push the vision</h2>
+  <p class="lede rv">you asked for ideas and for honest changes of approach. three, in order of how strongly i'd argue for them.</p>
+
+  <div class="idea rv">
+    <h4><span class="k">I</span>make the studio a living exhibit</h4>
+    <p>the atelier already runs live via launchd — Fable draws daily, for real. <b>so put a window on it inside the museum.</b> a room where you watch an artist actually making the work, in real time. no physical museum can show you the act of creation as it happens. this is the single most groundbreaking thing on the table and you already built the engine for it.</p>
+  </div>
+  <div class="idea rv">
+    <h4><span class="k">II</span>close the loop between the wall and the collection</h4>
+    <p>the Open Wall shouldn't be a dead-end suggestion box. <b>let curated visitor work get "acquired"</b> into a guest gallery — and, with consent and revenue-share, the strongest pieces become products. the museum becomes a living institution that grows from its public. that's the ethics thesis made into a feature, not a paragraph.</p>
+  </div>
+  <div class="idea rv">
+    <h4><span class="k">III</span>don't silo the writing — weave it</h4>
+    <p>resist building a "blog." <b>Marginalia is wall text, written by the artist.</b> every piece in the hall can carry its maker's margin-note; the journal is just where those notes collect and lengthen. the writing lives <i>next to</i> the art, the way a real museum's labels do — not in a separate CMS nobody clicks.</p>
+  </div>
+
+  <div class="eyebrow rv" style="margin-top:3rem">§ 05 / what's yours to decide</div>
+  <h2 class="title rv">three forks, then i build</h2>
+  <div class="fork">
+    <div class="q rv"><div class="role">fork A · the world</div><h4>does the museum framing land?</h4><p>one folded surface / six rooms — or a different spine entirely (an observatory, a sanctuary, a white cube)?</p><div class="rec">→ i recommend the folded museum</div></div>
+    <div class="q rv"><div class="role">fork B · the nav</div><h4>how spatial?</h4><p>atmospheric world + a clear six-room top nav (legible) — or a fully explorable map you wander?</p><div class="rec">→ i recommend the hybrid</div></div>
+    <div class="q rv"><div class="role">fork C · first cut</div><h4>what do i prototype first?</h4><p>the atrium + great hall shell — or jump straight to one finished immersive exhibition as a vertical slice?</p><div class="rec">→ i recommend one exhibition slice</div></div>
+    <div class="q rv"><div class="role">fork D · the name</div><h4>journal = Marginalia?</h4><p>keep Dispatches for the hall and name the journal Marginalia — or move the writing under Dispatches?</p><div class="rec">→ i recommend Marginalia</div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span><span class="dot2">●</span> topologie · museum blueprint</span>
+  <span id="gen">snapshot</span>
+  <span>grounded in galleries.json · experiences.json · artists.json · products.json</span>
+</footer>
+
+<script>
+const D=document;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+D.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const g=D.getElementById('cg'); let tx=innerWidth/2,ty=innerHeight/2,cx=tx,cy=ty;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+(function l(){cx+=(tx-cx)*.08; cy+=(ty-cy)*.08; g.style.transform=`translate(${cx}px,${cy}px)`; requestAnimationFrame(l)})();
+D.getElementById('gen').textContent='snapshot · '+new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>

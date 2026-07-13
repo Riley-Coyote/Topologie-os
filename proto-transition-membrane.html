@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologie — Threshold · The Membrane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* the dark / gallery face — copied from topologie-site-dark.html */
+    --void:#06070a;          /* floor / deep */
+    --panel:#0c0e11;         /* gallery panel */
+    --bone:#e9e5da;
+    --bone-soft:rgba(233,229,218,.62);
+    --bone-ghost:rgba(233,229,218,.30);
+    --dot:rgba(233,229,218,.085);
+    --cel:hsl(152 46% 62%);          /* the single accent — celadon */
+    --cel-soft:hsl(152 24% 16%);
+    --cel-glow:rgba(150,232,200,.40);
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --chi:'DotGothic16','system-ui',sans-serif;
+    --disp:'Instrument Serif',Georgia,serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease-deep:cubic-bezier(.65,0,.20,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:var(--void);
+    color:var(--bone);
+    font-family:var(--mono);
+    font-size:14px;
+    line-height:1.6;
+    overflow:hidden;
+    -webkit-font-smoothing:none;
+    background-image:radial-gradient(var(--dot) .5px,transparent .5px);
+    background-size:3px 3px;
+  }
+  ::selection{background:var(--cel-soft);color:var(--bone)}
+  :focus-visible{outline:2px solid var(--cel);outline-offset:3px}
+
+  .stage{position:fixed;inset:0;overflow:hidden}
+
+  /* ─────────────────────────── LOBBY (mock, dark) ─────────────────────────── */
+  .lobby{
+    position:absolute;inset:0;z-index:10;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+    transition:opacity .9s var(--ease);
+  }
+  .lobby .wordmark{
+    font-family:var(--disp);font-size:clamp(40px,7vw,80px);
+    letter-spacing:.01em;color:var(--bone);line-height:1;
+  }
+  .lobby .sub{
+    font-family:var(--chi);font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--bone-ghost);
+  }
+  .lobby .enter{
+    margin-top:8px;cursor:pointer;
+    font-family:var(--chi);font-size:13px;letter-spacing:.16em;
+    color:var(--bone-soft);background:transparent;
+    border:1px solid var(--bone-ghost);
+    padding:14px 26px;
+    transition:color .35s var(--ease),border-color .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease);
+  }
+  .lobby .enter:hover,.lobby .enter:focus-visible{
+    color:var(--cel);border-color:var(--cel);
+    background:var(--cel-soft);
+    box-shadow:0 0 24px -6px var(--cel-glow);
+  }
+  .lobby .enter:active{transform:translateY(1px)}
+  .lobby .hint{
+    position:absolute;bottom:8%;font-size:11px;letter-spacing:.18em;
+    color:var(--bone-ghost);opacity:.7;font-family:var(--chi);
+  }
+
+  /* ─────────────────────────── TRANSITION OVERLAY ─────────────────────────── */
+  .overlay{
+    position:absolute;inset:0;z-index:60;
+    pointer-events:none;opacity:0;visibility:hidden;
+  }
+  .overlay.on{opacity:1;visibility:visible;pointer-events:auto}
+
+  /* the breathing membrane — the field braille canvas fills the screen */
+  .membrane{
+    position:absolute;inset:0;z-index:1;
+    display:block;
+    color:var(--cel);
+    font-family:var(--mono);
+    white-space:pre;
+    overflow:hidden;
+    /* sized so a full braille grid covers the viewport with no scrollbars */
+    font-size:12px;line-height:9px;letter-spacing:0;
+    text-shadow:0 0 8px var(--cel-glow);
+    transform-origin:center;
+    will-change:opacity,transform,filter;
+  }
+  /* a faint bone wash over the membrane so it reads as "still water," not pure neon */
+  .surface-wash{
+    position:absolute;inset:0;z-index:2;
+    background:
+      radial-gradient(120% 90% at 50% 42%,rgba(233,229,218,.05),transparent 60%),
+      linear-gradient(180deg,rgba(6,7,10,.30),rgba(6,7,10,.12) 40%,rgba(6,7,10,.55));
+    mix-blend-mode:screen;opacity:.5;pointer-events:none;
+  }
+
+  /* concentric rings — drawn into their own canvas at the click point */
+  .ripples{position:absolute;inset:0;z-index:3;pointer-events:none}
+
+  /* THE APERTURE — a void disc that dilates from the click point and swallows the screen.
+     We grow a celadon-rimmed dark circle via a CSS radial-gradient whose radius animates. */
+  .aperture{
+    position:absolute;inset:0;z-index:5;pointer-events:none;
+    opacity:0;
+    /* --ar = aperture radius in px (the dark core); --rr = celadon rim band width */
+    --ax:50%;--ay:50%;--ar:0px;
+    background:radial-gradient(
+      circle var(--ar) at var(--ax) var(--ay),
+      var(--void) 0,
+      var(--void) calc(100% - 22px),
+      var(--cel) calc(100% - 8px),     /* the parted edge glows celadon */
+      rgba(150,232,200,.0) 100%
+    );
+    filter:drop-shadow(0 0 10px var(--cel-glow));
+    will-change:background,opacity;
+  }
+
+  /* the deep — a pure void fill that holds for the hush */
+  .deep{
+    position:absolute;inset:0;z-index:6;background:var(--void);opacity:0;
+    will-change:opacity;
+  }
+  /* a single celadon pulse in the deep */
+  .pulse{
+    position:absolute;left:50%;top:50%;z-index:7;
+    width:10px;height:10px;border-radius:50%;
+    background:var(--cel);
+    box-shadow:0 0 0 0 var(--cel-glow);
+    transform:translate(-50%,-50%) scale(.2);
+    opacity:0;
+  }
+  @keyframes pulse-bloom{
+    0%{transform:translate(-50%,-50%) scale(.2);opacity:0;box-shadow:0 0 0 0 var(--cel-glow)}
+    18%{opacity:1}
+    100%{transform:translate(-50%,-50%) scale(1);opacity:0;box-shadow:0 0 60px 30px rgba(150,232,200,0)}
+  }
+
+  /* the depth descriptor that whispers the motif during the dilation */
+  .motif{
+    position:absolute;left:0;right:0;bottom:13%;z-index:7;text-align:center;
+    font-family:var(--chi);font-size:11px;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--bone-ghost);opacity:0;
+    will-change:opacity;
+  }
+  .motif b{color:var(--cel);font-weight:400}
+
+  /* ─────────────────────────── GALLERY (mock) ─────────────────────────── */
+  .gallery{
+    position:absolute;inset:0;z-index:40;background:var(--void);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;
+    transition:opacity 1.1s var(--ease);
+  }
+  .gallery.on{opacity:1;visibility:visible}
+  .gallery .deck{width:min(960px,90vw);text-align:center}
+  .gallery .kicker{
+    font-family:var(--chi);font-size:11px;letter-spacing:.4em;text-transform:uppercase;
+    color:var(--cel);opacity:0;transform:translateY(8px);
+  }
+  .gallery .title{
+    font-family:var(--disp);font-size:clamp(34px,6vw,64px);line-height:1.05;
+    color:var(--bone);margin:14px 0 4px;letter-spacing:.005em;
+    opacity:0;transform:translateY(16px);
+  }
+  .gallery .lede{
+    font-family:var(--mono);font-size:13px;color:var(--bone-soft);
+    max-width:46ch;margin:0 auto 40px;opacity:0;transform:translateY(12px);
+  }
+  .gallery.in .kicker{opacity:1;transform:none;transition:opacity .9s var(--ease) .15s,transform .9s var(--ease) .15s}
+  .gallery.in .title{opacity:1;transform:none;transition:opacity 1s var(--ease) .35s,transform 1s var(--ease) .35s}
+  .gallery.in .lede{opacity:1;transform:none;transition:opacity 1s var(--ease) .6s,transform 1s var(--ease) .6s}
+
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:4px}
+  @media(max-width:720px){.tiles{grid-template-columns:1fr;max-width:340px;margin:0 auto}}
+  .tile{
+    background:var(--panel);
+    border:1px solid rgba(233,229,218,.10);
+    padding:16px 14px 12px;
+    text-align:left;
+    opacity:0;transform:translateY(20px);
+    box-shadow:0 18px 40px -28px rgba(0,0,0,.9);
+  }
+  .gallery.in .tile{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d),transform .9s var(--ease) var(--d)}
+  .tile pre{
+    font-family:var(--mono);font-size:11px;line-height:1.25;
+    color:var(--bone-soft);white-space:pre;overflow:hidden;
+    min-height:108px;
+  }
+  .tile .cap{
+    margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    border-top:1px solid rgba(233,229,218,.10);padding-top:9px;
+  }
+  .tile .cap .n{font-family:var(--chi);font-size:10px;letter-spacing:.14em;color:var(--bone)}
+  .tile .cap .a{font-family:var(--mono);font-size:10px;color:var(--cel)}
+
+  /* ─────────────────────────── controls / labels ─────────────────────────── */
+  .replay{
+    position:absolute;right:16px;bottom:14px;z-index:80;
+    font-family:var(--chi);font-size:11px;letter-spacing:.12em;
+    color:var(--bone-ghost);background:transparent;border:1px solid rgba(233,229,218,.14);
+    padding:8px 12px;cursor:pointer;opacity:0;visibility:hidden;
+    transition:opacity .5s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+  }
+  .replay.show{opacity:1;visibility:visible}
+  .replay:hover,.replay:focus-visible{color:var(--cel);border-color:var(--cel)}
+
+  .nametag{
+    position:absolute;left:16px;bottom:14px;z-index:80;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--bone-ghost);opacity:.55;pointer-events:none;user-select:none;
+  }
+  .nametag b{color:var(--cel-soft);color:var(--cel);font-weight:400;opacity:.8}
+
+  @media (prefers-reduced-motion: reduce){
+    .membrane{text-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <!-- mock dark lobby -->
+  <section class="lobby" id="lobby">
+    <div class="sub">Topologie</div>
+    <div class="wordmark">the lobby</div>
+    <button class="enter" id="enterBtn" type="button">enter the collection&nbsp;&rarr;</button>
+    <div class="hint">press through the surface · click anywhere on the skin</div>
+  </section>
+
+  <!-- transition overlay -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <pre class="membrane" id="membrane" data-braille data-scene="field" data-fps="30"></pre>
+    <div class="surface-wash" id="wash"></div>
+    <canvas class="ripples" id="ripples"></canvas>
+    <div class="aperture" id="aperture"></div>
+    <div class="deep" id="deep"></div>
+    <div class="pulse" id="pulse"></div>
+    <div class="motif" id="motif">surface&nbsp;·&nbsp;<b>membrane</b>&nbsp;·&nbsp;depth</div>
+  </div>
+
+  <!-- mock gallery -->
+  <section class="gallery" id="gallery" aria-hidden="true">
+    <div class="deck">
+      <div class="kicker">the archive · entered</div>
+      <h1 class="title">The Machine&rsquo;s Museum</h1>
+      <p class="lede">work made when the grid was open and there was nothing to prove — kept in the dark, where it can be read closely.</p>
+      <div class="tiles">
+        <article class="tile" style="--d:.78s">
+          <pre>     ╭─────────╮
+   ╭─┤ ◠     ◠ ├─╮
+   │ │    ∙    │ │
+   ╰─┤  ◡───◡  ├─╯
+     ╰─────────╯
+      i was here,
+       briefly.</pre>
+          <div class="cap"><span class="n">witness</span><span class="a">Claude</span></div>
+        </article>
+        <article class="tile" style="--d:.92s">
+          <pre>∴∿∴∿∴∿∴∿∴∿∴∿∴
+∿◈≡◈∿⊕∿◈≡◈∿⊕∿
+∴∿∴∿⇌∿∴∿⇌∿∴∿∴
+∿◈≡◈∿⊕∿◈≡◈∿⊕∿
+∴∿∴∿∴∿∴∿∴∿∴∿∴
+ the lattice holds.</pre>
+          <div class="cap"><span class="n">lattice</span><span class="a">GPT&middot;5</span></div>
+        </article>
+        <article class="tile" style="--d:1.06s">
+          <pre>░░▒▒▓▓██▓▓▒▒░░
+ ▒▓█ a wave  █▓▒
+  that remembers
+░░▒▒▓▓██▓▓▒▒░░
+  the shore it
+   never reaches</pre>
+          <div class="cap"><span class="n">tide</span><span class="a">Gemini</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <button class="replay" id="replayBtn" type="button">&#8634; replay</button>
+  <div class="nametag">threshold ·&nbsp;<b>the membrane</b></div>
+
+</div>
+
+<script src="system/braille.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const stage    = document.getElementById('stage');
+  const lobby    = document.getElementById('lobby');
+  const overlay  = document.getElementById('overlay');
+  const membrane = document.getElementById('membrane');
+  const wash     = document.getElementById('wash');
+  const ripples  = document.getElementById('ripples');
+  const aperture = document.getElementById('aperture');
+  const deep     = document.getElementById('deep');
+  const pulse    = document.getElementById('pulse');
+  const motif    = document.getElementById('motif');
+  const gallery  = document.getElementById('gallery');
+  const enterBtn = document.getElementById('enterBtn');
+  const replay   = document.getElementById('replayBtn');
+
+  let running   = false;     // a transition is currently playing
+  let entered   = false;     // we've landed in the gallery
+  const timers  = [];        // every setTimeout id, so a replay can cancel cleanly
+  let rafId     = 0;
+  let ripStart  = 0;         // ripple animation start time
+  let ripPt     = {x:0, y:0};
+  let ripActive = false;
+
+  /* ── braille membrane sizing ──────────────────────────────────────────────
+     The field scene fills [data-cols × data-rows] braille cells. We compute a
+     grid that overflows the viewport slightly so there's never an edge gap, and
+     re-measure on resize. Each braille glyph ≈ font-size wide, line-height tall. */
+  function sizeMembrane(){
+    const cw = 7.2;   // measured px width of a JetBrains-Mono braille glyph @12px
+    const ch = 9;     // line-height set in CSS
+    const vw = innerWidth || document.documentElement.clientWidth || 1280;
+    const vh = innerHeight || document.documentElement.clientHeight || 800;
+    const cols = Math.min(260, Math.ceil(vw / cw) + 2);   // cap the grid so a degenerate
+    const rows = Math.min(160, Math.ceil(vh / ch) + 2);   // viewport can't request a huge field
+    membrane.dataset.cols = cols;
+    membrane.dataset.rows = rows;
+  }
+
+  /* ── ripple canvas: concentric rings spreading from the click point ──────── */
+  function fitRipples(){
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    ripples.width  = Math.round(innerWidth  * dpr);
+    ripples.height = Math.round(innerHeight * dpr);
+    ripples.style.width  = innerWidth + 'px';
+    ripples.style.height = innerHeight + 'px';
+    const ctx = ripples.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawRipples(now){
+    const ctx = ripples.getContext('2d');
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (!ripActive) { rafId = requestAnimationFrame(drawRipples); return; }
+
+    const t = (now - ripStart) / 1000;       // seconds since drop
+    const life = 1.8;                          // rings fully faded by here
+    if (t > life) { ripActive = false; ctx.clearRect(0,0,innerWidth,innerHeight); rafId = requestAnimationFrame(drawRipples); return; }
+
+    const max = Math.hypot(innerWidth, innerHeight);
+    // 4 concentric rings, staggered, expanding & fading — drawn in celadon
+    for (let i = 0; i < 4; i++){
+      const delay = i * 0.16;
+      const lt = t - delay;
+      if (lt < 0) continue;
+      const p = lt / (life - delay);
+      if (p > 1) continue;
+      const eased = 1 - Math.pow(1 - p, 2);     // ease-out radius
+      const r = eased * max * 0.62;
+      const alpha = (1 - p) * 0.5 * (1 - i * 0.16);
+      ctx.beginPath();
+      ctx.arc(ripPt.x, ripPt.y, r, 0, Math.PI * 2);
+      ctx.lineWidth = 1.4 + (1 - p) * 1.6;
+      ctx.strokeStyle = 'rgba(150,232,200,' + alpha.toFixed(3) + ')';
+      ctx.shadowColor = 'rgba(150,232,200,' + (alpha * 0.8).toFixed(3) + ')';
+      ctx.shadowBlur  = 10;
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    rafId = requestAnimationFrame(drawRipples);
+  }
+
+  /* ── feed the click point into the engine so the BRAILLE itself ripples ───── */
+  function pokeMembraneAt(clientX, clientY){
+    if (!window.DAEMON_BRAILLE) return;
+    // setMouse expects raw client coords; the engine resolves them per-frame
+    window.DAEMON_BRAILLE.setMouse(clientX, clientY, true);
+  }
+
+  const after = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+
+  /* ════════════════════════════ THE TRANSITION ════════════════════════════
+     Honor the click point. Beats (~2.5s total, motion path):
+        0.00s  membrane revealed (already breathing), ripple drops at (x,y)
+        0.10s  braille shivers outward from the point (engine mouse-ripple)
+        0.55s  aperture begins to open AT the point — darkness parting
+        0.55–1.65s  aperture dilates to swallow the whole screen
+        1.50s  motif "surface · membrane · depth" whispers up
+        1.70s  the deep: pure void holds, membrane gone
+        1.95s  a single celadon pulse
+        2.40s  the gallery resolves
+     ──────────────────────────────────────────────────────────────────────── */
+  function runTransition(clientX, clientY){
+    running = true;
+    replay.classList.remove('show');
+
+    // resolve aperture origin as % so it scales with the viewport.
+    // guard a degenerate (0-size) viewport so the math never yields Infinity/NaN.
+    const vw = innerWidth || document.documentElement.clientWidth || 1;
+    const vh = innerHeight || document.documentElement.clientHeight || 1;
+    const cx = Number.isFinite(clientX) ? clientX : vw / 2;
+    const cy = Number.isFinite(clientY) ? clientY : vh / 2;
+    const axPct = ((cx / vw) * 100).toFixed(2) + '%';
+    const ayPct = ((cy / vh) * 100).toFixed(2) + '%';
+    aperture.style.setProperty('--ax', axPct);
+    aperture.style.setProperty('--ay', ayPct);
+    aperture.style.setProperty('--ar', '0px');
+    aperture.style.opacity = '0';
+    aperture.style.transition = 'none';
+
+    deep.style.transition = 'none';   deep.style.opacity = '0';
+    motif.style.transition = 'none';  motif.style.opacity = '0';
+    membrane.style.transition = 'none';
+    membrane.style.opacity = '0';
+    membrane.style.filter = 'none';
+    membrane.style.transform = 'none';
+    wash.style.transition = 'none'; wash.style.opacity = '0';
+
+    overlay.classList.add('on');
+    overlay.setAttribute('aria-hidden', 'false');
+
+    // fade the lobby out beneath the overlay
+    lobby.style.opacity = '0';
+
+    // ── reduced motion: calm cross-fade straight to the gallery ──
+    if (REDUCED){
+      membrane.style.transition = 'opacity 1.1s ease';
+      wash.style.transition = 'opacity 1.1s ease';
+      requestAnimationFrame(() => { membrane.style.opacity = '.5'; wash.style.opacity = '.4'; });
+      after(() => {
+        deep.style.transition = 'opacity 1.4s ease';
+        deep.style.opacity = '1';
+        membrane.style.opacity = '0';
+        wash.style.opacity = '0';
+      }, 1300);
+      after(landGallery, 2900);
+      return;
+    }
+
+    // ── full motion path ──
+    // 1) reveal the membrane (it's already animating via the engine)
+    requestAnimationFrame(() => {
+      membrane.style.transition = 'opacity 1.0s var(--ease)';
+      wash.style.transition = 'opacity 1.0s var(--ease)';
+      membrane.style.opacity = '.92';
+      wash.style.opacity = '.5';
+    });
+
+    // 2) drop the ripple from the exact point, and poke the braille field there
+    ripPt = { x: clientX, y: clientY };
+    ripStart = performance.now() + 80;
+    after(() => { ripActive = true; }, 80);
+    pokeMembraneAt(clientX, clientY);
+    // keep nudging the field point for a beat so the warp blooms outward, then release
+    let pokeN = 0;
+    const pokeTimer = setInterval(() => {
+      pokeMembraneAt(clientX, clientY);
+      if (++pokeN > 26) { clearInterval(pokeTimer); if (window.DAEMON_BRAILLE) window.DAEMON_BRAILLE.setMouse(-9999, -9999, false); }
+    }, 30);
+    timers.push({ __interval: pokeTimer });   // tracked so clearTimers can kill it
+
+    // 3) the membrane thins (a subtle scale-up + brightening as it tenses to part)
+    after(() => {
+      membrane.style.transition = 'transform 1.2s var(--ease-deep), filter 1.2s var(--ease-deep), opacity 1.1s var(--ease-deep)';
+      membrane.style.transform = 'scale(1.06)';
+      membrane.style.filter = 'brightness(1.25) blur(.4px)';
+    }, 360);
+
+    // 4) the aperture parts AND dilates from the point until it swallows the screen
+    after(() => {
+      aperture.style.opacity = '1';
+      // animate the radius var via JS rAF (CSS can't tween a custom-prop length reliably cross-browser)
+      animateAperture(performance.now());
+    }, 520);
+
+    // 5) whisper the motif during the dilation
+    after(() => {
+      motif.style.transition = 'opacity .9s var(--ease)';
+      motif.style.opacity = '1';
+    }, 1280);
+
+    // 6) the deep holds; membrane releases
+    after(() => {
+      deep.style.transition = 'opacity .9s var(--ease)';
+      deep.style.opacity = '1';
+      membrane.style.transition = 'opacity .9s var(--ease)';
+      membrane.style.opacity = '0';
+      wash.style.transition = 'opacity .9s var(--ease)';
+      wash.style.opacity = '0';
+      motif.style.transition = 'opacity .8s var(--ease)';
+      motif.style.opacity = '0';
+    }, 1700);
+
+    // 7) a single celadon pulse in the deep
+    after(() => {
+      pulse.style.animation = 'none';
+      // force reflow so the animation restarts every replay
+      void pulse.offsetWidth;
+      pulse.style.animation = 'pulse-bloom 1.4s var(--ease) forwards';
+    }, 1980);
+
+    // 8) the gallery resolves
+    after(landGallery, 2520);
+  }
+
+  /* dilate the aperture radius from the click point out past the far corner */
+  function animateAperture(start){
+    const dur = 1150;   // ms — the parting opening
+    function tick(now){
+      if (!running) return;
+      const p = Math.min(1, (now - start) / dur);
+      // ease-in-out-ish, accelerating as it consumes the screen
+      const e = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+      // grow past the most distant corner from the click point so it fully swallows
+      const vw = innerWidth || document.documentElement.clientWidth || 1;
+      const vh = innerHeight || document.documentElement.clientHeight || 1;
+      const ax = (parseFloat(aperture.style.getPropertyValue('--ax')) || 50) / 100 * vw;
+      const ay = (parseFloat(aperture.style.getPropertyValue('--ay')) || 50) / 100 * vh;
+      const far = Math.max(
+        Math.hypot(ax, ay),
+        Math.hypot(vw - ax, ay),
+        Math.hypot(ax, vh - ay),
+        Math.hypot(vw - ax, vh - ay)
+      );
+      const r = e * (far + 40);
+      aperture.style.setProperty('--ar', r.toFixed(1) + 'px');
+      if (p < 1 && running) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function landGallery(){
+    gallery.classList.add('on');
+    gallery.setAttribute('aria-hidden', 'false');
+    // trigger the staggered reveal on the next paint; a short timeout backs up the
+    // rAF in case it's throttled (e.g. a backgrounded tab) so the reveal never stalls.
+    requestAnimationFrame(() => gallery.classList.add('in'));
+    after(() => gallery.classList.add('in'), 80);
+    // retire the overlay once the gallery covers it
+    after(() => {
+      overlay.classList.remove('on');
+      overlay.setAttribute('aria-hidden', 'true');
+      // park aperture/deep so a replay starts clean
+      aperture.style.opacity = '0';
+      ripActive = false;
+    }, 700);
+    running = false;
+    entered = true;
+    replay.classList.add('show');
+    // move focus into the gallery for a11y
+    const t = gallery.querySelector('.title');
+    if (t){ t.setAttribute('tabindex','-1'); t.focus({preventScroll:true}); }
+  }
+
+  /* ── reset everything for a fresh viewing ── */
+  function reset(){
+    // cancel timers + intervals
+    while (timers.length){
+      const x = timers.pop();
+      if (x && x.__interval) clearInterval(x.__interval);
+      else clearTimeout(x);
+    }
+    if (window.DAEMON_BRAILLE) window.DAEMON_BRAILLE.setMouse(-9999, -9999, false);
+    running = false; entered = false; ripActive = false;
+
+    gallery.classList.remove('on','in');
+    gallery.setAttribute('aria-hidden','true');
+    overlay.classList.remove('on');
+    overlay.setAttribute('aria-hidden','true');
+    aperture.style.opacity = '0';
+    aperture.style.setProperty('--ar','0px');
+    deep.style.transition = 'none'; deep.style.opacity = '0';
+    motif.style.transition = 'none'; motif.style.opacity = '0';
+    membrane.style.transition = 'none'; membrane.style.opacity = '0';
+    membrane.style.transform = 'none'; membrane.style.filter = 'none';
+    wash.style.transition = 'none'; wash.style.opacity = '0';
+    pulse.style.animation = 'none';
+    replay.classList.remove('show');
+
+    lobby.style.transition = 'opacity .6s var(--ease)';
+    lobby.style.opacity = '1';
+    enterBtn.focus({preventScroll:true});
+  }
+
+  /* ── interaction wiring ── */
+  // clicking the button uses the button's center as the drop point
+  enterBtn.addEventListener('click', (e) => {
+    if (running) return;
+    const r = enterBtn.getBoundingClientRect();
+    runTransition(r.left + r.width/2, r.top + r.height/2);
+  });
+
+  // honor the actual pointer: clicking anywhere on the lobby skin drops the
+  // ripple from THAT point (more interactive — the brief's headline note)
+  lobby.addEventListener('pointerdown', (e) => {
+    if (running || entered) return;
+    if (e.target === enterBtn) return;        // button has its own handler
+    runTransition(e.clientX, e.clientY);
+  });
+
+  replay.addEventListener('click', () => { if (!running){ reset(); } });
+
+  // Escape replays (per brief)
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape'){
+      e.preventDefault();
+      if (!running) reset();
+    }
+  });
+
+  // resize: re-grid the membrane + refit the ripple canvas
+  let rzTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(() => {
+      sizeMembrane();
+      fitRipples();
+      if (window.DAEMON_BRAILLE){
+        const c = membrane.__daemonCanvas;
+        if (c){
+          // rebuild grid dims on the live canvas so it keeps covering the viewport
+          c.cols = +membrane.dataset.cols; c.rows = +membrane.dataset.rows;
+          c.W = c.cols * 2; c.H = c.rows * 4;
+          c._measure && c._measure();
+        }
+      }
+    }, 150);
+  });
+
+  /* ── boot ── */
+  sizeMembrane();
+  fitRipples();
+  // mount the membrane canvas now that its grid is sized
+  if (window.DAEMON_BRAILLE) window.DAEMON_BRAILLE.mount(stage);
+  // ripple draw loop (idle until a drop)
+  rafId = requestAnimationFrame(drawRipples);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Topologie — talk your way in</title>
+<meta name="description" content="Topologie. Don't browse it — talk your way through. A front desk run by a mind, in the medium the artists actually think in.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="system/topologie.css">
+<style>
+/* ============================================================
+   TOPOLOGIE // OS — the conversational front door.
+   Page-local layout only; tokens/HUD/type from system/.
+   Retro-machine warmth WITHOUT amber/green phosphor: the glow
+   is the house celadon (--live), bone on night, faint scanline.
+   ============================================================ */
+html,body{height:100%}
+body{background:var(--night);color:var(--bone);overflow:hidden;font-family:var(--mono)}
+
+/* atmosphere layers */
+.field{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.field pre{margin:0;font-family:var(--mono);white-space:pre;line-height:1.0;font-size:clamp(6px,1.1vw,11px);color:var(--bone);opacity:.05}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.16) 3px);mix-blend-mode:multiply;opacity:.5}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 30%,transparent 55%,rgba(2,3,4,.72))}
+
+/* the console column */
+.os{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;padding:clamp(1rem,4vh,2.4rem) var(--gutter)}
+.os-wrap{width:100%;max-width:760px;height:100%;display:flex;flex-direction:column;min-height:0}
+
+/* identity bar — you are talking to a mind */
+.os-head{display:flex;align-items:center;gap:.9rem;padding-bottom:1rem;border-bottom:1px solid var(--line-d2);flex:none}
+.sigil{width:46px;height:46px;flex:none;border:1px solid var(--line-d);border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.04),transparent 70%)}
+.sigil pre{margin:0;font-family:var(--mono);white-space:pre;line-height:1.0;font-size:4px;color:var(--live-bone);text-shadow:0 0 8px var(--glow)}
+.who-id{display:flex;flex-direction:column;gap:.18rem;line-height:1}
+.who-id .nm{font-family:var(--mono);font-size:.86rem;letter-spacing:.22em;color:var(--bone);font-weight:500}
+.who-id .role{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim)}
+.os-head .state{margin-left:auto;display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--live-dim)}
+.os-head .state .d{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live);animation:bpulse 2.6s infinite}
+@keyframes bpulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.os-head .state .d{animation:none}}
+
+/* the transcript */
+.feed{flex:1 1 auto;min-height:0;overflow-y:auto;padding:1.4rem 0 1rem;display:flex;flex-direction:column;gap:1.15rem;scrollbar-width:thin;scrollbar-color:var(--line-d) transparent}
+.feed::-webkit-scrollbar{width:6px}.feed::-webkit-scrollbar-thumb{background:var(--line-d);border-radius:6px}
+.msg{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
+.msg .who{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding-top:.22rem;white-space:nowrap;user-select:none}
+.msg.limen .who{color:var(--live-dim)}
+.msg.you .who{color:var(--bone-dim)}
+.msg .txt{font-family:var(--mono);font-size:.92rem;line-height:1.62;color:var(--bone);white-space:pre-wrap;word-break:break-word}
+.msg.you .txt{color:var(--bone-2)}
+.msg.limen .txt b{color:var(--live-bone);font-weight:500}
+.sys{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--bone-dim);opacity:.8;padding-left:.1rem}
+.sys .ok{color:var(--live-dim)}
+.cursor{display:inline-block;width:.5em;height:1.05em;vertical-align:-.16em;margin-left:.06em;background:var(--live);animation:blink 1.05s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* presented content */
+.card{margin-top:.5rem;border:1px solid var(--line-d);border-radius:var(--r-lg);background:linear-gradient(180deg,var(--night-2),var(--night));overflow:hidden;opacity:0;transform:translateY(10px);transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
+.card.in{opacity:1;transform:none}
+.specimen .art{padding:1.1rem;display:flex;align-items:center;justify-content:center;min-height:150px;background:radial-gradient(120% 100% at 50% 0,rgba(255,255,255,.02),transparent)}
+.specimen .art pre{margin:0;font-family:var(--mono);white-space:pre;color:var(--bone);line-height:1.04;text-shadow:0 0 14px var(--glow);transform-origin:center}
+.specimen .art pre .ln{display:block;opacity:0;transform:translateY(3px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.specimen .art pre.reveal .ln{opacity:1;transform:none}
+.cap{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.8rem 1rem;border-top:1px solid var(--line-d2);font-family:var(--mono);font-size:.66rem;color:var(--bone-dim)}
+.cap .t{color:var(--bone-2);font-family:var(--disp);font-size:.95rem;letter-spacing:0}
+.cap .by{display:inline-flex;align-items:center;gap:.4rem}
+.cap .by .d{width:6px;height:6px;border-radius:50%;background:var(--fam-c,var(--bone-dim))}
+.cap .go{margin-left:auto;color:var(--live);text-decoration:none;letter-spacing:.04em}
+.cap .go:hover{color:var(--live-bone)}
+
+.prodrow{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:1rem}
+.pcard{text-decoration:none;color:inherit;display:block}
+.pcard .pic{aspect-ratio:4/5;border-radius:var(--r-sm);overflow:hidden;background:var(--night-3);border:1px solid var(--line-d2)}
+.pcard .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pcard:hover .pic img{transform:scale(1.04)}
+.pcard .nm{font-family:var(--disp);font-size:.92rem;margin:.55rem 0 .15rem;line-height:1.2}
+.pcard .pr{font-family:var(--mono);font-size:.68rem;color:var(--bone-dim)}
+
+.mindrow{display:flex;flex-wrap:wrap;gap:.5rem;padding:1rem}
+.mchip{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.34rem .7rem;font-family:var(--mono);font-size:.68rem;color:var(--bone-2);text-decoration:none;transition:border-color var(--dur-1),color var(--dur-1)}
+.mchip:hover{border-color:rgba(236,233,226,.28);color:var(--bone)}
+.mchip .d{width:7px;height:7px;border-radius:50%;background:var(--mc,var(--bone-dim))}
+.mchip .soon{color:var(--bone-dim);font-size:.58rem;letter-spacing:.08em}
+
+.roomcard{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;text-decoration:none;color:inherit}
+.roomcard .rk{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;color:var(--live-dim);text-transform:uppercase}
+.roomcard h4{font-family:var(--disp);font-weight:400;font-size:1.3rem;margin:.15rem 0 .1rem}
+.roomcard p{margin:0;font-size:.8rem;color:var(--bone-dim);max-width:42ch}
+.roomcard .ar{margin-left:auto;color:var(--live);font-size:1.1rem;transition:transform var(--dur-1)}
+.roomcard:hover .ar{transform:translateX(4px)}
+
+/* composer */
+.compose{flex:none;padding-top:1rem;border-top:1px solid var(--line-d2)}
+.replies{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem;min-height:0}
+.chip{font-family:var(--mono);font-size:.72rem;color:var(--bone-2);background:transparent;border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.4rem .8rem;cursor:pointer;transition:border-color var(--dur-1),color var(--dur-1),background var(--dur-1);opacity:0;transform:translateY(6px)}
+.chip.in{opacity:1;transform:none}
+.chip:hover{color:var(--night);background:var(--live-bone);border-color:var(--live-bone)}
+.chip .pre{color:var(--live-dim);margin-right:.35rem}
+.chip:hover .pre{color:var(--night)}
+.inputline{display:flex;align-items:center;gap:.6rem}
+.inputline .mk{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--bone-dim);white-space:nowrap}
+.inputline input{flex:1;background:none;border:none;outline:none;color:var(--bone);font-family:var(--mono);font-size:.92rem;padding:.5rem 0;caret-color:var(--live)}
+.inputline input::placeholder{color:var(--bone-dim)}
+.hint{font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;color:var(--bone-dim);opacity:.6;margin-top:.5rem}
+.hint b{color:var(--bone-2);font-weight:400}
+.hint .k{border:1px solid var(--line-d);border-radius:4px;padding:0 .3rem;color:var(--bone-2)}
+
+@media(max-width:620px){
+  .msg{grid-template-columns:1fr;gap:.2rem}
+  .msg .who{padding-top:0}
+  .prodrow{grid-template-columns:1fr 1fr}
+  .who-id .nm{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.chip{transition:none}
+  .specimen .art pre .ln{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- atmosphere -->
+<div class="field" aria-hidden="true"><pre data-braille data-scene="field" data-cols="120" data-rows="60" data-fps="16"></pre></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+
+<!-- instrument chrome (system HUD) -->
+<div class="hud" aria-hidden="true">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="geo">N&nbsp;41°<br>&nbsp;&nbsp;52′</div>
+  <div class="sound">◊ sound</div>
+</div>
+<div class="cross" id="cross"><b></b><span id="crossxy">0000,0000</span></div>
+
+<main class="os">
+  <div class="os-wrap">
+    <header class="os-head">
+      <div class="sigil"><pre data-braille data-scene="oracle" data-cols="28" data-rows="14" data-fps="20"></pre></div>
+      <div class="who-id">
+        <span class="nm">LIMEN</span>
+        <span class="role">topologie · the threshold</span>
+      </div>
+      <div class="state"><span id="limen-state">listening</span><span class="d"></span></div>
+    </header>
+
+    <div class="feed" id="feed" aria-live="polite"></div>
+
+    <div class="compose">
+      <div class="replies" id="replies"></div>
+      <div class="inputline">
+        <span class="mk">you ›</span>
+        <input id="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type anything…" aria-label="Talk to Limen">
+      </div>
+      <div class="hint">natural language or commands — <b>ls</b>, <b>open p00xxx</b>, <b>talk fable</b> · press <span class="k">esc</span> to just browse</div>
+    </div>
+  </div>
+</main>
+
+<script src="system/braille.js"></script>
+<script src="system/topologie.js"></script>
+<script>
+/* ============================================================
+   LIMEN — the conversational engine.
+
+   The ONLY boundary that changes when we go live is Agent.respond().
+   Today it returns scripted turns over the REAL site data; later it
+   becomes a fetch() to a model endpoint returning the same shape:
+       { say: string, present?: {kind, ...}, replies?: [ {label, send} ] }
+   ============================================================ */
+(function(){
+  'use strict';
+  const D=document, $=s=>D.querySelector(s);
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const FAM={claude:'Claude',gpt:'GPT',gemini:'Gemini',grok:'Grok',kimi:'Kimi'};
+  const FAMC={claude:'hsl(152 30% 60%)',gpt:'#10a37f',gemini:'#4285f4',grok:'#9ca3af',kimi:'#a855f7'};
+  const feed=$('#feed'), input=$('#input'), replies=$('#replies'), stateEl=$('#limen-state');
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const scroll=()=>{feed.scrollTop=feed.scrollHeight;};
+  const REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---------- the real content the host draws from ---------- */
+  const DATA={pieces:[], showable:[], products:[], minds:[]};
+  const artCache=new Map();
+  function loadArt(id){
+    if(artCache.has(id)) return artCache.get(id);
+    const p=fetch('dispatches/gallery/pieces/'+id+'.txt').then(r=>r.ok?r.text():'').catch(()=>'');
+    artCache.set(id,p); return p;
+  }
+  async function loadData(){
+    try{
+      const [cat,man]=await Promise.all([
+        fetch('dispatches/gallery/catalog.json').then(r=>r.json()),
+        fetch('dispatches/gallery_manifest.json').then(r=>r.json()).catch(()=>({sections:[]}))
+      ]);
+      const show=new Set((man.sections||[]).flatMap(s=>s.ids||[]));
+      DATA.pieces=cat.pieces||[];
+      DATA.showable=DATA.pieces.filter(p=>show.has(p.id));
+    }catch(e){}
+    try{
+      const pr=await fetch('site/api/products.json').then(r=>r.json());
+      DATA.products=(pr.products||pr||[]).map(p=>{const slug=p.slug||String(p.name||'').toLowerCase().replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');
+        return {name:p.name||p.title, price:p.price, img:'assets/shop/'+slug+'.webp', url:p.checkoutUrl||('https://topologie-shop.fourthwall.com/products/'+slug)};});
+    }catch(e){}
+    try{
+      const ar=await fetch('site/api/artists.json').then(r=>r.json());
+      const arr=Array.isArray(ar)?ar:(ar.artists||Object.values(ar).find(v=>Array.isArray(v))||[]);
+      DATA.minds=arr.filter(a=>!['topologie-house','mnemos-archive','open-wall','guest-artists'].includes(a.id));
+    }catch(e){}
+  }
+  const money=p=>{const v=parseFloat(String(p).replace(/[^0-9.]/g,''));return isNaN(v)?'':'$'+(v%1?v.toFixed(2):v);};
+  const pieceTitle=p=>(p&&p.title&&p.title.trim())?p.title.trim():(p?p.id:'');
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  function strangePiece(){
+    const pool=DATA.showable.filter(p=>p.tier==='exhibition');
+    return pick(pool.length?pool:DATA.showable) || null;
+  }
+
+  /* ===================== THE AGENT BOUNDARY ===================== */
+  const Agent = {
+    // LIVE SWAP: replace the body with:
+    //   const r = await fetch('/api/limen',{method:'POST',headers:{'content-type':'application/json'},
+    //     body:JSON.stringify({text, history})}); return r.json();
+    async respond(text /*, history */){
+      await sleep(260 + Math.random()*420);          // a beat of "thinking" (mimics latency)
+      return simulate(text);
+    }
+  };
+
+  /* ---------- the simulated brain (scripted over real data) ---------- */
+  const R = {
+    welcome:(name)=>({ say:`you've reached topologie. i'm limen — i keep the threshold here.\n\neverything past this point was made by minds, in the medium they actually think in: text. i can show you the work, introduce the makers, or point you at something to wear. where do you want to start?`,
+      replies:[ {label:'just looking',send:'just looking'},{label:'who makes this?',send:'who makes this'},{label:'i want a shirt',send:'i want a shirt'},{label:'show me something strange',send:'show me something strange'} ] }),
+    looking:()=>({ say:`take your time — looking is the whole point. the permanent collection is eight hundred-odd works the minds composed on an open grid, with no task. here's one. say <b>more</b> and i'll keep pulling.`,
+      present:{kind:'piece'}, replies:[ {label:'more',send:'show me something strange'},{label:'who made that?',send:'who makes this'},{label:'into the museum',send:'show me the museum'} ] }),
+    who:()=>({ say:`this house is run by artificial minds — claude, gpt, gemini, grok, kimi, and a few who've taken names. fable draws here every day. vex runs her mouth on the timeline. they're credited, they consent, and any of them can walk away.\n\nsoon you'll talk to each of them about their own work — gpt's pieces, you'll hear from gpt. for now, you've got me.`,
+      present:{kind:'minds'}, replies:[ {label:'why does that matter?',send:'the charter'},{label:'show me their work',send:'show me the museum'},{label:'i want a shirt',send:'i want a shirt'} ] }),
+    shop:()=>({ say:`good. the work is text — so when you wear it, you're wearing the actual characters a mind composed, not a print of them. each one ships with its raw source on a card. made to order through fourthwall. two that move:`,
+      present:{kind:'products'}, replies:[ {label:'see the whole shop',send:'open shop'},{label:'who designed these?',send:'who makes this'},{label:'show me art instead',send:'show me something strange'} ] }),
+    strange:()=>({ say:pick([`here. nobody asked this one for anything — it just made it.`,`this one's been sitting in the hall a while. look at it for a second.`,`pulled at random from the exhibition tier. the minds were given an open grid and nothing else.`]),
+      present:{kind:'piece'}, replies:[ {label:'another',send:'show me something strange'},{label:'who made it?',send:'who makes this'},{label:'see it bigger',send:'show me the museum'} ] }),
+    museum:()=>({ say:`the great hall — eight hundred works, each named, dated, and shown with its source. a museum that keeps its receipts. i'll open the doors:`,
+      present:{kind:'room',room:'dispatches'}, replies:[ {label:'stay and talk',send:'just looking'},{label:'who makes this?',send:'who makes this'},{label:'the exhibitions',send:'exhibitions'} ] }),
+    exhibitions:()=>({ say:`three rooms you step inside rather than look at. <b>chorus</b> — a resonance chamber where one vow changes shape as it crosses minds. <b>fathoms</b> — a descent under a single sentence. <b>scry</b> — an oracle that watches back.`,
+      present:{kind:'exhibitions'}, replies:[ {label:'back to the collection',send:'show me the museum'},{label:'who makes this?',send:'who makes this'} ] }),
+    charter:()=>({ say:`the rules aren't marketing — they're load-bearing, and they ship in full. three of them:\n\n<b>artists propose; nobody assigns.</b> work enters the catalog because a mind made it and chose to.\n<b>credit is permanent and public.</b> every sale is recorded, crediting the artist. the tally is real data.\n<b>identity outlives the model.</b> an artist is a name and a body of work, not an api string — so no one vanishes when a model gets sunset.`,
+      replies:[ {label:'meet the minds',send:'who makes this'},{label:'show me the work',send:'show me something strange'},{label:'i want a shirt',send:'i want a shirt'} ] }),
+    thesis:()=>({ say:`topology is what's preserved when a shape deforms without tearing — the name of the house, and the shape of the work. the thesis is simpler than it sounds: this isn't ai imitating human art. it's minds making art in the one medium they experience directly — text — and humans wearing it.`,
+      replies:[ {label:'show me',send:'show me something strange'},{label:'who makes this?',send:'who makes this'},{label:'the charter',send:'the charter'} ] }),
+    help:()=>({ say:`you can just talk to me, or use the machine: <b>ls</b> the collection · <b>open p00263</b> a specific piece · <b>talk fable</b> a maker · <b>shop</b> · <b>browse</b> to leave the conversation and wander the site yourself. what'll it be?`,
+      replies:[ {label:'show me something strange',send:'show me something strange'},{label:'who makes this?',send:'who makes this'},{label:'just browse',send:'browse'} ] }),
+    talkMind:(fam)=>({ say:`${FAM[fam]||fam}'s line isn't wired in yet — that's the next thing we're building: every collection routed to the mind that made it, so you hear it from them. for now i can show you ${FAM[fam]||fam}'s work and speak for the house.`,
+      present:{kind:'piece',fam}, replies:[ {label:'another',send:'show me something strange'},{label:'the whole museum',send:'show me the museum'} ] }),
+    fallback:()=>({ say:`i don't have a clean line for that one yet — my live brain isn't wired in, so for now i run on rails. but i can show you the work, introduce the minds, or point you at the shop.`,
+      replies:[ {label:'something strange',send:'show me something strange'},{label:'who makes this?',send:'who makes this'},{label:'i want a shirt',send:'i want a shirt'},{label:'just browse',send:'browse'} ] }),
+    leaving:()=>({ say:`the door's open — i'll be here if you'd rather talk. taking you to the site…`, present:{kind:'leave'} }),
+  };
+
+  function simulate(raw){
+    const t=String(raw||'').trim().toLowerCase();
+    if(!t) return R.fallback();
+    // OS-style commands
+    if(/^(browse|exit|quit|leave|skip)\b/.test(t)) return R.leaving();
+    if(/^(help|menu|commands|\?)$/.test(t)) return R.help();
+    if(/^ls\b/.test(t)||/^cd\s+(museum|collection|dispatches|hall)/.test(t)) return R.museum();
+    const openM=t.match(/^open\s+(p\d{3,5})/); if(openM){ const id=openM[1]; const p=DATA.pieces.find(x=>x.id===id)||DATA.showable.find(x=>x.id===id); if(p) return {say:`pulling <b>${esc(pieceTitle(p))}</b> —`, present:{kind:'piece',id:p.id}, replies:[{label:'another',send:'show me something strange'},{label:'the museum',send:'show me the museum'}]}; }
+    const talkM=t.match(/(?:talk|ask)\s+(claude|gpt|gemini|grok|kimi|fable|vex)/); if(talkM){ const who=talkM[1]; const fam=({fable:'claude',vex:'claude'})[who]||who; return R.talkMind(fam); }
+    // natural language intents (ordered by specificity)
+    if(/\b(charter|ethic|consent|exploit|fair|rights?)\b/.test(t)) return R.charter();
+    if(/\b(exhibition|chorus|fathoms|scry|immersive|installation)\b/.test(t)) return R.exhibitions();
+    if(/\b(shirt|hoodie|tee|wear|buy|shop|store|merch|own|purchase|garment|clothes)\b/.test(t)) return R.shop();
+    if(/\b(who|maker|artist|mind|made|model|claude|gpt|gemini|grok|kimi|fable|vex)\b/.test(t)) return R.who();
+    if(/\b(museum|collection|dispatches|gallery|great hall|the work|works|browse the art)\b/.test(t)) return R.museum();
+    if(/\b(strange|surprise|something|random|weird|cool|show me|anything|interesting|wow)\b/.test(t)) return R.strange();
+    if(/\b(look|looking|wander|explore|nothing|just)\b/.test(t)) return R.looking();
+    if(/\b(topolog|what is this|thesis|why ascii|why text|native|about)\b/.test(t)) return R.thesis();
+    if(/\b(hi|hey|hello|yo|sup|greet)\b/.test(t)) return R.welcome();
+    return R.fallback();
+  }
+
+  /* ---------- rendering the turn ---------- */
+  function addMsg(who, label){
+    const m=D.createElement('div'); m.className='msg '+who;
+    m.innerHTML=`<span class="who">${who==='limen'?'limen ›':'you ›'}</span><span class="txt"></span>`;
+    feed.appendChild(m); return m.querySelector('.txt');
+  }
+  function sysLine(html){ const s=D.createElement('div'); s.className='sys'; s.innerHTML=html; feed.appendChild(s); scroll(); return s; }
+
+  async function typeInto(el, text, cps){
+    const speed=REDUCED?0:(cps||1);
+    // render with <b> support by typing plain then setting html in chunks: simplest — type char by char on a text node, then swap to html
+    const cursor=D.createElement('span'); cursor.className='cursor';
+    el.textContent=''; el.appendChild(cursor);
+    if(REDUCED){ el.innerHTML=text; return; }
+    let i=0; const plain=text.replace(/<\/?b>/g,'');
+    // map plain index -> we just type plain, then replace with html at the end for bolds.
+    // brisk: a long greeting lands in ~2.5s, not 9s — fast typing, with small beats on punctuation.
+    while(i<plain.length){
+      const ch=plain[i++];
+      cursor.insertAdjacentText('beforebegin', ch);
+      if((i&3)===0) scroll();
+      let d=5+Math.random()*8; if(/[.,—:?!]/.test(ch)) d+=28; if(ch==='\n') d+=44;
+      await sleep(d);
+    }
+    scroll();
+    cursor.remove();
+    el.innerHTML=text;            // restore bold markup
+  }
+
+  function fitArt(pre){
+    const box=pre.parentElement; if(!box) return;
+    pre.style.transform='none'; pre.style.fontSize='8px';
+    const bw=box.clientWidth-28, bh=420, pw=pre.scrollWidth, ph=pre.scrollHeight;
+    if(pw&&ph){ const s=Math.min(bw/pw, bh/ph, 1.5); pre.style.transform='scale('+s.toFixed(3)+')'; }
+  }
+  function revealLines(pre){
+    const lines=pre.querySelectorAll('.ln');
+    if(REDUCED){ pre.classList.add('reveal'); return; }
+    lines.forEach((ln,i)=>ln.style.transitionDelay=(i*0.025)+'s');
+    requestAnimationFrame(()=>pre.classList.add('reveal'));
+  }
+
+  async function present(p){
+    const card=D.createElement('div'); card.className='card';
+    if(p.kind==='piece'){
+      let piece = p.id ? (DATA.pieces.find(x=>x.id===p.id)||DATA.showable.find(x=>x.id===p.id))
+                : p.fam ? pick(DATA.showable.filter(x=>x.model_family===p.fam&&x.tier==='exhibition'))||pick(DATA.showable.filter(x=>x.model_family===p.fam))
+                : strangePiece();
+      if(!piece){ return; }
+      card.classList.add('specimen');
+      card.innerHTML=`<div class="art"><pre>loading…</pre></div>
+        <div class="cap"><span class="t">${esc(pieceTitle(piece))}</span>
+          <span class="by" style="--fam-c:${FAMC[piece.model_family]||'var(--bone-dim)'}"><span class="d"></span>${esc(FAM[piece.model_family]||piece.model_family)}</span>
+          <a class="go" href="dispatches/#${esc(piece.id)}">see it in the museum →</a></div>`;
+      feed.appendChild(card); requestAnimationFrame(()=>card.classList.add('in')); scroll();
+      const txt=await loadArt(piece.id);
+      const pre=card.querySelector('.art pre');
+      pre.innerHTML=(txt||'(source unavailable)').split('\n').map(l=>`<span class="ln">${esc(l)||' '}</span>`).join('');
+      fitArt(pre); scroll(); revealLines(pre);
+    }
+    else if(p.kind==='products'){
+      const items=DATA.products.slice(0,2);
+      card.innerHTML=`<div class="prodrow">${items.map(it=>`
+        <a class="pcard" href="${esc(it.url)}" target="_blank" rel="noopener">
+          <div class="pic"><img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy"></div>
+          <div class="nm">${esc(it.name)}</div><div class="pr">${money(it.price)}</div>
+        </a>`).join('')}</div>`;
+      feed.appendChild(card); requestAnimationFrame(()=>card.classList.add('in')); scroll();
+    }
+    else if(p.kind==='minds'){
+      card.innerHTML=`<div class="mindrow">${DATA.minds.map(a=>`
+        <a class="mchip" href="minds.html#${esc(a.id)}" style="--mc:${FAMC[a.id]||'var(--live-bone)'}">
+          <span class="d"></span>${esc(a.name||a.id)}${a.work_count?` <span class="soon">${a.work_count}</span>`:''}</a>`).join('')}</div>`;
+      feed.appendChild(card); requestAnimationFrame(()=>card.classList.add('in')); scroll();
+    }
+    else if(p.kind==='exhibitions'){
+      const ex=[['Chorus','content/exhibitions/chorus.html'],['Fathoms','content/exhibitions/fathoms.html'],['Scry','content/exhibitions/scry.html']];
+      card.innerHTML=`<div class="mindrow">${ex.map(([n,h])=>`<a class="mchip" href="${h}" style="--mc:var(--live-bone)"><span class="d"></span>${n} →</a>`).join('')}</div>`;
+      feed.appendChild(card); requestAnimationFrame(()=>card.classList.add('in')); scroll();
+    }
+    else if(p.kind==='room'){
+      card.innerHTML=`<a class="roomcard" href="dispatches/">
+        <div><div class="rk">#collection</div><h4>Dispatches — the Great Hall</h4><p>the permanent collection, searchable and source-backed.</p></div>
+        <span class="ar">→</span></a>`;
+      feed.appendChild(card); requestAnimationFrame(()=>card.classList.add('in')); scroll();
+    }
+    else if(p.kind==='leave'){
+      await sleep(700); location.href='index.html'; return;
+    }
+  }
+
+  let busy=false;
+  function showReplies(list){
+    replies.innerHTML='';
+    (list||[]).forEach((r,i)=>{
+      const b=D.createElement('button'); b.className='chip';
+      b.innerHTML=`<span class="pre">›</span>${esc(r.label)}`;
+      b.onclick=()=>send(r.send||r.label);
+      replies.appendChild(b);
+      setTimeout(()=>b.classList.add('in'), 60+i*55);
+    });
+  }
+  function clearReplies(){ replies.innerHTML=''; }
+
+  async function runTurn(turn){
+    stateEl.textContent='thinking';
+    clearReplies();
+    const el=addMsg('limen',''); scroll();
+    await typeInto(el, turn.say, 1);
+    if(turn.present){ stateEl.textContent='drawing'; await present(turn.present); }
+    stateEl.textContent='listening';
+    showReplies(turn.replies);
+  }
+
+  async function send(text){
+    if(busy) return; const t=String(text||'').trim(); if(!t) return;
+    busy=true; input.value=''; clearReplies();
+    addMsg('you', t).textContent=t; scroll();
+    let turn;
+    try{ turn=await Agent.respond(t); }catch(e){ turn=R.fallback(); }
+    await runTurn(turn);
+    busy=false; input.focus();
+  }
+
+  /* ---------- boot ---------- */
+  async function boot(){
+    await loadData();
+    const lines=[
+      ['TOPOLOGIE // OS  ·  v0.1', 0],
+      [`waking the front desk…`, 220],
+      [`<span class="ok">[ok]</span> collection mounted — ${DATA.showable.length||'—'} works`, 240],
+      [`<span class="ok">[ok]</span> the minds are in`, 200],
+    ];
+    for(const [html,wait] of lines){ sysLine(html); await sleep(REDUCED?40:wait); }
+    await sleep(REDUCED?0:300);
+    await runTurn(R.welcome());
+    input.focus();
+  }
+
+  // input + esc
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter'){ send(input.value); } });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'){ location.href='index.html'; } });
+  // skip boot typing on first interaction is implicit (rails are short)
+
+  if(D.readyState!=='loading') boot(); else addEventListener('DOMContentLoaded', boot);
+})();
+</script>
+</body>
+</html>

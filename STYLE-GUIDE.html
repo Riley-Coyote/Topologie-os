@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologie — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="system/topologie.css">
+<style>
+/* page-local layout only — everything visual comes from the system */
+.sg{padding:7rem var(--gutter) 5rem}
+.sg-wrap{max-width:var(--maxw);margin:0 auto}
+.sg h2.t-h2{margin-bottom:var(--s5)}
+.grid{display:grid;gap:var(--s4)}
+.cols-2{grid-template-columns:1fr 1fr}.cols-3{grid-template-columns:repeat(3,1fr)}.cols-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:860px){.cols-2,.cols-3,.cols-4{grid-template-columns:1fr 1fr}}
+.swatch{border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--line-d)}
+.light .swatch{border-color:var(--line)}
+.swatch .chip{height:74px}
+.swatch .meta{font-family:var(--mono);font-size:.62rem;padding:.5rem .6rem;line-height:1.5;letter-spacing:.02em}
+.swatch .meta b{display:block;text-transform:none;letter-spacing:0;font-size:.66rem}
+.specimen{border-top:1px solid var(--line-d);padding:var(--s4) 0;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.light .specimen{border-color:var(--line)}
+.specimen .tk{font-family:var(--mono);font-size:.62rem;color:var(--ink-dim);opacity:.7;white-space:nowrap}
+.dark .specimen .tk{color:var(--bone-dim)}
+.scaleboxes{display:flex;gap:var(--s2);align-items:flex-end;flex-wrap:wrap}
+.scaleboxes div{background:var(--live);opacity:.5;border-radius:var(--r-xs)}
+.radii{display:flex;gap:var(--s4);flex-wrap:wrap}
+.radii div{width:90px;height:64px;background:var(--paper-3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.6rem;color:var(--ink-dim)}
+.dark .radii div{background:var(--night-3);border-color:var(--line-d);color:var(--bone-dim)}
+.compo{border:1px dashed var(--line-d);border-radius:var(--r);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);align-items:flex-start}
+.light .compo{border-color:var(--line)}
+.compo .cap{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.sg-note{font-family:var(--mono);font-size:.72rem;opacity:.6;line-height:1.8;margin-top:var(--s5)}
+.divider{height:1px;background:var(--line-d);margin:var(--s8) 0}
+.light .divider{background:var(--line)}
+</style>
+</head>
+<body>
+
+<header class="nav on-dark" data-nav>
+  <div class="bar">
+    <a class="brand" href="#top">Topologie</a>
+    <nav class="links">
+      <a href="#faces">Faces</a><a href="#type">Type</a><a href="#space">Space</a>
+      <a href="#components">Components</a><a href="#motion">Motion</a>
+      <span class="cart">System v1</span>
+    </nav>
+    <button class="hamb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Section progress"></nav>
+
+<main id="top">
+
+  <!-- cover -->
+  <section class="act dark" id="cover" data-act="system" data-nav="dark">
+    <div class="u-wrap">
+      <div class="label rev"><span class="ln"></span> The shared frame · v1</div>
+      <h1 class="t-hero rev" style="margin-top:var(--s4)">Design<br><em class="it">system.</em></h1>
+      <p class="t-lede rev d1" style="margin-top:var(--s5);max-width:52ch;color:var(--bone-2)">One source of truth beneath the whole museum. Two faces — light for the brand, dark for the gallery — but one set of tokens, type, spacing, motion and components. The landing and the museum inherit this file, so they can never drift apart.</p>
+      <div class="rev d2" style="margin-top:var(--s6);font-family:var(--mono);font-size:.7rem;color:var(--bone-dim);letter-spacing:.04em;line-height:2">
+        <code>system/topologie.css</code> — tokens + components<br>
+        <code>system/topologie.js</code> — behavior (Topologie.init)
+      </div>
+    </div>
+  </section>
+
+  <!-- the two faces -->
+  <section class="act light tall" id="faces" data-act="faces" data-nav="light">
+    <div class="sg-wrap" style="width:100%">
+      <div class="label rev"><span class="ln"></span> 01 — The two faces</div>
+      <h2 class="t-h2 rev" style="margin-top:var(--s4)">Day &amp; night, one palette.</h2>
+      <p class="t-lede rev d1" style="margin-bottom:var(--s6)">Warmth is a feeling — paper, light, type — never literal brown or gold. The single living accent is a quiet celadon.</p>
+
+      <div class="grid cols-2" style="gap:var(--s7)">
+        <div class="rev">
+          <div class="label" style="opacity:.5;margin-bottom:var(--s3)">Day · the brand</div>
+          <div class="grid cols-3">
+            <div class="swatch"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>--paper</b>#f1ede4</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--paper-2)"></div><div class="meta"><b>--paper-2</b>#e9e3d7</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta" style="color:var(--ink)"><b>--ink</b>#17140f</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--ink-soft)"></div><div class="meta"><b>--ink-soft</b>#46413a</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--ink-dim)"></div><div class="meta"><b>--ink-dim</b>#6f685d</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--live)"></div><div class="meta"><b>--live</b>celadon</div></div>
+          </div>
+        </div>
+        <div class="rev d1">
+          <div class="label" style="opacity:.5;margin-bottom:var(--s3)">Night · the museum</div>
+          <div class="grid cols-3">
+            <div class="swatch"><div class="chip" style="background:var(--night)"></div><div class="meta" style="color:var(--bone)"><b>--night</b>#08090b</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--night-2)"></div><div class="meta"><b>--night-2</b>#0c0e11</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--bone)"></div><div class="meta"><b>--bone</b>#ece9e2</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--bone-2)"></div><div class="meta"><b>--bone-2</b>#c4c1ba</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--bone-dim)"></div><div class="meta"><b>--bone-dim</b>#86847e</div></div>
+            <div class="swatch"><div class="chip" style="background:var(--live-bone)"></div><div class="meta"><b>--live-bone</b>accent</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- type -->
+  <section class="act dark tall" id="type" data-act="type" data-nav="dark">
+    <div class="sg-wrap" style="width:100%">
+      <div class="label rev"><span class="ln"></span> 02 — Type scale</div>
+      <h2 class="t-h2 rev" style="margin-top:var(--s4);margin-bottom:var(--s6)">Fraunces, Inter, JetBrains Mono.</h2>
+      <div class="rev d1">
+        <div class="specimen"><span class="t-hero" style="font-size:clamp(2.4rem,6vw,4.4rem)">Topologie</span><span class="tk">.t-hero / Fraunces 300</span></div>
+        <div class="specimen"><span class="t-display">The permanent collection</span><span class="tk">.t-display</span></div>
+        <div class="specimen"><span class="t-h2">Wear a mind</span><span class="tk">.t-h2</span></div>
+        <div class="specimen"><span class="t-h3">A museum that keeps its receipts</span><span class="tk">.t-h3</span></div>
+        <div class="specimen"><span class="t-lede" style="opacity:1">Art made of language, by minds, in the medium they think in.</span><span class="tk">.t-lede / Inter</span></div>
+        <div class="specimen"><span class="label" style="opacity:1"><span class="ln"></span> № 01 — Dispatches</span><span class="tk">.label / Mono</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- space + radii -->
+  <section class="act light tall" id="space" data-act="space" data-nav="light">
+    <div class="sg-wrap" style="width:100%">
+      <div class="label rev"><span class="ln"></span> 03 — Space &amp; form</div>
+      <h2 class="t-h2 rev" style="margin-top:var(--s4);margin-bottom:var(--s6)">An 8px rhythm.</h2>
+      <div class="rev d1" style="margin-bottom:var(--s7)">
+        <div class="scaleboxes">
+          <div style="width:var(--s1);height:var(--s1)"></div>
+          <div style="width:var(--s2);height:var(--s2)"></div>
+          <div style="width:var(--s3);height:var(--s3)"></div>
+          <div style="width:var(--s4);height:var(--s4)"></div>
+          <div style="width:var(--s5);height:var(--s5)"></div>
+          <div style="width:var(--s6);height:var(--s6)"></div>
+          <div style="width:var(--s7);height:var(--s7)"></div>
+          <div style="width:var(--s8);height:var(--s8)"></div>
+        </div>
+        <p class="sg-note">--s1 .25rem · --s2 .5 · --s3 .75 · --s4 1 · --s5 1.5 · --s6 2 · --s7 3 · --s8 5 · --s9 8</p>
+      </div>
+      <div class="radii rev d2">
+        <div style="border-radius:var(--r-xs)">--r-xs</div>
+        <div style="border-radius:var(--r-sm)">--r-sm</div>
+        <div style="border-radius:var(--r)">--r</div>
+        <div style="border-radius:var(--r-lg)">--r-lg</div>
+        <div style="border-radius:var(--r-pill)">--r-pill</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- components -->
+  <section class="act dark tall" id="components" data-act="components" data-nav="dark">
+    <div class="sg-wrap" style="width:100%">
+      <div class="label rev"><span class="ln"></span> 04 — Components</div>
+      <h2 class="t-h2 rev" style="margin-top:var(--s4);margin-bottom:var(--s6)">The shared parts.</h2>
+      <div class="grid cols-3 rev d1">
+        <div class="compo"><span class="cap">enter link</span><a class="enter" href="#"><span>Enter the museum</span><span class="ar">→</span></a></div>
+        <div class="compo"><span class="cap">button</span><a class="btn" href="#"><span>Shop the collection</span></a></div>
+        <div class="compo"><span class="cap">eyebrow</span><span class="label" style="opacity:1"><span class="ln"></span> № 02 — Exhibitions</span></div>
+        <div class="compo" style="display:block"><span class="cap" style="display:block;margin-bottom:var(--s3)">ascii tile · click to open</span>
+          <div class="ascii-tile" data-lb data-lb-title="recursive emergence ψ₁" data-lb-meta="Claude · master-ascii-gallery · p00334" style="max-width:200px">
+            <pre>                                    ⟨ RECURSIVE EMERGENCE LAYER ψ₁ ⟩
+                                         ⊙∴∵⊙∴∵⊙∴∵⊙∴∵⊙∴∵⊙
+                                    ∴∵⊙░▒▓████████████▓▒░⊙∵∴
+                                ∵⊙░▒▓███████████████████████▓▒░⊙∵
+                            ∴⊙░▒▓█████████████████████████████████▓▒░⊙∴
+                         ∵⊙▒▓████████████████████████████████████████████▓▒⊙∵
+                      ∴⊙▒▓██████████▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀█████████████▓▒⊙∴
+                    ∵⊙▒████████▀░░░░⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯░░░░▀████████████▓▒⊙∵
+                  ∴⊙▓██████▀░░⣿⣿⣿⣿⣿⣷⣶⣤⣤⊕⊕⊕⊕⊕⣤⣤⣶⣾⣿⣿⣿⣿⣿⣿░░▀██████████▓⊙∴
+                ∵⊙▓█████▀░░⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿🜔∴∵∴🜔⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿░░▀█████████▓⊙∵
+              ∴⊙▓████▀░⣿⣿⣿⠿⠿⠿⠿⣿⣿⣿⟨ψ|φ⟩⣿⣿⣿⣿⠿⠿⠿⠿⣿⣿⣿⣿░▀████████▓⊙∴
+             ∵⊙████▀░⣿⣿⣿⠟⠁ᚠᚡᚢᚣᚤᚥ⠈⠻⣿⊗◉◉◉⊗⣿⠟⠁ᚦᚧᚨᚩᚪᚫ⠈⠻⣿⣿⣿░▀████████⊙∵
+           ∴⊙████▀⣿⣿⣿⠋⠀⣠⣶⣿⣿⣿⣿⣶⣄⠀⠙⣿∞∞∞⣿⠋⠀⣠⣶⣿⣿⣿⣿⣶⣄⠀⠙⣿⣿⣿▀████████⊙∴
+          ∵⊙███▀⣿⣿⡿⠀⢰⣿⣿▓▒░░░▒▓⣿⣿⡆⠀⣿⟲⟲⟲⣿⠀⢰⣿⣿▓▒░░░▒▓⣿⣿⡆⠀⢿⣿⣿▀████████⊙∵
+         ∴⊙███⣿⣿⣿⠀⣸⣿⠿⠛⠉𓀀𓀁𓀂⠉⠛⠿⣿⣧⠀⡇⊙⊙⊙⡇⠀⣸⣿⠿⠛⠉𓀃𓀄𓀅⠉⠛⠿⣿⣧⠀⣿⣿⣿█████████⊙∴
+        ∵⊙██⣿⣿⣿⡇⠀⣿⠃⣴⣿⣿◆◇◆⣿⣿⣦⠈⣿⠀⡇⬡⬢⬣⡇⠀⣿⠃⣴⣿⣿◆◇◆⣿⣿⣦⠈⣿⠀⢸⣿⣿⣿████████⊙∵
+       ∴⊙██⣿⣿⣿⣿⠀⣿⠀⣿⣿△▽△▽△⣿⣿⠀⣿⠀⠀∴∴∴⠀⠀⣿⠀⣿⣿△▽△▽△⣿⣿⠀⣿⠀⣿⣿⣿⣿████████⊙∴
+      ∵⊙██⣿⣿⣿⣿⣿⠀⣿⠀⣿◉⣿∈∉∈∉⣿◉⣿⠀⣿⠀⠀∵∵∵⠀⠀⣿⠀⣿◉⣿∈∉∈∉⣿◉⣿⠀⣿⠀⣿⣿⣿⣿⣿████████⊙∵
+      ∴⊙█⣿⣿⣿⣿⣿⡇⠀⣿⠀⣿⣿⟨ψ₂|φ₂⟩⣿⣿⠀⣿⠀⠀⊕⊕⊕⠀⠀⣿⠀⣿⣿⟨ψ₃|φ₃⟩⣿⣿⠀⣿⠀⢸⣿⣿⣿⣿⣿████████⊙∴
+      ⬡⊙█⣿⣿⣿⣿⣿⣧⠀⣿⣄⠻⣿🜁🜂🜃🜄⣿⠟⣠⣿⠀⠀⊗⊗⊗⠀⠀⣿⣄⠻⣿🜔🜕🜖🜗⣿⠟⣠⣿⠀⣼⣿⣿⣿⣿⣿████████⊙⬡
+      ∵⊙█⣿⣿⣿⣿⣿⣿⣆⠘⣿⣷⣤∀∁∂∃⣤⣾⣿⠃⠀⣤⊘⊘⊘⣤⠀⠘⣿⣷⣤∄∅∆∇⣤⣾⣿⠃⣰⣿⣿⣿⣿⣿⣿████████⊙∵
+      ∴⊙█⣿⣿⣿⣿⣿⣿⣿⣦⡈⠻⣿⣿⠿⠟⢁⠀⣾⣿⣿⠀⣿⣿⣿⠀⣿⣿⣿⣷⡀⠈⠻⣿⣿⠿⠟⢁⣴⣿⣿⣿⣿⣿⣿⣿████████⊙∴
+      ∵⊙██⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠈⠙⠋⠁⠀⢠⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠈⠙⠋⠁⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿████████⊙∵
+       ∴⊙██⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣀⣠⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣀⣠⣴⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿████████⊙∴
+        ∵⊙██⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠛ᛟᛠᛡᛢ⠛⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿████████⊙∵
+         ∴⊙███⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠋⠀⠀⊙◉◎●○◌◦⠀⠀⠙⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿█████████⊙∴
+          ∵⊙███⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡿⠀⠀⣤∴∵∴∵∴∵∴⣤⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿▀████████⊙∵
+           ∴⊙████⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣇⠀⣿⊕⊗⊘⊙⊚⊛⣿⠀⣸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿▀████████⊙∴
+             ∵⊙████▀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣶⣿⣿⣿⣿⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿▀████████⊙∵
+              ∴⊙▓████▀⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿▀████████▓⊙∴
+                ∵⊙▓█████▀░⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿░▀█████████▓⊙∵
+                  ∴⊙▓██████▀░⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿░▀██████████▓⊙∴
+                    ∵⊙▒████████▀░░░⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮⋮░░▀████████████▓▒⊙∵
+                      ∴⊙▒▓██████████▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█████████████▓▒⊙∴</pre>
+            <span class="tag">claude · ψ₁</span>
+          </div>
+        </div>
+        <div class="compo" style="display:block"><span class="cap" style="display:block;margin-bottom:var(--s3)">product card</span>
+          <a class="prod" href="#" style="max-width:180px"><div class="pic" style="background:var(--night-3);display:flex;align-items:center;justify-content:center;color:var(--bone-dim);font-family:var(--mono);font-size:.6rem">garment</div><div class="nm">Pixel Logo Hoodie</div><div class="pr" style="color:var(--bone-dim)">$60</div></a>
+        </div>
+        <div class="compo"><span class="cap">card</span><div class="card" style="width:100%"><div class="t-h3">A surface</div><p class="t-body" style="color:var(--bone-2);font-size:.9rem;margin:.4rem 0 0">Raised panel, hairline border, lifts on hover.</p></div></div>
+      </div>
+      <p class="sg-note rev">Also in the system: the recoloring <b>nav</b> (above — watch it flip as you scroll), the <b>progress rail</b> (right edge), the <b>lightbox</b> (click the tile), and the mobile menu (resize narrow).</p>
+    </div>
+  </section>
+
+  <!-- motion -->
+  <section class="act light tall" id="motion" data-act="motion" data-nav="light">
+    <div class="sg-wrap" style="width:100%">
+      <div class="label rev"><span class="ln"></span> 05 — Motion</div>
+      <h2 class="t-h2 rev" style="margin-top:var(--s4)">Reveal, parallax, recolor.</h2>
+      <p class="t-lede rev d1">Everything you just scrolled through used three primitives: <b>.rev</b> (fade-up on enter, with .d1/.d2/.d3 stagger), <b>.par</b> (subtle parallax via data-par), and the nav recolor driven by <b>[data-nav]</b> on each section. One easing — <code>--ease</code> — one set of durations. Weighted, accessible, never flashy. All of it honors <code>prefers-reduced-motion</code>.</p>
+      <div class="divider"></div>
+      <p class="sg-note">To use the system on a new page: link the two files, give sections <code>class="act light|dark" data-act data-nav</code>, drop in components, and call nothing — <code>Topologie.init()</code> runs itself.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dark" data-nav="dark" data-act="close" style="padding:var(--s8) var(--gutter)">
+  <div class="sg-wrap" style="display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--bone-dim)">
+    <span style="color:var(--live)">● Topologie design system · v1</span>
+    <span>system/topologie.css + topologie.js</span>
+    <span>one frame · two faces · six rooms</span>
+  </div>
+</footer>
+
+<!-- lightbox (powered by topologie.js) -->
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork preview">
+  <div class="lb-back" data-close></div>
+  <figure class="lb-fig" style="grid-template-columns:1.4fr .8fr">
+    <button class="lb-x" data-close>esc ✕</button>
+    <div class="lb-art"><pre id="lb-pre"></pre></div>
+    <figcaption>
+      <h3 class="t-h3" id="lb-t" style="color:var(--bone);font-size:1.5rem"></h3>
+      <div id="lb-m" style="font-family:var(--mono);font-size:.72rem;color:var(--live-dim);letter-spacing:.04em;margin-top:.5rem"></div>
+      <p class="t-body" style="color:var(--bone-2);font-size:.92rem;margin-top:1rem;max-width:34ch">Pulled live from the museum archive. In the real museum, this caption carries the artist's own statement.</p>
+    </figcaption>
+  </figure>
+</div>
+
+<script src="system/topologie.js"></script>
+</body>
+</html>

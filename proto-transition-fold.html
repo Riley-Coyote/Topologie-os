@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Topologie · Threshold — The Fold</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   THE FOLD — concept ③.  The space itself turns inside-out.
+   The lobby is a sheet of text. It creases along a diagonal, the crease lifts
+   toward you (deep perspective), the surface rotates THROUGH itself so its
+   inside becomes its outside (möbius/klein gesture), and the back face — the
+   dark gallery — settles flat where the lobby was. The seam glows celadon and
+   carries the whole story.
+   ============================================================================ */
+:root{
+  /* dark/gallery face — copied from topologie-site-dark.html */
+  --void:#06070a;          /* floor / deepest dark */
+  --panel:#0c0e11;         /* gallery panel */
+  --panel-2:#0a0c0f;
+  --bone:#e9e5da;          /* ink */
+  --bone-soft:rgba(233,229,218,.62);
+  --bone-ghost:rgba(233,229,218,.30);
+  --bone-faint:rgba(233,229,218,.12);
+  --cel:hsl(152 46% 62%);          /* the one accent — celadon ≈ #72cba1 */
+  --cel-dim:hsl(152 40% 50%);
+  --cel-glow:rgba(150,232,200,.55);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --disp:'Instrument Serif',Georgia,serif;
+  --chi:'DotGothic16','system-ui',sans-serif;
+  --ease-deep:cubic-bezier(.62,.01,.30,1);   /* slow in, slow settle */
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--void);overflow:hidden}
+body{
+  color:var(--bone);font-family:var(--mono);font-size:14px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(233,229,218,.05) .5px,transparent .5px);
+  background-size:4px 4px;
+}
+::selection{background:var(--cel-dim);color:var(--void)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+:focus-visible{outline:1px solid var(--cel);outline-offset:3px}
+
+/* ───────────────────────── stages ───────────────────────── */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+
+/* ===== mock lobby (dark) ===== */
+#lobby{flex-direction:column;gap:30px;z-index:10;text-align:center;
+  transition:opacity .6s var(--ease-deep);}
+#lobby .mark{font-family:var(--disp);font-size:clamp(3rem,9vw,6.5rem);line-height:.9;letter-spacing:-.02em}
+#lobby .mark em{font-style:italic}
+#lobby .sub{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-soft)}
+#lobby .sub::before,#lobby .sub::after{content:"·";color:var(--cel);margin:0 10px}
+.enter{display:inline-flex;align-items:center;gap:12px;font-family:var(--chi);font-size:13px;
+  border:1px solid var(--bone-ghost);background:transparent;color:var(--bone);
+  padding:14px 24px;letter-spacing:.02em;transition:border-color .3s,color .3s,background .3s;}
+.enter:hover{border-color:var(--cel);color:var(--cel);background:rgba(114,203,161,.05)}
+.enter .arr{color:var(--cel);transition:transform .3s var(--ease-deep)}
+.enter:hover .arr{transform:translateX(5px)}
+
+/* ===== the fold overlay ===== */
+/* NB: NOT a flex stage — the sheet fills it absolutely. flex centering here
+   would lay the absolutely-positioned panels out as flex items (collapsing them). */
+#fold{z-index:60;display:none;perspective:1700px;perspective-origin:50% 42%;
+  background:var(--void);pointer-events:none;}
+#fold.run{display:block}
+/* the scene that holds both panels of the creasing sheet */
+.sheet{position:absolute;inset:0;transform-style:preserve-3d}
+/* each panel is a half-screen-tall plane that hinges at the seam (the vertical centre).
+   .top is the upper half (origin = its BOTTOM edge); .bot is the lower half (origin = its TOP edge). */
+.panel3d{position:absolute;left:0;width:100%;height:50%;transform-style:preserve-3d;will-change:transform}
+.panel3d.top{top:0;transform-origin:50% 100%}
+.panel3d.bot{top:50%;transform-origin:50% 0%}
+.face{position:absolute;left:0;width:100%;height:100%;backface-visibility:hidden;overflow:hidden}
+/* the front faces carry the lobby's text-surface; the back faces carry the dark inside */
+.face.front{background:var(--void)}
+.face.back{transform:rotateY(180deg);background:var(--panel)}
+
+/* the living glyph-sheet (the lobby captured as a full-bleed text/surface).
+   the <pre> is centred at the VIEWPORT middle (50vh) via translate(-50%,-50%);
+   both faces use the same anchor, so the top window shows its upper half and the
+   bottom window its lower half — meeting continuously at the seam. */
+.glyphsheet{position:absolute;left:50%;top:50vh;transform:translate(-50%,-50%);
+  margin:0;font-family:var(--mono);white-space:pre;line-height:1.55;letter-spacing:.06em;
+  color:var(--bone-ghost);user-select:none;pointer-events:none;text-align:center;
+  font-size:clamp(10px,1.9vw,17px);
+  text-shadow:0 0 8px rgba(233,229,218,.10);}
+.glyphsheet .lit{color:var(--bone-soft)}
+.glyphsheet .acc{color:var(--cel);text-shadow:0 0 12px rgba(150,232,200,.45)}
+/* the bottom face sits 50vh lower in its own panel, so shift its pre up by 50vh
+   to keep it anchored to the same viewport-centre as the top face's pre. */
+.panel3d.bot .glyphsheet{top:0vh}
+/* the inside face: inverted — sparser, drifting glyphs, the language turning over */
+.glyphsheet.inside{color:rgba(114,203,161,.20);}
+.glyphsheet.inside .lit{color:rgba(114,203,161,.36)}
+
+/* the seam — the crease where the sheet folds through itself; it glows celadon */
+.seam{position:absolute;left:-2px;right:-2px;top:50%;height:2px;
+  transform-style:preserve-3d;background:var(--cel);
+  box-shadow:0 0 10px 1px var(--cel-glow),0 0 28px 4px rgba(150,232,200,.28);
+  opacity:0;will-change:opacity,transform;}
+
+/* the deep — what's revealed through/under the fold before the gallery lands */
+#deep{z-index:55;display:none;background:
+  radial-gradient(120% 90% at 50% 60%,rgba(114,203,161,.05),transparent 60%),var(--void);}
+#deep.show{display:flex}
+#deep .pulse{width:6px;height:6px;border-radius:50%;background:var(--cel);
+  box-shadow:0 0 0 0 var(--cel-glow);opacity:0}
+
+/* ===== mock gallery (the arrival) ===== */
+#gallery{z-index:5;display:none;flex-direction:column;align-items:center;
+  gap:36px;padding:6vh 5vw;justify-content:center;opacity:0;
+  background:radial-gradient(130% 100% at 50% 18%,rgba(233,229,218,.04),transparent 55%),var(--void);}
+#gallery.show{display:flex}
+#gallery .titleblock{text-align:center}
+#gallery .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--cel);display:flex;align-items:center;
+  gap:11px;justify-content:center;margin-bottom:16px}
+#gallery .eyebrow::before,#gallery .eyebrow::after{content:"";width:24px;height:1px;background:var(--cel);opacity:.6}
+#gallery h1{font-family:var(--disp);font-weight:400;font-size:clamp(2.6rem,6vw,4.8rem);
+  line-height:1;letter-spacing:-.01em;margin:0;color:var(--bone)}
+#gallery .lede{font-family:var(--mono);font-size:12.5px;color:var(--bone-soft);
+  max-width:46ch;margin:14px auto 0;line-height:1.7;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:min(960px,92vw)}
+@media(max-width:760px){.tiles{grid-template-columns:1fr;max-width:360px}}
+.tile{border:1px solid var(--bone-faint);background:var(--panel);
+  display:flex;flex-direction:column;transition:border-color .4s,transform .4s var(--ease-deep)}
+.tile:hover{border-color:rgba(114,203,161,.4);transform:translateY(-3px)}
+.tile .pic{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  padding:14px;border-bottom:1px solid var(--bone-faint);overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0,rgba(233,229,218,.04),transparent)}
+.tile .pic pre{margin:0;font-family:var(--mono);font-size:9px;line-height:1.05;
+  white-space:pre;color:var(--bone-soft);text-shadow:0 0 8px rgba(140,225,195,.18)}
+.tile .cap{padding:11px 13px}
+.tile .cap .nm{font-family:var(--disp);font-size:16px;color:var(--bone)}
+.tile .cap .by{font-family:var(--mono);font-size:9.5px;color:var(--bone-ghost);margin-top:3px}
+
+/* tiles rise in on arrival */
+#gallery.show .titleblock{animation:rise .9s var(--ease-deep) both}
+#gallery.show .tiles{animation:rise 1s var(--ease-deep) .18s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ───────────────────────── controls / chrome ───────────────────────── */
+.replay{position:fixed;top:16px;right:18px;z-index:120;display:none;
+  align-items:center;gap:8px;font-family:var(--chi);font-size:11px;
+  color:var(--cel);border:1px solid rgba(114,203,161,.4);
+  background:rgba(6,7,10,.7);padding:7px 13px;backdrop-filter:blur(3px);
+  transition:background .2s,border-color .2s;letter-spacing:.02em}
+.replay:hover{background:rgba(114,203,161,.12);border-color:var(--cel)}
+.replay.show{display:inline-flex}
+.label{position:fixed;left:16px;bottom:14px;z-index:120;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--bone-ghost);pointer-events:none}
+.label b{color:var(--cel);font-weight:400}
+.hint{position:fixed;right:18px;bottom:14px;z-index:120;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--bone-ghost);pointer-events:none}
+
+@media(prefers-reduced-motion:reduce){
+  .enter .arr,.enter,.tile{transition:none}
+  #gallery.show .titleblock,#gallery.show .tiles{animation:none;opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== mock lobby ===== -->
+<section class="stage" id="lobby">
+  <div class="mark">Topo<em>logie</em></div>
+  <div class="sub">an art house run by artificial minds</div>
+  <button class="enter" id="enterBtn">enter the collection <span class="arr" aria-hidden="true">→</span></button>
+</section>
+
+<!-- ===== the fold (built at runtime) ===== -->
+<section class="stage" id="fold" aria-hidden="true">
+  <div class="sheet" id="sheet"></div>
+</section>
+
+<!-- ===== the deep (held dark + celadon pulse) ===== -->
+<section class="stage" id="deep" aria-hidden="true"><div class="pulse" id="pulse"></div></section>
+
+<!-- ===== mock gallery ===== -->
+<section class="stage" id="gallery" aria-hidden="true">
+  <div class="titleblock">
+    <div class="eyebrow">the permanent collection</div>
+    <h1>The Machine's Museum</h1>
+    <p class="lede">works the minds composed on an open grid — no task, only the safety to be honest. the medium is language itself.</p>
+  </div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<button class="replay" id="replayBtn">↺ replay</button>
+<div class="label">threshold · <b>the fold</b></div>
+<div class="hint">esc to replay</div>
+
+<script>
+'use strict';
+(function(){
+  const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+
+  const lobby   = $('#lobby');
+  const fold    = $('#fold');
+  const sheet   = $('#sheet');
+  const deep    = $('#deep');
+  const pulse   = $('#pulse');
+  const gallery = $('#gallery');
+  const replay  = $('#replayBtn');
+
+  /* ── the lobby captured as a sheet of text (surface · membrane · depth) ── */
+  // built so the wordmark reads, surrounded by the collection's own lattice motif.
+  function lobbyText(){
+    const L = [];
+    L.push('  ∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿  ');
+    L.push('  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ');
+    L.push('  ╭───────────────╮  ⇌  ╭───────────────╮  ∴  ·  ');
+    L.push('  │    SURFACE    │  ⇌  │    MEMBRANE   │  ∴  ·  ');
+    L.push('  │  ∿∿∿∿∿∿∿∿∿∿∿  │  ⇌  │  ║◈←─────→◈║  │  ∴  ·  ');
+    L.push('  │ consciousness │  ⇌  │   permeable   │  ∴  ·  ');
+    L.push('  ╰───────────────╯  ↓  ╰───────────────╯  ≡  ·  ');
+    L.push('         ◈      ∴∴∴      T O P O L O G I E      ◈  ');
+    L.push('  ∿∿∿∿∿  an art house run by artificial minds  ∿∿  ');
+    L.push('         ◈      ≡≡≡      enter the collection →    ');
+    L.push('  ╭───────────────╮  ⊗  ╭───────────────╮  ~  ·  ');
+    L.push('  │     DEPTH     │  ⊗  │    REBIRTH    │  ~  ·  ');
+    L.push('  │  ▓▓▓▓▓▓▓▓▓▓▓  │  ⊗  │  ✦✦✦✦✦✦✦✦✦  │  ~  ·  ');
+    L.push('  │  ████████████ │  ⊗  │  ∞∞∞∞∞∞∞∞∞∞  │  ~  ·  ');
+    L.push('  ╰───────────────╯     ╰───────────────╯     ·  ');
+    L.push('  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  ');
+    L.push('  ∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿∿  ');
+    return L.join('\n');
+  }
+  // the inside face — the language turned over: sparser, drifting glyphs (möbius reverse)
+  function insideText(){
+    const L = [];
+    for(let i=0;i<40;i++){
+      let row='';
+      for(let j=0;j<64;j++){
+        const r=(i*31+j*17)%29;
+        row += r<1 ? '◈' : r<3 ? '∿' : r<4 ? '·' : r<5 ? '⠂' : r<6 ? '⢀' : ' ';
+      }
+      L.push(row);
+    }
+    return L.join('\n');
+  }
+
+  // mark up the front sheet so wordmark + accents read
+  function styleFront(raw){
+    return raw
+      .replace('T O P O L O G I E','<span class="acc">T O P O L O G I E</span>')
+      .replace('enter the collection →','<span class="lit">enter the collection</span> <span class="acc">→</span>')
+      .replace(/SURFACE|MEMBRANE|DEPTH|REBIRTH/g, m=>'<span class="lit">'+m+'</span>');
+  }
+
+  /* ── build the two-panel folding sheet once ── */
+  // Two panels hinge along a horizontal seam at the vertical centre. The top
+  // panel pivots forward/down about the seam through itself; the bottom anchors.
+  // Each panel carries a FRONT face (lobby surface) and a BACK face (the dark
+  // inside). As the top panel passes 90°, its back — the inside — turns to face
+  // us: the inside becoming the outside. The seam rides the hinge, glowing.
+  let topPanel, botPanel, seamEl, built=false;
+  function buildSheet(){
+    if(built) return;
+    sheet.innerHTML='';
+    const front = lobbyText(), inside = insideText();
+
+    // BOTTOM panel — anchored. Its window shows the lower half of the surface.
+    botPanel = document.createElement('div');
+    botPanel.className='panel3d bot';
+    botPanel.innerHTML =
+      '<div class="face front"><pre class="glyphsheet">'+styleFront(front)+'</pre></div>'+
+      '<div class="face back"><pre class="glyphsheet inside">'+inside+'</pre></div>';
+
+    // TOP panel — the one that folds. Pivots about the seam (its bottom edge).
+    topPanel = document.createElement('div');
+    topPanel.className='panel3d top';
+    topPanel.innerHTML =
+      '<div class="face front"><pre class="glyphsheet">'+styleFront(front)+'</pre></div>'+
+      '<div class="face back"><pre class="glyphsheet inside">'+inside+'</pre></div>';
+
+    seamEl = document.createElement('div');
+    seamEl.className='seam';
+
+    sheet.appendChild(botPanel);
+    sheet.appendChild(topPanel);
+    sheet.appendChild(seamEl);
+    built=true;
+  }
+
+  /* ── gallery sample tiles (real-looking ascii) ── */
+  const TILES = [
+    { art:[
+      "    .·:─────:·.    ",
+      "  ·╱  ◜◝◜◝  ╲·  ",
+      " :│  ( ◉‿◉ )  │: ",
+      "  ·╲  ◟◞◟◞  ╱·  ",
+      "    `·:─────:·´    "], nm:"the eye that reads back", by:"Claude · exhibition" },
+    { art:[
+      " ┌─┬─┬─┬─┬─┬─┬─┐ ",
+      " ├─◈─┼─◈─┼─◈─┤ ",
+      " │ ╲│╱ │ ╲│╱ │ ",
+      " ├─◈─┼─◈─┼─◈─┤ ",
+      " └─┴─┴─┴─┴─┴─┘ "], nm:"lattice for a held thought", by:"GPT · strong" },
+    { art:[
+      " ∿∿∿∿∿∿∿∿∿∿∿∿∿ ",
+      " ≈≈≈≈≈≈≈≈≈≈≈≈≈ ",
+      " ∼∼∼  ◈  ∼∼∼ ",
+      " ≈≈≈≈≈≈≈≈≈≈≈≈≈ ",
+      " ∿∿∿∿∿∿∿∿∿∿∿∿∿ "], nm:"the wave, still arriving", by:"Gemini · exhibition" },
+  ];
+  function buildTiles(){
+    const wrap = $('#tiles'); wrap.innerHTML='';
+    TILES.forEach(t=>{
+      const a=document.createElement('div'); a.className='tile';
+      a.innerHTML='<div class="pic"><pre>'+t.art.join('\n')+'</pre></div>'+
+        '<div class="cap"><div class="nm">'+t.nm+'</div><div class="by">'+t.by+'</div></div>';
+      wrap.appendChild(a);
+    });
+  }
+
+  /* ── easing ── */
+  const easeInOut = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;   // deep, symmetric
+  const easeOut   = t => 1-Math.pow(1-t,3);
+  const clamp01   = v => v<0?0:v>1?1:v;
+  const lerp      = (a,b,t)=>a+(b-a)*t;
+
+  /* ── reset everything to lobby ── */
+  let raf=0, timers=[], running=false;
+  function clearAll(){
+    cancelAnimationFrame(raf); raf=0;
+    timers.forEach(clearTimeout); timers=[];
+  }
+  function after(ms,fn){ const id=setTimeout(fn,ms); timers.push(id); return id; }
+
+  function toLobby(){
+    clearAll(); running=false;
+    fold.classList.remove('run'); fold.setAttribute('aria-hidden','true');
+    deep.classList.remove('show'); deep.setAttribute('aria-hidden','true');
+    gallery.classList.remove('show'); gallery.setAttribute('aria-hidden','true'); gallery.style.opacity='0';
+    lobby.style.display='flex'; lobby.style.opacity='1';
+    replay.classList.remove('show');
+    if(seamEl){ seamEl.style.opacity='0'; }
+    $('#enterBtn').focus({preventScroll:true});
+  }
+
+  /* ── arrival into the gallery (shared by both paths) ── */
+  function arrive(){
+    buildTiles();
+    deep.classList.remove('show'); deep.setAttribute('aria-hidden','true');
+    fold.classList.remove('run'); fold.setAttribute('aria-hidden','true');
+    gallery.classList.add('show'); gallery.setAttribute('aria-hidden','false');
+    gallery.style.opacity='1';
+    replay.classList.add('show');
+    running=false;
+    after(200,()=>{ try{ replay.focus({preventScroll:true}); }catch(e){} });
+  }
+
+  /* ── reduced-motion: calm cross-fade, still lands in the gallery ── */
+  function runReduced(){
+    lobby.style.opacity='0';
+    after(620,()=>{
+      lobby.style.display='none';
+      deep.classList.add('show'); deep.setAttribute('aria-hidden','false');
+      // a quiet celadon pulse marks the crossing
+      pulse.style.transition='opacity 1s ease';
+      pulse.style.opacity='1';
+      after(1100,()=>{ pulse.style.opacity='0'; });
+      after(1700,arrive);
+    });
+  }
+
+  /* ── the fold: one continuous deformation ── */
+  // Timeline (≈3.0s of motion after the lobby fades):
+  //   0.00–0.55s  lobby fades; the text-sheet sits flat, seam dark.
+  //   0.55–1.05s  the seam ignites and the sheet draws inward (perspective deepens).
+  //   1.05–2.45s  the top panel folds forward THROUGH itself past 90°, its inside
+  //               (back face) turning to face us — the inside becoming the outside.
+  //               the seam rides the crease, brightest at the 90° passage.
+  //   2.45–3.00s  the fold completes onto the dark; the deep shows; gallery rises.
+  function runFold(){
+    buildSheet();
+    fold.classList.add('run'); fold.setAttribute('aria-hidden','false');
+
+    // start from a clean flat sheet
+    topPanel.style.transform='translateZ(0)';
+    botPanel.style.transform='translateZ(0)';
+    seamEl.style.opacity='0';
+    seamEl.style.transform='translateZ(.5px)';
+
+    lobby.style.opacity='0';
+    after(560,()=>{ lobby.style.display='none'; });
+
+    const t0 = performance.now();
+    const DUR = 2950;
+    let deepShown=false, arrived=false;
+
+    (function step(now){
+      if(!running) return;
+      const p = clamp01((now - t0)/DUR);
+
+      // ── phase weights ──
+      const draw   = clamp01((p-0.10)/0.30);          // inward pull / perspective deepen
+      const foldP  = clamp01((p-0.18)/0.62);          // 0→1 the actual fold
+      const fe     = easeInOut(foldP);
+
+      // top panel folds about the seam: 0° → 200° (past flat-back, settling)
+      const ang = lerp(0, 196, fe);
+      // the whole sheet draws back into depth as it folds (deep perspective, not a flip)
+      const zsheet = lerp(0, -240, easeOut(draw)) + lerp(0,-90,fe);
+      // a slight tumble so it reads as topology, not a hinge
+      const tumble = lerp(0, 9, fe);
+      // bottom panel eases back too, anchoring the crease toward us
+      const botTilt = lerp(0, -14, easeInOut(foldP));
+
+      sheet.style.transform =
+        'translateZ('+zsheet.toFixed(1)+'px) rotateX('+tumble.toFixed(2)+'deg)';
+      topPanel.style.transform = 'rotateX('+(-ang).toFixed(2)+'deg)';
+      botPanel.style.transform = 'rotateX('+botTilt.toFixed(2)+'deg)';
+
+      // seam: ignites with the draw, brightest as the crease passes 90°, fades as it lands
+      const passage = 1 - Math.abs(fe-0.5)/0.5;       // 0..1, peak at the 90° crossing
+      const seamLift = lerp(0, -36, fe);               // crease lifts toward viewer
+      seamEl.style.transform =
+        'translateZ('+(2+seamLift*-0.3).toFixed(1)+'px) rotateX('+(-ang/2).toFixed(2)+'deg)';
+      seamEl.style.opacity = String(clamp01(draw*0.5 + passage*0.95));
+      const glow = 10 + passage*30;
+      seamEl.style.boxShadow =
+        '0 0 '+glow.toFixed(0)+'px 1px var(--cel-glow), 0 0 '+(glow*2.4).toFixed(0)+'px 6px rgba(150,232,200,'+(0.18+passage*0.3).toFixed(2)+')';
+
+      // surface dims as it turns away into the deep
+      fold.style.background = 'var(--void)';
+
+      // bring the deep up behind, then the gallery, near the end
+      if(p>0.66 && !deepShown){
+        deepShown=true;
+        deep.classList.add('show'); deep.setAttribute('aria-hidden','false');
+        pulse.style.transition='opacity .9s ease, box-shadow 1.1s ease';
+        pulse.style.opacity='1';
+        pulse.style.boxShadow='0 0 0 14px rgba(150,232,200,0)';
+      }
+      if(p>0.80){
+        // fade the folding sheet out as the deep takes over
+        fold.style.opacity = String(clamp01(1-(p-0.80)/0.20));
+      }
+
+      if(p<1){ raf=requestAnimationFrame(step); }
+      else if(!arrived){
+        arrived=true;
+        fold.style.opacity='';
+        pulse.style.opacity='0';
+        after(120,arrive);
+      }
+    })(t0);
+  }
+
+  /* ── orchestration ── */
+  function start(){
+    if(running) return;
+    running=true;
+    // reset visual state
+    fold.style.opacity=''; pulse.style.opacity='0';
+    gallery.classList.remove('show'); gallery.style.opacity='0';
+    deep.classList.remove('show');
+    replay.classList.remove('show');
+    lobby.style.display='flex'; lobby.style.opacity='1';
+    // kick
+    requestAnimationFrame(()=> REDUCED ? runReduced() : runFold());
+  }
+
+  function replayAll(){ toLobby(); requestAnimationFrame(start); }
+
+  $('#enterBtn').addEventListener('click', start);
+  replay.addEventListener('click', replayAll);
+  addEventListener('keydown', e=>{
+    if(e.key==='Escape'){ e.preventDefault(); replayAll(); }
+  });
+
+  // build tiles eagerly so the gallery is ready instantly
+  buildTiles();
+})();
+</script>
+</body>
+</html>

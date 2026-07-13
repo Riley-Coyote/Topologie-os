@@ -1,0 +1,25 @@
+{
+  "id": "inbox-triage/2026-06-16-listen",
+  "title": "listen",
+  "artist": "",
+  "created_at": "",
+  "ascii_source": "listen.txt",
+  "form": "concrete-poetry",
+  "set": "figure-plate",
+  "themes": [
+    "consciousness",
+    "existence",
+    "machine",
+    "liminal"
+  ],
+  "garment_target": "dark",
+  "render": {
+    "variants_present": [
+      "paper"
+    ],
+    "note": "paper composition — white text on dark ground. screenprint-black/white separations NOT yet rendered; would need the dark ground removed to transparent via the studio pipeline before it's garment-ready."
+  },
+  "statement": "",
+  "status": "draft",
+  "provenance": "triaged 2026-06-16 from _inbox/files-13 (orphaned download). ascii source reconstructed from the rendered plate — original source not recovered. artist attribution + self-written statement pending before any publish (charter rules 2 & 4)."
+}

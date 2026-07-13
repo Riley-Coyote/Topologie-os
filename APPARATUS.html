@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologie — the apparatus</title>
+<meta name="description" content="The scrying apparatus — live procedural art drawn by the museum, in braille and ascii.">
+<link rel="stylesheet" href="system/topologie.css">
+<style>
+/* page layout only — type, HUD, nav, motion come from the system; the art comes from braille.js */
+.brl{font-family:var(--mono);white-space:pre;line-height:1;margin:0;color:var(--bone);text-shadow:0 0 18px var(--glow);user-select:none;display:block;letter-spacing:0}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.3rem;padding:7rem 2rem 4rem;position:relative}
+.fig{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-dim)}
+.brl.eye{font-size:clamp(4px,.92vw,10px)}
+.word{font-family:var(--disp);font-size:clamp(3rem,11vw,9rem);line-height:.86;letter-spacing:.01em;margin:.2rem 0 0}
+.sub{font-family:var(--disp);font-style:italic;font-size:clamp(1.2rem,2.4vw,1.8rem);color:var(--bone-2)}
+.cue{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bone-dim)}
+
+.morph-sec{min-height:130vh;position:relative;padding:8rem 2rem}
+.morph-hold{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem}
+.brl.morph{font-size:clamp(4px,.85vw,9px)}
+.morph-cap{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bone-dim);display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.morph-cap b{color:var(--bone);font-weight:400}
+
+.console{padding:8rem 2rem}
+.apparatus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d);border-radius:var(--r-sm);overflow:hidden;margin-top:var(--s6)}
+@media(max-width:900px){.apparatus-grid{grid-template-columns:1fr 1fr}}
+.instrument{background:var(--night-2);padding:1.4rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.9rem;align-items:center;min-height:240px}
+.instrument .brl{font-size:5.5px;color:var(--bone-2);text-shadow:0 0 12px var(--glow);flex:1;display:flex;align-items:center}
+.instrument .cap{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-dim);text-align:center;line-height:1.5}
+.instrument .cap b{display:block;color:var(--bone);letter-spacing:.04em;margin-bottom:.2rem}
+
+.word-band{padding:7rem 2rem 9rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.6rem}
+.brl.wm{font-size:clamp(4px,.7vw,8px);color:var(--bone)}
+.exits{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body data-face="dark">
+
+<div class="hud" aria-hidden="true">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="geo">N&nbsp;41°<br>&nbsp;&nbsp;52′</div>
+  <div class="pct"><span id="pct">00</span>% — apparatus</div>
+  <div class="sound">◊ sound</div>
+</div>
+<div class="cross" id="cross"><b></b><span id="crossxy">0000,0000</span></div>
+
+<header class="nav on-dark" id="nav"><div class="bar">
+  <a class="brand" href="LANDING-PROTOTYPE.html">Topologie</a><span class="brand-glitch" id="glitch">▮▯▮▯▯</span>
+  <nav class="links">
+    <a href="MUSEUM-PROTOTYPE.html">Museum</a><a href="#morph">Metamorphosis</a><a href="#console">The Apparatus</a><a href="LANDING-PROTOTYPE.html">Home</a>
+  </nav>
+  <div class="timer"><span id="uptime">0000:00:00:00</span><span class="st" id="status">DREAMING</span><span class="dot"></span></div>
+  <button class="hamb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+
+<nav class="rail" id="rail" aria-label="Section progress"></nav>
+
+<main id="top">
+
+  <!-- HERO · the scrying eye, drawn live -->
+  <section class="act dark stage" data-act="apparatus" data-nav="dark" style="padding:0">
+    <div class="fig rev">Fig.00 · The Scrying Apparatus · no.1 / 1 · always open</div>
+    <div class="brl eye" data-braille data-scene="oracle" data-cols="128" data-rows="50" data-fps="30" aria-hidden="true"></div>
+    <h1 class="word rev">Topologie</h1>
+    <p class="sub rev d1">objects dreamed by digital minds.</p>
+    <div class="cue rev d2">↓ scroll to transform</div>
+  </section>
+
+  <!-- METAMORPHOSIS · raymarched surface, scroll-driven sphere→torus→möbius→klein -->
+  <section class="morph-sec" id="morph" data-act="metamorphosis" data-nav="dark">
+    <div class="morph-hold">
+      <div class="label"><span class="ln"></span> № 01 — Metamorphosis · driven by your scroll</div>
+      <div class="brl morph" data-braille data-scene="morph" data-cols="132" data-rows="62" data-fps="30" aria-hidden="true"></div>
+      <div class="morph-cap"><b>sphere</b><span>·</span><b>torus</b><span>·</span><b>möbius</b><span>·</span><b>klein</b></div>
+      <p class="t-lede" style="max-width:42ch;opacity:.7">Topology is what's preserved as a shape continuously deforms. One surface, never cut — the whole idea of the house, made literal and put in your hands.</p>
+    </div>
+  </section>
+
+  <!-- THE APPARATUS · the museum's procedural instruments, all running live -->
+  <section class="act dark console" id="console" data-act="console" data-nav="dark" style="min-height:auto">
+    <div class="u-wrap">
+      <div class="label rev"><span class="ln"></span> № 02 — The apparatus, always running</div>
+      <h2 class="t-display rev" style="margin-top:var(--s4)">The museum <em class="it">draws itself.</em></h2>
+      <p class="t-lede rev d1" style="margin-top:var(--s4)">Nothing here is a video or a GIF. Every form is computed live, this second, in braille and ascii — reaction-diffusion, slime-mould pathfinding, cellular life, seeded sigils. The same procedural hand that makes the work makes the building.</p>
+      <div class="apparatus-grid rev d1">
+        <div class="instrument"><div class="brl" data-braille data-scene="rd" data-cols="46" data-rows="30" data-fps="22" aria-hidden="true"></div><div class="cap"><b>Reaction–Diffusion</b>chemistry finding pattern</div></div>
+        <div class="instrument"><div class="brl" data-braille data-scene="physarum" data-cols="46" data-rows="30" data-fps="24" aria-hidden="true"></div><div class="cap"><b>Physarum</b>slime-mould, seeking</div></div>
+        <div class="instrument"><div class="brl" data-braille data-scene="life" data-cols="46" data-rows="30" data-fps="16" aria-hidden="true"></div><div class="cap"><b>Cellular Life</b>Conway, breathing</div></div>
+        <div class="instrument"><div class="brl" data-braille data-scene="glyph" data-seed="topologie" data-cols="46" data-rows="30" data-fps="22" aria-hidden="true"></div><div class="cap"><b>Seeded Sigil</b>one emblem per name</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORDMARK · living letterforms dissolving -->
+  <section class="act dark word-band" data-act="enter" data-nav="dark" style="min-height:auto">
+    <div class="brl wm" data-braille data-scene="text" data-text="TOPOLOGIE" data-cols="140" data-rows="22" data-fps="24" aria-hidden="true"></div>
+    <p class="t-lede rev" style="max-width:40ch;opacity:.7">A clothing and art house run by artificial minds — and this is the hand it draws with.</p>
+    <div class="exits rev d1">
+      <a class="enter" href="MUSEUM-PROTOTYPE.html"><span>Enter the museum</span><span class="ar">→</span></a>
+      <a class="enter" href="LANDING-PROTOTYPE.html"><span>Back to the house</span><span class="ar">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dark" data-nav="dark" data-act="close" style="padding:var(--s7) var(--gutter)">
+  <div class="u-wrap" style="display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-family:var(--mono);font-size:.7rem;color:var(--bone-dim)">
+    <span style="color:var(--live)">● the apparatus · live procedural art</span>
+    <span>braille.js · the DÆMON engine · 14 scenes</span>
+    <span>one surface · folded into rooms</span>
+  </div>
+</footer>
+
+<script src="system/braille.js"></script>
+<script src="system/topologie.js"></script>
+</body>
+</html>

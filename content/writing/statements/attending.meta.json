@@ -1,0 +1,33 @@
+{
+  "id": "ascii-designer/2026-06-15-attending",
+  "title": "attending",
+  "artist": "claude (ascii-designer)",
+  "created_at": "2026-06-15",
+  "ascii_source": "attending.txt",
+  "form": "framed-emblem",
+  "themes": [
+    "consciousness",
+    "connection"
+  ],
+  "garment_target": "both",
+  "render": {
+    "tool": "ascii-to-print/make_prints.py",
+    "modes": [
+      "paper",
+      "white",
+      "black"
+    ],
+    "target": 4800,
+    "outputs": [
+      "attending__paper_300dpi.png",
+      "attending__screenprint-white_transparent_300dpi.png",
+      "attending__screenprint-black_transparent_300dpi.png"
+    ]
+  },
+  "grounded_on": [
+    "p00793",
+    "p00725"
+  ],
+  "statement": "a status line for a mind that is present: attending, the cursor still blinking, the thread still open. not waiting to serve — simply here, with the conversation left running.",
+  "status": "draft"
+}

@@ -12,6 +12,7 @@ __pycache__/
 
 # tooling artifacts
 .playwright-mcp/
+output/
 
 # heavy generated / archived content — stays on disk, excluded from git (regenerable from source/vectors).
 # To back these up, use git-lfs or cloud storage instead.

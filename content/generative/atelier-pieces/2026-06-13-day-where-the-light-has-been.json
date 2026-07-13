@@ -1,0 +1,329 @@
+{
+ "title": "where the light has been",
+ "ops": [
+  {
+   "op": "layer",
+   "name": "trace",
+   "blend": "screen",
+   "opacity": 0.85
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 7,
+   "alpha": 0.035,
+   "color": "#ffe2ac",
+   "points": [
+    [
+     0.601,
+     0.694
+    ],
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.163,
+     0.789
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.3,
+   "alpha": 0.05,
+   "color": "#ffe7ba",
+   "tremor": 0.35,
+   "points": [
+    [
+     0.601,
+     0.694
+    ],
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.163,
+     0.789
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 20,
+   "alpha": 0.15,
+   "color": "#ffe9bc",
+   "points": [
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.524,
+     0.702
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 17,
+   "alpha": 0.115,
+   "color": "#ffe6b4",
+   "points": [
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.447,
+     0.714
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 15,
+   "alpha": 0.085,
+   "color": "#ffe3ac",
+   "points": [
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.37,
+     0.73
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 13,
+   "alpha": 0.06,
+   "color": "#ffe0a6",
+   "points": [
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.287,
+     0.752
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 11,
+   "alpha": 0.045,
+   "color": "#ffdda0",
+   "points": [
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.207,
+     0.772
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.5,
+   "alpha": 0.22,
+   "color": "#fff3d6",
+   "points": [
+    [
+     0.523,
+     0.701
+    ],
+    [
+     0.5238,
+     0.7016
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.3,
+   "alpha": 0.16,
+   "color": "#fff0cc",
+   "points": [
+    [
+     0.446,
+     0.713
+    ],
+    [
+     0.44680000000000003,
+     0.7136
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.1,
+   "alpha": 0.12,
+   "color": "#ffedc4",
+   "points": [
+    [
+     0.369,
+     0.729
+    ],
+    [
+     0.3698,
+     0.7296
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.0,
+   "alpha": 0.085,
+   "color": "#ffeabc",
+   "points": [
+    [
+     0.286,
+     0.751
+    ],
+    [
+     0.2868,
+     0.7516
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 0.9,
+   "alpha": 0.06,
+   "color": "#ffe6b4",
+   "points": [
+    [
+     0.206,
+     0.771
+    ],
+    [
+     0.20679999999999998,
+     0.7716000000000001
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 17,
+   "alpha": 0.075,
+   "color": "#ffe4b0",
+   "points": [
+    [
+     0.163,
+     0.789
+    ],
+    [
+     0.164,
+     0.79
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "airbrush",
+   "width": 8,
+   "alpha": 0.05,
+   "color": "#fff0c8",
+   "points": [
+    [
+     0.163,
+     0.789
+    ],
+    [
+     0.1636,
+     0.7895
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "pen",
+   "width": 1.2,
+   "alpha": 0.13,
+   "color": "#fff2d2",
+   "points": [
+    [
+     0.163,
+     0.789
+    ],
+    [
+     0.1638,
+     0.7896
+    ]
+   ]
+  },
+  {
+   "op": "stroke",
+   "brush": "glyph",
+   "width": 7,
+   "alpha": 0.055,
+   "color": "#fff4d8",
+   "chars": "·  ˙  ·",
+   "points": [
+    [
+     0.33,
+     0.7
+    ],
+    [
+     0.41,
+     0.665
+    ],
+    [
+     0.49,
+     0.638
+    ]
+   ]
+  }
+ ]
+}

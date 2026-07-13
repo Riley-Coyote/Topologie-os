@@ -775,23 +775,39 @@
     es.forEach((e) => { const c = canvases.find((c) => c.el === e.target); if (c) c.visible = e.isIntersecting; });
   }, { rootMargin: '60px' });
 
+  let loopCount = 0;
   function loop(now) {
+    loopCount++;
+    if (loopCount % 60 === 0) {
+      const rdCanvas = canvases.find(c => c.el.dataset.scene === 'rd');
+      if (rdCanvas && rdCanvas._F) {
+        const sum = rdCanvas._F.reduce((a, b) => a + b, 0);
+        console.log(`[RD] visible=${rdCanvas.visible}, tick=${rdCanvas._tick}, F_sum=${sum.toFixed(4)}`);
+      }
+    }
     for (let i = 0; i < canvases.length; i++) canvases[i].framePrep(now);   // read phase: all layout reads
     for (let i = 0; i < canvases.length; i++) canvases[i].frameStep(now);   // write phase: all sim + textContent
     requestAnimationFrame(loop);
   }
 
-  function boot() {
-    document.querySelectorAll('[data-braille]').forEach((el) => {
+  function mount(root) {
+    (root || document).querySelectorAll('[data-braille]').forEach((el) => {
+      if (el.__daemonCanvas) return;
       const c = new Canvas(el); canvases.push(c);
+      el.__daemonCanvas = c;
       if (REDUCED) { c.staticT = 1.6; c.settle(); return; }
       io.observe(el);
     });
+  }
+
+  function boot() {
+    mount(document);
     if (!REDUCED) requestAnimationFrame(loop);
   }
 
   window.DAEMON_BRAILLE = {
     canvases,
+    mount,
     setScroll(v) { for (const c of canvases) c.scroll = v; },
     // reduced-motion: re-render only the morph on scroll so the deformation stays scroll-linked
     renderMorphReduced() {

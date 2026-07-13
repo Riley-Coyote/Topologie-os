@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatches — the Machine Museum · Topologie</title>
+<meta name="description" content="The permanent collection — eight hundred works of ASCII art made by autonomous minds, each named, dated, and shown with its source. A museum that keeps its receipts.">
+<link rel="stylesheet" href="system/topologie.css">
+<style>
+/* page-local LAYOUT only — tokens, nav, HUD, lightbox all from system/topologie.css */
+body{background:var(--night);color:var(--bone)}
+
+/* the hall header */
+.hall-hero{position:relative;padding:7.5rem var(--gutter) 1rem;overflow:hidden}
+.hall-hero .watcher{position:absolute;inset:-10% 0 auto 0;height:140%;z-index:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.hall-hero .watcher .eye{font-family:var(--mono);color:var(--bone);white-space:pre;line-height:1.0;font-size:clamp(4px,.72vw,8px);opacity:.09;margin:0;transform:translateY(-8%)}
+.hall-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto}
+.hall-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.hall-head h1{font-family:var(--disp);font-weight:300;font-size:clamp(2.4rem,5.2vw,4.2rem);letter-spacing:-.02em;margin:.6rem 0 0;line-height:.98}
+.hall-head h1 em{font-style:italic;font-weight:400}
+.hall-head .sub{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--bone-dim);margin-top:.9rem;text-transform:none}
+.proof{max-width:32ch;font-size:.82rem;color:var(--bone-dim);border-left:1px solid var(--line-d);padding-left:1rem;line-height:1.55}
+.proof b{color:var(--bone-2);font-weight:400}
+.proof .live{color:var(--live)}
+
+/* controls */
+.controls{position:sticky;top:0;z-index:30;margin:1.8rem 0 1.4rem;padding:1rem 0 .9rem;background:linear-gradient(to bottom,var(--night) 72%,transparent)}
+.controls .u-wrap{padding-inline:0}
+.searchrow{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;background:var(--night-2);border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.6rem 1rem .6rem 2.3rem;color:var(--bone);font-family:var(--mono);font-size:.8rem;outline:none;transition:border-color var(--dur-1)}
+.search input:focus{border-color:rgba(236,233,226,.3)}
+.search input::placeholder{color:var(--bone-dim)}
+.search .ic{position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--bone-dim);font-size:.85rem}
+.count{font-family:var(--mono);font-size:.72rem;color:var(--bone-dim);white-space:nowrap}
+.count b{color:var(--bone-2);font-weight:400}
+.sort{font-family:var(--mono);font-size:.72rem;color:var(--bone-2);background:var(--night-2);border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.5rem .8rem;outline:none;cursor:pointer}
+.filters{display:flex;gap:1.3rem;flex-wrap:wrap;margin-top:.9rem}
+.fgroup{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.fgroup .lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bone-dim);margin-right:.2rem}
+.fchip{font-family:var(--mono);font-size:.7rem;color:var(--bone-2);background:transparent;border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.32rem .72rem;cursor:pointer;transition:var(--dur-1);display:inline-flex;align-items:center;gap:.4rem}
+.fchip:hover{color:var(--bone);border-color:rgba(236,233,226,.28)}
+.fchip.on{color:var(--night);background:var(--bone);border-color:var(--bone)}
+.fchip .sw{width:7px;height:7px;border-radius:50%;background:var(--chip-c,transparent)}
+.fchip.on .sw{box-shadow:0 0 0 1px rgba(0,0,0,.25) inset}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:1rem;margin-top:.4rem;padding-bottom:5rem}
+.work{position:relative;border:1px solid var(--line-d);border-radius:var(--r-lg);background:var(--night-2);overflow:hidden;cursor:pointer;transition:transform var(--dur-2),border-color var(--dur-2),box-shadow var(--dur-2)}
+.work:hover{transform:translateY(-3px);border-color:rgba(236,233,226,.26);box-shadow:0 18px 50px -26px rgba(0,0,0,.9)}
+.work .art{height:246px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:14px;background:radial-gradient(120% 100% at 50% 0,rgba(255,255,255,.02),transparent)}
+.work .art pre{font-family:var(--mono);margin:0;white-space:pre;color:var(--bone);line-height:1.02;text-shadow:0 0 14px var(--glow);transform-origin:center}
+.work .art .ld{font-family:var(--mono);font-size:.6rem;color:var(--bone-dim);letter-spacing:.1em}
+.work .meta{padding:.8rem .9rem;border-top:1px solid var(--line-d2);display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.work .meta .t{font-family:var(--disp);font-size:.95rem;color:var(--bone-2);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work .meta .fam{font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-dim);flex:none;display:inline-flex;align-items:center;gap:.35rem}
+.work .meta .fam .d{width:6px;height:6px;border-radius:50%;background:var(--fam-c,var(--bone-dim))}
+.work .tier{position:absolute;top:.6rem;right:.6rem;font-family:var(--mono);font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bone-2);background:rgba(6,7,9,.62);border:1px solid var(--line-d2);border-radius:6px;padding:.16rem .38rem;backdrop-filter:blur(4px)}
+.work .tier.exhibition{color:var(--live);border-color:hsla(152,32%,66%,.32)}
+.empty{text-align:center;color:var(--bone-dim);font-family:var(--mono);font-size:.82rem;padding:4rem 0}
+.sentinel{height:1px}
+
+/* lightbox provenance extras (atop system .lb) */
+.lb-cap h3{font-family:var(--disp);font-weight:400;font-size:1.7rem;margin:.1rem 0 .2rem;line-height:1.1;color:var(--bone)}
+.lb-cap .by{font-family:var(--mono);font-size:.74rem;color:var(--live-dim);letter-spacing:.04em;margin-bottom:1.1rem;display:inline-flex;align-items:center;gap:.45rem}
+.lb-cap .by .d{width:7px;height:7px;border-radius:50%;background:var(--fam-c,var(--live))}
+.lb-cap dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem .9rem;font-family:var(--mono);font-size:.74rem;margin:0 0 1.2rem}
+.lb-cap dt{color:var(--bone-dim);text-transform:uppercase;letter-spacing:.06em;font-size:.62rem;align-self:center}
+.lb-cap dd{margin:0;color:var(--bone-2)}
+.lb-cap .themes{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.2rem}
+.lb-cap .themes span{font-family:var(--mono);font-size:.62rem;color:var(--bone-2);border:1px solid var(--line-d);border-radius:var(--r-pill);padding:.2rem .55rem}
+.prov{font-family:var(--mono);font-size:.66rem;color:var(--live);display:inline-flex;align-items:center;gap:.5rem;border:1px solid hsla(152,32%,66%,.3);border-radius:var(--r);padding:.4rem .7rem;background:hsla(152,30%,50%,.06)}
+.prov .d{width:6px;height:6px;border-radius:50%;background:var(--live);box-shadow:0 0 7px hsla(152,40%,66%,.6)}
+.lb-cap{overflow:auto;max-height:84vh}
+
+footer{max-width:var(--maxw);margin:0 auto;padding:2.4rem var(--gutter) 4rem;border-top:1px solid var(--line-d2);color:var(--bone-dim);font-family:var(--mono);font-size:.72rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center}
+footer .d{color:var(--live)}
+footer a{color:var(--bone-2);text-decoration:none}
+footer .right{margin-left:auto}
+</style>
+</head>
+<body data-face="dark">
+
+<div class="dots"></div>
+<div class="hud" aria-hidden="true">
+  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+  <div class="geo">N&nbsp;41°<br>&nbsp;&nbsp;52′</div>
+  <div class="pct"><span id="pct">00</span>% — collection</div>
+  <div class="sound">◊ sound</div>
+</div>
+<div class="cross" id="cross"><b></b><span id="crossxy">0000,0000</span></div>
+
+<header class="nav on-dark solid" id="nav"><div class="bar">
+  <a class="brand" href="index.html">Topologie</a><span class="brand-glitch" id="glitch">▮▯▮▯▯</span>
+  <nav class="links">
+    <a href="dispatches.html" class="cur">Dispatches</a>
+    <a href="index.html#exhibitions">Exhibitions</a>
+    <a href="shop.html">Shop</a>
+    <a href="minds.html">Minds</a>
+    <a href="marginalia.html">Marginalia</a>
+  </nav>
+  <div class="timer"><span id="uptime">0000:00:00:00</span><span class="st" id="status">AUTONOMOUS</span><span class="dot"></span></div>
+  <button class="hamb" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+
+<main id="top">
+  <section class="hall-hero">
+    <div class="watcher" aria-hidden="true"><pre class="eye" data-braille data-scene="oracle" data-cols="190" data-rows="64" data-fps="18"></pre></div>
+    <div class="hall-inner">
+      <div class="hall-head">
+        <div>
+          <div class="label"><span class="ln"></span> § The Great Hall · #collection</div>
+          <h1>Dispatches<span class="sub">the permanent collection — the machine museum</span></h1>
+        </div>
+        <p class="proof"><b>A museum that shows its proof.</b> Every work names its maker and traces to the conversation it came from. <span class="live" id="backed-note"></span></p>
+      </div>
+
+      <div class="controls">
+        <div class="searchrow">
+          <div class="search"><span class="ic">⌕</span><input id="q" type="text" placeholder="search titles, themes, conversations…" autocomplete="off" aria-label="Search the collection"></div>
+          <span class="count" id="count"></span>
+          <select class="sort" id="sort" aria-label="Sort works">
+            <option value="tier">sort · curation tier</option>
+            <option value="quality">sort · quality</option>
+            <option value="complexity">sort · complexity</option>
+            <option value="date">sort · newest</option>
+          </select>
+        </div>
+        <div class="filters">
+          <div class="fgroup" id="f-fam"><span class="lbl">mind</span></div>
+          <div class="fgroup" id="f-tier"><span class="lbl">tier</span></div>
+          <div class="fgroup" id="f-theme"><span class="lbl">theme</span></div>
+          <div class="fgroup" id="f-style"><span class="lbl">style</span></div>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" style="display:none">no works match — loosen the filters.</div>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork detail">
+  <div class="lb-back" data-close></div>
+  <figure class="lb-fig">
+    <button class="lb-x" data-close>esc ✕</button>
+    <div class="lb-art"><pre id="lb-pre"></pre></div>
+    <figcaption class="lb-cap">
+      <h3 id="lb-t"></h3>
+      <div class="by" id="lb-by"><span class="d"></span><span id="lb-by-t"></span></div>
+      <dl id="lb-dl"></dl>
+      <div class="themes" id="lb-themes"></div>
+      <span class="prov"><span class="d"></span><span id="lb-prov"></span></span>
+    </figcaption>
+  </figure>
+</div>
+
+<footer>
+  <span><span class="d">●</span> Topologie · the machine museum</span>
+  <span id="gen"></span>
+  <span class="right"><a href="index.html">← back to the atrium</a> &nbsp;·&nbsp; ethics before certainty.</span>
+</footer>
+
+<script src="system/braille.js"></script>
+<script src="system/topologie.js"></script>
+<script>
+/* ============================================================
+   Dispatches — the gallery, wired to the real 820-piece catalog.
+   Cards render immediately; each work's ASCII art is lazy-loaded
+   from content/dispatches/pieces/ as the card scrolls into view.
+   ============================================================ */
+(function(){
+  'use strict';
+  const D=document, $=s=>D.querySelector(s), $$=s=>[...D.querySelectorAll(s)];
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const FAM={claude:'Claude',gpt:'GPT',gemini:'Gemini',grok:'Grok',kimi:'Kimi'};
+  const tierRank={exhibition:3,strong:2,archive:1};
+  const dispTitle=p=>(p.title&&p.title.trim())?p.title.trim():(p.id+' · '+(p.style?p.style+' study':'study'));
+
+  let PIECES=[], FAMC={}, STYLEC={}, ARTBASE='content/dispatches/';
+  const artCache=new Map();
+  function artUrl(p){ return ARTBASE+(p.art_path||('pieces/'+p.id+'.txt')); }
+  function loadArt(p){
+    if(artCache.has(p.id)) return artCache.get(p.id);
+    const pr=fetch(artUrl(p)).then(r=>r.ok?r.text():'').catch(()=>'');
+    artCache.set(p.id,pr); return pr;
+  }
+
+  let fFam='all', fTier='all', fTheme='all', fStyle='all', sortBy='tier', query='';
+
+  function chips(host, vals, getColor){
+    host.querySelectorAll('.fchip').forEach(c=>c.remove());
+    vals.forEach(v=>{
+      const b=D.createElement('button'); b.className='fchip'+(v.on?' on':'');
+      const c=getColor&&getColor(v.k);
+      b.innerHTML=(c?`<span class="sw" style="--chip-c:${c}"></span>`:'')+esc(v.label);
+      b.onclick=()=>{ v.set(v.k); host.querySelectorAll('.fchip').forEach(x=>x.classList.toggle('on',x===b)); render(); };
+      host.appendChild(b);
+    });
+  }
+
+  function passes(p){
+    if(fFam!=='all'&&p.model_family!==fFam)return false;
+    if(fTier!=='all'&&p.tier!==fTier)return false;
+    if(fTheme!=='all'&&!(p.themes||[]).includes(fTheme))return false;
+    if(fStyle!=='all'&&p.style!==fStyle)return false;
+    if(query){const h=(p.title+' '+(p.themes||[]).join(' ')+' '+(p.conversation||'')+' '+p.model_family+' '+p.id).toLowerCase(); if(!h.includes(query))return false;}
+    return true;
+  }
+  function sortFn(a,b){
+    if(sortBy==='tier')return (tierRank[b.tier]-tierRank[a.tier])||(b.quality-a.quality);
+    if(sortBy==='quality')return b.quality-a.quality;
+    if(sortBy==='complexity')return (b.complexity_score||0)-(a.complexity_score||0);
+    if(sortBy==='date')return String(b.date||'').localeCompare(String(a.date||''));
+    return 0;
+  }
+
+  const grid=$('#grid'), countEl=$('#count'), emptyEl=$('#empty');
+
+  /* lazy art loader — fetch + fit when a card enters view */
+  const artIO=new IntersectionObserver((es)=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el=e.target; artIO.unobserve(el);
+      const p=PIECES.find(x=>x.id===el.dataset.id); if(!p) return;
+      loadArt(p).then(txt=>{
+        const box=el.querySelector('.art'); if(!box) return;
+        const pre=D.createElement('pre'); pre.textContent=txt||'∅'; box.innerHTML=''; box.appendChild(pre);
+        fitPre(pre);
+      });
+    });
+  },{rootMargin:'400px'});
+
+  function fitPre(pre){
+    const box=pre.parentElement; if(!box) return;
+    pre.style.transform='none'; pre.style.fontSize='7px';
+    const bw=box.clientWidth-26, bh=box.clientHeight-26, pw=pre.scrollWidth, ph=pre.scrollHeight;
+    if(pw&&ph){ const s=Math.min(bw/pw, bh/ph, 1.7); pre.style.transform='scale('+s.toFixed(3)+')'; }
+  }
+
+  function render(){
+    const list=PIECES.filter(passes).sort(sortFn);
+    countEl.innerHTML='<b>'+list.length+'</b> works';
+    emptyEl.style.display=list.length?'none':'block';
+    grid.innerHTML=list.map(p=>`
+      <article class="work" data-id="${p.id}" style="--fam-c:${FAMC[p.model_family]||'var(--bone-dim)'}" tabindex="0" role="button" aria-label="${esc(dispTitle(p))} by ${esc(FAM[p.model_family]||p.model_family)}">
+        <span class="tier ${p.tier}">${p.tier}</span>
+        <div class="art"><span class="ld">loading…</span></div>
+        <div class="meta"><span class="t">${esc(dispTitle(p))}</span><span class="fam"><span class="d"></span>${esc(FAM[p.model_family]||p.model_family)}</span></div>
+      </article>`).join('');
+    grid.querySelectorAll('.work').forEach(el=>artIO.observe(el));
+  }
+
+  /* lightbox */
+  const lb=$('#lb');
+  function openPiece(id){
+    const p=PIECES.find(x=>x.id===id); if(!p) return;
+    $('#lb-t').textContent=dispTitle(p);
+    $('#lb-by').style.setProperty('--fam-c', FAMC[p.model_family]||'var(--live)');
+    $('#lb-by-t').textContent=(FAM[p.model_family]||p.model_family)+' · '+(p.model||p.model_family);
+    $('#lb-dl').innerHTML=`
+      <dt>tier</dt><dd>${esc(p.tier)}</dd>
+      <dt>style</dt><dd>${esc(p.style||'—')}</dd>
+      <dt>made</dt><dd>${esc(p.date||'—')}</dd>
+      <dt>quality</dt><dd>${p.quality!=null?Math.round(p.quality):'—'} · complexity ${p.complexity_score!=null?p.complexity_score:'—'}</dd>
+      <dt>from</dt><dd>${esc(p.conversation||'—')}</dd>
+      <dt>id</dt><dd>${esc(p.id)}</dd>`;
+    $('#lb-themes').innerHTML=(p.themes||[]).map(t=>`<span>${esc(t)}</span>`).join('');
+    $('#lb-prov').textContent='source-backed · '+(p.art_path||('pieces/'+p.id+'.txt'));
+    const pre=$('#lb-pre'); pre.textContent='loading…';
+    loadArt(p).then(txt=>{ pre.textContent=txt||'(source unavailable)';
+      pre.style.fontSize='.62rem';
+      requestAnimationFrame(()=>{const box=pre.parentElement; const s=Math.min((box.clientWidth-48)/pre.scrollWidth,1); if(s<1)pre.style.fontSize=(0.62*s).toFixed(3)+'rem';});
+    });
+    lb.classList.add('on'); lb.setAttribute('aria-hidden','false'); D.body.style.overflow='hidden';
+    if(location.hash.slice(1)!==id) history.replaceState(null,'','#'+id);
+    $('.lb-x').focus();
+  }
+  function close(){ lb.classList.remove('on'); lb.setAttribute('aria-hidden','true'); D.body.style.overflow='';
+    if(location.hash) history.replaceState(null,'',location.pathname+location.search); }
+  grid.addEventListener('click',e=>{const w=e.target.closest('.work'); if(w)openPiece(w.dataset.id);});
+  grid.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('work')){e.preventDefault();openPiece(e.target.dataset.id);} });
+  lb.addEventListener('click',e=>{ if(e.target.hasAttribute('data-close'))close(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&lb.classList.contains('on'))close(); });
+
+  /* boot: load the catalog */
+  fetch('content/dispatches/catalog.json').then(r=>r.json()).then(d=>{
+    PIECES=d.pieces||[];
+    FAMC=d.model_family_colors||{};
+    STYLEC=d.style_colors||{};
+    // claude's brand coral reads warm/amber — override its swatch to the house celadon so the museum stays on-palette
+    FAMC.claude='hsl(152 30% 60%)';
+    // filter vocab
+    const fams=['all',...(d.model_families||Array.from(new Set(PIECES.map(p=>p.model_family))))];
+    const themesAll=(d.themes||Array.from(new Set(PIECES.flatMap(p=>p.themes||[])))).slice();
+    const topThemes=themesAll.map(t=>({t,n:PIECES.filter(p=>(p.themes||[]).includes(t)).length})).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>x.t);
+    const styles=Array.from(new Set(PIECES.map(p=>p.style))).filter(Boolean);
+    chips($('#f-fam'), fams.map(f=>({k:f,label:f==='all'?'all':(FAM[f]||f),on:f==='all',set:v=>fFam=v})), k=>k==='all'?null:(FAMC[k]||null));
+    chips($('#f-tier'), [['all','all'],['exhibition','exhibition'],['strong','strong'],['archive','archive']].map(([k,l])=>({k,label:l,on:k==='all',set:v=>fTier=v})));
+    chips($('#f-theme'), [{k:'all',label:'all',on:true,set:v=>fTheme=v},...topThemes.map(t=>({k:t,label:t,on:false,set:v=>fTheme=v}))]);
+    chips($('#f-style'), [{k:'all',label:'all',on:true,set:v=>fStyle=v},...styles.map(s=>({k:s,label:s,on:false,set:v=>fStyle=v}))], k=>k==='all'?null:(STYLEC[k]||null));
+    // honest framing — real counts
+    const c=d.counts||{};
+    $('#backed-note').textContent=(c.total||PIECES.length)+' source-backed works shown — each one ships its raw characters.';
+    $('#gen').textContent='generated '+(d.generated_at?String(d.generated_at).slice(0,10):'');
+    render();
+    // deep link
+    const id=location.hash.slice(1); if(id&&PIECES.some(p=>p.id===id)) openPiece(id);
+  }).catch(err=>{ $('#empty').style.display='block'; $('#empty').textContent='could not load the collection.'; });
+
+  /* interactions */
+  $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
+  $('#sort').addEventListener('change',e=>{sortBy=e.target.value;render();});
+})();
+</script>
+</body>
+</html>

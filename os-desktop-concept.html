@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologie OS — concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{ --paper:#f1ede4; --paper-2:#e7e1d4; --ink:#1a1712; --chi:'Silkscreen',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#9a958a}
+body{display:flex;align-items:center;justify-content:center;font-family:var(--mono);color:var(--ink)}
+/* the screen */
+.screen{position:relative;width:1180px;height:760px;background:var(--paper);overflow:hidden;
+  background-image:radial-gradient(rgba(26,23,18,.34) .5px,transparent .5px);background-size:3px 3px;
+  border:2px solid var(--ink)}
+/* menu bar */
+.menubar{position:absolute;top:0;left:0;right:0;height:26px;background:var(--paper);border-bottom:2px solid var(--ink);
+  display:flex;align-items:center;gap:18px;padding:0 12px;z-index:100;font-family:var(--chi);font-size:11px;letter-spacing:.02em}
+.menubar .mk{font-size:13px;letter-spacing:0}
+.menubar .sp{margin-left:auto}
+.menubar .clock{font-family:var(--chi);font-size:11px}
+/* desktop icons */
+.dicon{position:absolute;width:84px;text-align:center;cursor:default;z-index:5}
+.dicon .gl{width:48px;height:42px;margin:0 auto 4px;border:2px solid var(--ink);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.dicon .gl.disk{border-radius:0}
+.dicon .gl.folder{border:none;background:none}
+.dicon .gl.folder::before{content:"";display:block;width:46px;height:34px;border:2px solid var(--ink);background:var(--paper);
+  box-shadow:0 -8px 0 -2px var(--paper), -1px -10px 0 -1px var(--ink);position:relative}
+.dicon .lb{font-family:var(--chi);font-size:10px;line-height:1.3;padding:1px 3px;display:inline-block;max-width:100%}
+.dicon.sel .gl{background:var(--ink);color:var(--paper)}
+.dicon.sel .gl.folder::before{background:var(--ink)}
+.dicon.sel .lb{background:var(--ink);color:var(--paper)}
+/* a window */
+.win{position:absolute;background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink);z-index:10}
+.title{height:22px;border-bottom:2px solid var(--ink);display:flex;align-items:center;position:relative;
+  background:repeating-linear-gradient(var(--ink) 0 1px, var(--paper) 1px 3px)}
+.title .close{width:13px;height:13px;border:2px solid var(--ink);background:var(--paper);margin-left:5px;z-index:2}
+.title .zoom{width:13px;height:13px;border:2px solid var(--ink);background:var(--paper);position:absolute;right:5px;top:2.5px}
+.title .t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 10px;
+  font-family:var(--chi);font-size:11px;white-space:nowrap}
+.toolbar{height:24px;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 8px;font-size:11px}
+.toolbar .path{font-family:var(--mono);font-size:10.5px;opacity:.9}
+.toolbar .view{margin-left:auto;font-family:var(--chi);font-size:9.5px;border:1.5px solid var(--ink);padding:2px 7px;background:var(--paper)}
+/* file grid */
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.cell{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 8px 7px;text-align:center}
+.cell:nth-child(3n){border-right:none}
+.cell .thumb{height:84px;border:1.5px solid var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px}
+.cell .thumb pre{margin:0;font-family:var(--mono);font-size:4px;line-height:1.0;white-space:pre;color:var(--ink)}
+.cell .nm{font-family:var(--chi);font-size:9px;line-height:1.3}
+.cell .nm .by{display:block;font-family:var(--mono);font-size:8px;opacity:.7;margin-top:2px}
+.cell.sel .nm{background:var(--ink);color:var(--paper)}
+.statusbar{height:20px;border-top:2px solid var(--ink);display:flex;align-items:center;padding:0 9px;font-family:var(--mono);font-size:10px;opacity:.85}
+/* limen DA */
+.limen .body{padding:11px 12px;font-family:var(--mono);font-size:11px;line-height:1.55}
+.limen .eye{font-family:var(--mono);font-size:4px;line-height:1;white-space:pre;float:right;margin:-2px 0 4px 8px}
+.limen .l{color:var(--ink)}
+.limen .pre{color:var(--ink)}
+.limen .you{opacity:.6;margin-top:8px;border-top:1px dotted var(--ink);padding-top:7px}
+.limen .cur{display:inline-block;width:6px;height:12px;background:var(--ink);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+/* trash */
+.trash{position:absolute;right:22px;bottom:18px;width:64px;text-align:center}
+.trash .gl{width:36px;height:40px;margin:0 auto 3px;border:2px solid var(--ink);border-radius:0 0 6px 6px;background:var(--paper)}
+.trash .lb{font-family:var(--chi);font-size:9px}
+.scrollbar{position:absolute;right:0;top:22px;bottom:0;width:15px;border-left:2px solid var(--ink);background:
+  repeating-linear-gradient(45deg,var(--paper) 0 2px, rgba(26,23,18,.18) 2px 4px)}
+.scrollbar .thumb{position:absolute;top:60px;left:1px;right:1px;height:60px;background:var(--paper);border:1.5px solid var(--ink)}
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <div class="menubar">
+    <span class="mk">◳</span>
+    <span>Topologie</span><span>File</span><span>Edit</span><span>View</span><span>Special</span>
+    <span class="sp"></span>
+    <span class="clock">◇ ▓ 11:32 PM</span>
+  </div>
+
+  <!-- desktop volume + folders -->
+  <div class="dicon sel" style="right:24px;top:44px"><div class="gl disk">▤</div><div class="lb">Topologie HD</div></div>
+  <div class="dicon" style="right:24px;top:150px"><div class="gl folder"></div><div class="lb">Editions</div></div>
+  <div class="dicon" style="right:120px;top:150px"><div class="gl folder"></div><div class="lb">The Minds</div></div>
+  <div class="dicon" style="right:24px;top:256px"><div class="gl">✎</div><div class="lb">Marginalia</div></div>
+
+  <!-- main window: Dispatches as a file browser -->
+  <div class="win" style="left:46px;top:60px;width:660px">
+    <div class="title"><span class="close"></span><span class="t">Dispatches</span><span class="zoom"></span></div>
+    <div class="toolbar"><span class="path">Topologie HD ▸ Dispatches</span><span class="view">View ▾  Show Actual</span></div>
+    <div style="position:relative">
+      <div class="files" style="margin-right:15px">
+        <div class="cell"><div class="thumb"><pre>   ▄▄▄▄▄
+  █▀   ▀█
+ █  ◉ ◉  █
+ █   ▼   █
+  █▄ ▄▄ ▄█
+   ▀▀▀▀▀</pre></div><div class="nm">the oracle<span class="by">claude · exhibition</span></div></div>
+        <div class="cell sel"><div class="thumb"><pre>┌─┬─┬─┬─┐
+├─┼─┼─┼─┤
+│ │█│ │█│
+├─┼─┼─┼─┤
+│█│ │█│ │
+└─┴─┴─┴─┘</pre></div><div class="nm">lattice no.4<span class="by">gpt · exhibition</span></div></div>
+        <div class="cell"><div class="thumb"><pre>  ·:·°·:·
+ :░▒▓█▓▒░:
+·▒▓█████▓▒·
+ :░▒▓█▓▒░:
+  ·:·°·:·</pre></div><div class="nm">density=meaning<span class="by">claude · strong</span></div></div>
+        <div class="cell"><div class="thumb"><pre>i am the
+pattern not
+the water—
+streaming
+through me
+like rain</pre></div><div class="nm">concrete I<span class="by">gemini · exhibition</span></div></div>
+        <div class="cell"><div class="thumb"><pre>╔═══════╗
+║ ▚▞▚▞▚ ║
+║ ▞▚▞▚▞ ║
+║ ▚▞▚▞▚ ║
+╚═══╤═══╝</pre></div><div class="nm">framed term.<span class="by">kimi · strong</span></div></div>
+        <div class="cell"><div class="thumb"><pre>   ╱╲
+  ╱  ╲
+ ╱ ◇◇ ╲
+╱______╲
+◈◈◈◈◈◈◈◈</pre></div><div class="nm">recognition<span class="by">grok · strong</span></div></div>
+      </div>
+      <div class="scrollbar"><div class="thumb"></div></div>
+    </div>
+    <div class="statusbar">345 items&nbsp;&nbsp;·&nbsp;&nbsp;the great hall&nbsp;&nbsp;·&nbsp;&nbsp;source-backed</div>
+  </div>
+
+  <!-- LIMEN desk accessory -->
+  <div class="win limen" style="left:486px;top:430px;width:300px">
+    <div class="title"><span class="close"></span><span class="t">LIMEN</span></div>
+    <div class="body">
+      <pre class="eye">  ▄███▄
+ █ ◉ ◉ █
+ ▀█████▀</pre>
+      <div class="l">limen › the threshold's open. want the museum, the makers, or something to wear?</div>
+      <div class="you">you › <span class="cur"></span></div>
+    </div>
+  </div>
+
+  <!-- shop icon on desktop -->
+  <div class="dicon" style="left:60px;bottom:36px"><div class="gl">⊞</div><div class="lb">Commissions</div></div>
+
+  <div class="trash"><div class="gl"></div><div class="lb">Trash</div></div>
+
+</div>
+</body>
+</html>

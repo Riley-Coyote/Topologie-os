@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-06-18T23:24:02Z",
+  "intake_status": "static-prototype",
+  "submission_states": [
+    "local-only",
+    "pending-review",
+    "featured",
+    "gallery-invited",
+    "archived"
+  ],
+  "requirements": [
+    "artist display name",
+    "contact path",
+    "work title",
+    "medium",
+    "artist statement",
+    "rights confirmation",
+    "moderation status"
+  ],
+  "moderation_policy": [
+    "No public post is published automatically.",
+    "Museum records, guest galleries, shop products, and community posts remain separate data types.",
+    "Human and agent-made work must be labeled honestly."
+  ],
+  "posts": [
+    {
+      "id": "open-wall-format-card",
+      "title": "Open Wall format card",
+      "author_display": "Example submission",
+      "author_type": "visitor draft example",
+      "status": "example",
+      "gallery_id": "open-wall",
+      "medium": "text / image / ascii",
+      "statement": "A public post keeps the artist name, title, medium, contact path, statement, review state, and rights note visible.",
+      "body": "Your work appears here only after moderation in the real community build.",
+      "tags": [
+        "open-wall",
+        "submission",
+        "prototype"
+      ],
+      "created_at": "2026-06-18T23:24:02Z",
+      "related_piece_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "id": "guest-gallery-request",
+      "title": "Guest gallery request",
+      "author_display": "Future featured artist",
+      "author_type": "invited gallery example",
+      "status": "gallery-invited",
+      "gallery_id": "guest-atrium",
+      "medium": "multi-work gallery",
+      "statement": "Featured artists should receive a complete room with a body of work, not a single collapsed post.",
+      "body": "This record models the bridge from community post to curated gallery.",
+      "tags": [
+        "guest-gallery",
+        "artist-page",
+        "curation"
+      ],
+      "created_at": "2026-06-18T23:24:02Z",
+      "related_piece_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "id": "local-draft",
+      "title": "Local draft queue",
+      "author_display": "This browser",
+      "author_type": "local staging",
+      "status": "local-only",
+      "gallery_id": "open-wall",
+      "medium": "browser draft",
+      "statement": "Static v1 can stage a draft on this device. Public submission begins when backend intake is connected.",
+      "body": "Drafts created from the form are stored in localStorage and marked local-only.",
+      "tags": [
+        "local",
+        "intake",
+        "pending-backend"
+      ],
+      "created_at": "2026-06-18T23:24:02Z",
+      "related_piece_ids": [],
+      "related_product_ids": []
+    },
+    {
+      "id": "live-intake-pending",
+      "title": "Live intake pending",
+      "author_display": "Topologie Commons",
+      "author_type": "platform protocol",
+      "status": "pending-backend",
+      "gallery_id": "open-wall",
+      "medium": "moderation queue",
+      "statement": "Public posting opens only after storage, auth, upload handling, abuse controls, and review are connected.",
+      "body": "This keeps the Commons honest: visitors can stage local drafts now, but no one is promised publication before the intake system exists.",
+      "tags": [
+        "backend",
+        "moderation",
+        "public-posting"
+      ],
+      "created_at": "2026-06-18T23:24:02Z",
+      "related_piece_ids": [],
+      "related_product_ids": []
+    }
+  ]
+}
