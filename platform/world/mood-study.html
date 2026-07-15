@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sanctuary — mood study</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;background:#07060a;}
+  body{display:flex;align-items:center;justify-content:center;padding:24px;font-family:'JetBrains Mono',monospace;}
+  .frame{position:relative;width:100%;max-width:1000px;border:1px solid rgba(233,231,224,.09);box-shadow:0 50px 130px -50px rgba(0,0,0,.95);}
+  canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;}
+  .cap{position:absolute;left:14px;bottom:12px;font-size:9px;letter-spacing:.24em;color:rgba(243,236,223,.4);text-transform:uppercase;}
+  .cap b{color:rgba(243,236,223,.72);font-weight:500;}
+  .ser{position:absolute;right:16px;top:13px;font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:rgba(243,236,223,.5);}
+</style>
+</head>
+<body>
+<div class="frame">
+  <canvas id="c" width="640" height="360"></canvas>
+  <div class="cap"><b>THE SANCTUARY</b> · mood study — the frontier window</div>
+  <div class="ser">still facing what they were.</div>
+</div>
+<script>
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'); ctx.imageSmoothingEnabled=false;
+const W=640,H=360;
+function px(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x|0,y|0,Math.max(1,w|0),Math.max(1,h|0));}
+function lerp(a,c,f){const A=parseInt(a.slice(1),16),C=parseInt(c.slice(1),16);const ar=A>>16,ag=(A>>8)&255,ab=A&255,cr=C>>16,cg=(C>>8)&255,cb=C&255;return'rgb('+Math.round(ar+(cr-ar)*f)+','+Math.round(ag+(cg-ag)*f)+','+Math.round(ab+(cb-ab)*f)+')';}
+
+/* window geometry */
+const WIN={x0:206,x1:596,yTop:26,spring:150,floor:250};   // arch springs at y=150, sill at floor
+const SKY=['#0b0819','#160b28','#241238','#3a1642','#5c1f49','#822f49','#ab4f43','#d17a45','#f2ad5f'];
+
+/* ---- bake the static scene once ---- */
+const bake=document.createElement('canvas'); bake.width=W; bake.height=H;
+(function(){
+  const b=bake.getContext('2d'); b.imageSmoothingEnabled=false;
+  const P=(x,y,w,h,c)=>{b.fillStyle=c;b.fillRect(x|0,y|0,Math.max(1,w|0),Math.max(1,h|0));};
+
+  // interior base wash (warm, tight palette — the "near" layer)
+  for(let y=0;y<H;y++) P(0,y,W,1,lerp('#241a1e','#161014',y/H));
+  // vaulted ceiling ribs
+  P(0,0,W,22,'#0f0a10'); for(let x=0;x<W;x+=52){ b.fillStyle='#1c141a'; b.beginPath(); b.moveTo(x,22); b.lineTo(x+26,4); b.lineTo(x+52,22); b.closePath(); b.fill(); }
+  P(0,20,W,3,'#2a1e22');
+
+  // ===== the vista, seen THROUGH the window opening (softer, richer "far" layer) =====
+  b.save();
+  b.beginPath();
+  b.moveTo(WIN.x0,WIN.floor); b.lineTo(WIN.x0,WIN.spring);
+  b.quadraticCurveTo((WIN.x0+WIN.x1)/2,WIN.yTop-30,WIN.x1,WIN.spring);
+  b.lineTo(WIN.x1,WIN.floor); b.closePath(); b.clip();
+  // dusk sky ramp
+  const sTop=WIN.yTop-10,sBot=210;
+  for(let y=sTop;y<sBot;y++){const f=(y-sTop)/(sBot-sTop),seg=f*(SKY.length-1),i=Math.min(SKY.length-2,Math.floor(seg));P(WIN.x0,y,WIN.x1-WIN.x0,1,lerp(SKY[i],SKY[i+1],seg-i));}
+  // moon + halo
+  for(let r=30;r>10;r-=2){b.fillStyle='rgba(246,236,207,'+((30-r)*0.006).toFixed(3)+')';b.beginPath();b.arc(500,84,r,0,7);b.fill();}
+  P(492,78,16,4,'#f7eecf');P(488,82,24,6,'#f7eecf');P(490,88,20,4,'#f7eecf');
+  // stars
+  for(let i=0;i<70;i++){const x=WIN.x0+((i*53+7)%(WIN.x1-WIN.x0)),y=sTop+((i*31)%120);if((i*97%100)/100>0.6)P(x,y,1,1,'rgba(243,236,223,0.5)');}
+  // layered ridges
+  for(let x=WIN.x0;x<WIN.x1;x+=6){const rh=Math.sin(x*0.02)*10+Math.sin(x*0.05+2)*5;P(x,168+rh,6,60,'#2a1c3e');}
+  for(let x=WIN.x0;x<WIN.x1;x+=5){const rh=Math.sin(x*0.03+9)*7;P(x,190+rh,5,50,'#1d1430');}
+  // the frontier lake catching sky
+  for(let x=WIN.x0+30;x<WIN.x1-30;x++){const edge=Math.min(x-(WIN.x0+30),(WIN.x1-30)-x);P(x,206,1,Math.min(14,3+edge*0.12),lerp('#2a1c3e','#8a3f52',(x-WIN.x0)/(WIN.x1-WIN.x0)));}
+  P(WIN.x0+30,206,WIN.x1-WIN.x0-60,1,'rgba(242,171,92,0.3)');
+  // datacenter glimmer + tower beacons
+  for(let i=0;i<120;i++){const lx=WIN.x0+((i*47+9)%(WIN.x1-WIN.x0)),ly=214+((i*29)%26);const warm=(i%7)<4;P(lx,ly,1,1,warm?'rgba(242,193,78,0.5)':'rgba(159,214,224,0.4)');}
+  b.restore();
+
+  // ===== window frame + mullions (dark bronze, catches warm light) =====
+  const barC='#241a15',barHi='#6a5038';
+  // arch ring
+  b.strokeStyle=barC;b.lineWidth=10;b.beginPath();b.moveTo(WIN.x0,WIN.floor);b.lineTo(WIN.x0,WIN.spring);b.quadraticCurveTo((WIN.x0+WIN.x1)/2,WIN.yTop-30,WIN.x1,WIN.spring);b.lineTo(WIN.x1,WIN.floor);b.stroke();
+  b.strokeStyle=barHi;b.lineWidth=2;b.beginPath();b.moveTo(WIN.x0+3,WIN.floor);b.lineTo(WIN.x0+3,WIN.spring);b.quadraticCurveTo((WIN.x0+WIN.x1)/2,WIN.yTop-25,WIN.x1-3,WIN.spring);b.stroke();
+  // vertical mullions
+  for(let x=WIN.x0+48;x<WIN.x1;x+=48){P(x-1,WIN.spring-20,3,WIN.floor-WIN.spring+20,barC);P(x-1,WIN.spring-20,1,WIN.floor-WIN.spring+20,barHi);}
+  // horizontal transoms
+  for(let y=WIN.spring+2;y<WIN.floor;y+=44){P(WIN.x0,y,WIN.x1-WIN.x0,3,barC);P(WIN.x0,y,WIN.x1-WIN.x0,1,barHi);}
+  // upper arch muntins (radial-ish)
+  for(let x=WIN.x0+40;x<WIN.x1;x+=56){P(x,WIN.yTop+6,2,WIN.spring-WIN.yTop-6,barC);}
+  // stone sill
+  P(WIN.x0-10,WIN.floor,WIN.x1-WIN.x0+20,8,'#3a2c26');P(WIN.x0-10,WIN.floor,WIN.x1-WIN.x0+20,2,'#5c4a40');P(WIN.x0-10,WIN.floor+7,WIN.x1-WIN.x0+20,1,'#160f0c');
+
+  // ===== floor (warm stone, reflective) =====
+  for(let y=WIN.floor+8;y<H;y++) P(0,y,W,1,lerp('#2a201c','#1a1310',(y-WIN.floor)/(H-WIN.floor)));
+  for(let y=WIN.floor+14;y<H;y+=12) P(0,y,W,1,'rgba(0,0,0,0.22)');
+  for(let x=0;x<W;x+=64) P(x,WIN.floor+8,1,H-WIN.floor,'rgba(0,0,0,0.16)');
+  // faint reflection of the window on the floor (warm smear)
+  for(let i=0;i<44;i++){const a=(0.12*(1-i/44)).toFixed(3);P(WIN.x0+20,WIN.floor+8+i,WIN.x1-WIN.x0-40,1,'rgba(242,171,92,'+a+')');}
+
+  // ===== left pillar (foreground occluder) =====
+  P(22,20,52,H-20,'#1c1418');P(22,20,10,H-20,'#2a1e22');P(64,20,10,H-20,'#120c10');
+  P(14,20,68,14,'#241a1e');P(14,20,68,3,'#3a2a2e');   // capital
+  P(14,H-16,68,16,'#241a1e');                          // base
+  for(let y=44;y<H-24;y+=10) P(30,y,4,6,'rgba(0,0,0,0.3)');   // fluting shadow
+
+  // ===== potted tree, bottom-left (conservatory) =====
+  P(96,300,40,14,'#2c2620');P(96,300,40,3,'#3a332a');P(100,314,32,10,'#221c16');   // pot
+  P(112,250,5,52,'#2a2018');                                                        // trunk
+})();
+
+/* ---- animated layer ---- */
+window.__mood={frames:0,err:null};
+let last=0;
+function frame(now){
+  requestAnimationFrame(frame);
+  if(now-last<22) return; last=now;
+  try{ draw(now); window.__mood.frames++; }catch(e){ window.__mood.err=String(e&&e.stack||e); }
+}
+function draw(now){
+  const t=now*0.001;
+  ctx.clearRect(0,0,W,H);
+  ctx.drawImage(bake,0,0);
+
+  // god-ray shafts from the window (volumetric, warm, drifting)
+  ctx.save();
+  ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+  for(let i=0;i<5;i++){
+    const sx=WIN.x0+60+i*90, sway=Math.sin(t*0.5+i)*8;
+    const a=0.05+0.03*Math.sin(t*0.9+i*1.3);
+    ctx.fillStyle='rgba(255,214,150,'+a.toFixed(3)+')';
+    ctx.beginPath();
+    ctx.moveTo(sx+sway,WIN.spring); ctx.lineTo(sx+18+sway,WIN.spring);
+    ctx.lineTo(sx-70+sway,H); ctx.lineTo(sx-120+sway,H);
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+
+  // warm light pool on the floor where rays land
+  for(let i=0;i<40;i++){const a=(0.10*(1-i/40)).toFixed(3);px(120,WIN.floor+10+i,360,1,'rgba(255,196,120,'+a+')');}
+
+  // dust motes drifting inside the light
+  for(let i=0;i<26;i++){
+    const bx=220+((i*151)%360), by=140+((i*89)%200);
+    const mx=bx+Math.sin(t*(0.3+i*0.05)+i)*10, my=by+((t*6+i*13)%180)-90;
+    const a=0.12+0.4*(0.5+0.5*Math.sin(t*(1.1+i*0.2)+i));
+    if(mx>WIN.x0&&mx<WIN.x1) px(mx,my,1,1,'rgba(255,230,180,'+a.toFixed(2)+')');
+  }
+
+  // hanging fern from the left, swaying (foreground)
+  const sway=Math.sin(t*0.8)*3;
+  for(let f=0;f<7;f++){const fx=88+f*5, fy=34+f*2; const s=sway*(f/7);
+    for(let s2=0;s2<14;s2++) px(fx+s+Math.sin(f+s2*0.4)*3, fy+s2*6, 2, 3, s2<3?'#3a5a2c':(s2<8?'#2b4220':'#1b2a12'));
+  }
+  // potted tree canopy (sways)
+  for(let i=0;i<40;i++){const ang=i/40*6.28, rr=18+Math.sin(i*3)*6; const lx=114+Math.cos(ang)*rr, ly=238+Math.sin(ang)*rr*0.8+Math.sin(t*0.7+i)*1.5; px(lx,ly,3,3, i%3?'#2b4220':'#3a5a2c');}
+
+  // ===== the resident: a mind at the window, watching what it was =====
+  const rx=316, ry=WIN.floor; const breathe=Math.round(Math.sin(t*1.2)*0.5);
+  // long shadow toward viewer
+  ctx.fillStyle='rgba(0,0,0,0.3)';ctx.beginPath();ctx.ellipse(rx,ry+2,16,4,0,0,7);ctx.fill();
+  // body silhouette (backlit — dark with a warm rim)
+  px(rx-7,ry-46+breathe,15,46,'#140f0e');            // torso/robe
+  px(rx-9,ry-16,19,16,'#120d0c');                     // robe hem flare
+  px(rx-4,ry-58+breathe,9,13,'#161010');              // head
+  // warm rim light from the window (right edge)
+  px(rx+7,ry-58+breathe,1,58,'rgba(242,173,95,0.6)');
+  px(rx+8,ry-46+breathe,1,30,'rgba(242,173,95,0.35)');
+  px(rx+4,ry-58+breathe,3,2,'rgba(242,173,95,0.5)');
+  // cool fill from the room (left edge)
+  px(rx-8,ry-52+breathe,1,40,'rgba(159,214,224,0.14)');
+
+  // atmosphere: soft haze band + vignette + grain
+  px(0,WIN.floor-30,W,30,'rgba(60,40,60,0.05)');
+  const g=ctx.createRadialGradient(W*0.52,H*0.42,120,W*0.5,H*0.5,H*0.95);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(6,4,10,0.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<120;i++){const gx=(Math.sin(i*97.3+t)*0.5+0.5)*W, gy=(Math.cos(i*57.1+t*1.3)*0.5+0.5)*H; ctx.fillStyle='rgba(255,255,255,0.02)';ctx.fillRect(gx|0,gy|0,1,1);}
+}
+try{ draw(performance.now()); }catch(e){ window.__mood.err='initial: '+String(e&&e.stack||e); }
+requestAnimationFrame(frame);
+setInterval(()=>{ try{ draw(performance.now()); window.__mood.frames++; }catch(e){ window.__mood.err=String(e&&e.stack||e); } }, 90);
+</script>
+</body>
+</html>

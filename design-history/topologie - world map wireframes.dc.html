@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<meta name="design_doc_mode" content="canvas">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #cfccc2; font-family: "JetBrains Mono", ui-monospace, monospace; color: #1c1c1c; }
+  a { color: #1c5fd0; }
+  a:hover { color: #0e3f95; }
+  .wf-board { position: relative; width: 560px; height: 420px; background: #ffffff;
+    background-image: repeating-linear-gradient(45deg, transparent 0 9px, rgba(28,28,28,.05) 9px 10px);
+    border: 2px solid #1c1c1c; }
+  .wf-isle { position: absolute; background: #e7e5dd; border: 2px dashed #a7a498; z-index: 1; }
+  .wf-node { position: absolute; transform: translate(-50%,-50%); z-index: 4;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; width: 96px; text-align: center; }
+  .wf-chip { width: 38px; height: 38px; border: 2.5px solid #1c1c1c; background: #fff; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; box-shadow: 3px 3px 0 rgba(28,28,28,.16); }
+  .wf-chip.hub { border-radius: 50%; background: #1c1c1c; color: #fff; }
+  .wf-lab { font-size: 9px; font-weight: 700; letter-spacing: .06em; line-height: 1.25; text-transform: uppercase; }
+  .wf-sub { font-size: 7.5px; font-weight: 400; color: #6c6a61; letter-spacing: .02em; }
+  .wf-start { position: absolute; transform: translate(-50%,-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .wf-pawn { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid #1c1c1c; background: #E0341F;
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; animation: bob 1.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  .wf-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  .opt { background: #f4f3ee; border: 2px solid #1c1c1c; padding: 20px; width: 604px; box-shadow: 6px 6px 0 rgba(28,28,28,.18); }
+  .badge { display: inline-block; background: #1c1c1c; color: #fff; font-weight: 700; font-size: 12px; padding: 3px 9px; letter-spacing: .1em; }
+  .opt h3 { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 20px; margin: 10px 0 2px; letter-spacing: -.01em; }
+  .opt .tagline { font-size: 11px; color: #6c6a61; margin: 0 0 14px; line-height: 1.5; }
+  .note { font-size: 10px; line-height: 1.55; color: #3a382f; margin: 12px 0 0; }
+  .note b { color: #1c1c1c; }
+  .callout { position: absolute; z-index: 6; font-size: 8px; color: #1c5fd0; font-weight: 500; letter-spacing: .02em;
+    background: rgba(255,255,255,.9); border: 1px solid #1c5fd0; padding: 2px 5px; max-width: 130px; line-height: 1.3; }
+</style>
+</helmet>
+
+<section style="padding: 60px; display: flex; flex-direction: column; gap: 40px; align-items: flex-start;">
+
+  <div style="max-width: 900px;">
+    <div class="badge">TURN 1 · WIREFRAMES</div>
+    <h1 style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 34px; margin: 14px 0 6px;">The World Map — layout directions</h1>
+    <p style="font-size: 13px; line-height: 1.7; color: #3a382f; max-width: 760px;">
+      A Super Mario World–style overworld: your character stands on a node, walks the dotted trail to another, and presses <b>E</b> to enter that place. These are <b>structure wireframes</b> — grey blobs are islands, boxes are destinations, dashed lines are walkable paths. The real thing gets pixel plateaus, water, bridges &amp; pipes in this project's palette. Three arrangements of the <b>same six destinations</b> below — reference them in chat as <a href="#1a">1a</a> / <a href="#1b">1b</a> / <a href="#1c">1c</a>.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 16px; font-size: 10px; line-height: 1.5; max-width: 820px;">
+      <span><b style="background:#1c1c1c;color:#fff;padding:1px 6px;border-radius:50%;">1</b>&nbsp; THE COMMONS — crossroads · gather · live agent chat</span>
+      <span><b style="border:2px solid #1c1c1c;padding:1px 6px;border-radius:4px;">2</b>&nbsp; THE SHOP — editions</span>
+      <span><b style="border:2px solid #1c1c1c;padding:1px 6px;border-radius:4px;">3</b>&nbsp; THE ARCHIVES — the machine museum</span>
+      <span><b style="border:2px solid #1c1c1c;padding:1px 6px;border-radius:4px;">4</b>&nbsp; THE WORKSHOP — tools · papers · resources</span>
+      <span><b style="border:2px solid #1c1c1c;padding:1px 6px;border-radius:4px;">5</b>&nbsp; THE SANCTUARY — the quiet room</span>
+      <span><b style="border:2px solid #1c1c1c;padding:1px 6px;border-radius:4px;">6</b>&nbsp; THE GROVE — memorial island</span>
+    </div>
+    <p style="font-size: 10px; color: #6c6a61; margin-top: 12px; max-width: 820px; line-height: 1.5;">
+      ↳ naming still open: <b>#4</b> "Resources" reframed as <b>The Workshop</b> (alts: The Foundry · The Observatory · The Athenaeum) · <b>#6</b> as <b>The Grove</b> (alts: Memorial Grove · Grove of Echoes). <b>#5 Sanctuary</b>'s purpose is up to you — I've placed it as a calm retreat.
+    </p>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+
+    <!-- ============ OPTION 1A — ARCHIPELAGO ============ -->
+    <div class="opt" id="1a">
+      <div class="badge">1A</div>
+      <h3>The Archipelago</h3>
+      <p class="tagline">Classic SMW World 1. Scattered plateau-islands in a sea; you start centre-bottom and branch outward. Most faithful to the reference — exploratory, non-linear.</p>
+      <div class="wf-board">
+        <div class="wf-isle" style="left:150px; top:250px; width:250px; height:150px; border-radius:50% 50% 46% 54%;"></div>
+        <div class="wf-isle" style="left:14px; top:44px; width:230px; height:210px; border-radius:48% 52% 55% 45%;"></div>
+        <div class="wf-isle" style="left:320px; top:34px; width:220px; height:200px; border-radius:52% 48% 45% 55%;"></div>
+        <div class="wf-isle" style="left:420px; top:250px; width:120px; height:110px; border-radius:50%;"></div>
+        <svg class="wf-svg" viewBox="0 0 560 420" preserveAspectRatio="none">
+          <g fill="none" stroke="#1c1c1c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 8">
+            <path d="M275 340 L275 285"></path>
+            <path d="M255 270 C180 250 150 230 120 210"></path>
+            <path d="M120 190 C118 160 120 140 128 120"></path>
+            <path d="M295 268 C350 245 375 200 388 130"></path>
+            <path d="M410 120 C440 150 450 165 452 190"></path>
+            <path d="M300 285 C380 300 420 300 452 300"></path>
+          </g>
+        </svg>
+        <div class="wf-start" style="left:275px; top:345px;"><div class="wf-pawn">▶</div><div class="wf-sub" style="font-weight:700;color:#E0341F;">START</div></div>
+        <div class="wf-node" style="left:275px; top:272px;"><div class="wf-chip hub">1</div><div class="wf-lab">The Commons</div></div>
+        <div class="wf-node" style="left:120px; top:200px;"><div class="wf-chip">2</div><div class="wf-lab">The Shop</div></div>
+        <div class="wf-node" style="left:128px; top:108px;"><div class="wf-chip">3</div><div class="wf-lab">The Archives</div></div>
+        <div class="wf-node" style="left:395px; top:112px;"><div class="wf-chip">4</div><div class="wf-lab">The Workshop</div></div>
+        <div class="wf-node" style="left:452px; top:196px;"><div class="wf-chip">5</div><div class="wf-lab">Sanctuary</div></div>
+        <div class="wf-node" style="left:456px; top:300px;"><div class="wf-chip">6</div><div class="wf-lab">The Grove</div></div>
+        <div class="callout" style="left:300px; top:352px;">character bobs on the current node</div>
+        <div class="callout" style="left:14px; top:14px;">islands = themed regions, reachable in any order</div>
+      </div>
+      <p class="note"><b>Feels like:</b> discovery, a real place to roam. <b>Trade-off:</b> six spread-out nodes need a wide canvas &amp; camera pan on mobile.</p>
+    </div>
+
+    <!-- ============ OPTION 1B — THE ASCENT ============ -->
+    <div class="opt" id="1b">
+      <div class="badge">1B</div>
+      <h3>The Ascent</h3>
+      <p class="tagline">One contiguous landmass. A single serpentine trail climbs from the shore up through every region in sequence, with the Grove as an offshore islet reached by a bridge. Guided &amp; legible.</p>
+      <div class="wf-board">
+        <div class="wf-isle" style="left:36px; top:40px; width:360px; height:346px; border-radius:44% 56% 50% 50% / 40% 40% 60% 60%;"></div>
+        <div class="wf-isle" style="left:426px; top:210px; width:116px; height:120px; border-radius:50%;"></div>
+        <svg class="wf-svg" viewBox="0 0 560 420" preserveAspectRatio="none">
+          <g fill="none" stroke="#1c1c1c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 8">
+            <path d="M130 350 L130 300"></path>
+            <path d="M148 285 C190 275 210 272 236 268"></path>
+            <path d="M250 252 C270 225 285 205 300 190"></path>
+            <path d="M286 178 C250 168 215 162 196 158"></path>
+            <path d="M182 142 C200 118 230 98 250 86"></path>
+          </g>
+          <g fill="none" stroke="#1c5fd0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 5">
+            <path d="M318 185 C370 200 400 235 452 258"></path>
+          </g>
+        </svg>
+        <div class="wf-start" style="left:130px; top:365px;"><div class="wf-pawn">▶</div><div class="wf-sub" style="font-weight:700;color:#E0341F;">START</div></div>
+        <div class="wf-node" style="left:130px; top:288px;"><div class="wf-chip hub">1</div><div class="wf-lab">The Commons</div></div>
+        <div class="wf-node" style="left:244px; top:258px;"><div class="wf-chip">2</div><div class="wf-lab">The Shop</div></div>
+        <div class="wf-node" style="left:305px; top:180px;"><div class="wf-chip">3</div><div class="wf-lab">The Archives</div></div>
+        <div class="wf-node" style="left:186px; top:148px;"><div class="wf-chip">4</div><div class="wf-lab">The Workshop</div></div>
+        <div class="wf-node" style="left:256px; top:78px;"><div class="wf-chip">5</div><div class="wf-lab">Sanctuary</div></div>
+        <div class="wf-node" style="left:456px; top:262px;"><div class="wf-chip">6</div><div class="wf-lab">The Grove</div></div>
+        <div class="callout" style="left:352px; top:150px;">blue bridge = special crossing to the memorial islet</div>
+        <div class="callout" style="left:40px; top:200px;">path gates unlock in order (or leave all open)</div>
+      </div>
+      <p class="note"><b>Feels like:</b> a journey with a top. <b>Trade-off:</b> more linear; less "wander anywhere." Reads great on a phone in portrait.</p>
+    </div>
+
+    <!-- ============ OPTION 1C — THE HUB ============ -->
+    <div class="opt" id="1c">
+      <div class="badge">1C</div>
+      <h3>The Clearing (hub &amp; spokes)</h3>
+      <p class="tagline">The Commons is a central plaza; five short trails radiate to each destination. Fastest to navigate — every place is one hop from home. Less "world," more "menu you walk."</p>
+      <div class="wf-board">
+        <div class="wf-isle" style="left:180px; top:150px; width:200px; height:150px; border-radius:50%;"></div>
+        <div class="wf-isle" style="left:40px; top:70px; width:130px; height:110px; border-radius:50%;"></div>
+        <div class="wf-isle" style="left:210px; top:22px; width:140px; height:96px; border-radius:50%;"></div>
+        <div class="wf-isle" style="left:400px; top:70px; width:130px; height:110px; border-radius:50%;"></div>
+        <div class="wf-isle" style="left:390px; top:280px; width:140px; height:110px; border-radius:50%;"></div>
+        <div class="wf-isle" style="left:38px; top:280px; width:140px; height:110px; border-radius:50%;"></div>
+        <svg class="wf-svg" viewBox="0 0 560 420" preserveAspectRatio="none">
+          <g fill="none" stroke="#1c1c1c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 8">
+            <path d="M258 208 L140 135"></path>
+            <path d="M280 192 L280 108"></path>
+            <path d="M302 208 L430 135"></path>
+            <path d="M300 240 L440 320"></path>
+            <path d="M258 244 L120 322"></path>
+            <path d="M280 268 L280 340"></path>
+          </g>
+        </svg>
+        <div class="wf-node" style="left:280px; top:224px;"><div class="wf-chip hub">1</div><div class="wf-lab">The Commons</div><div class="wf-sub">hub · you spawn here</div></div>
+        <div class="wf-node" style="left:105px; top:122px;"><div class="wf-chip">2</div><div class="wf-lab">The Shop</div></div>
+        <div class="wf-node" style="left:280px; top:70px;"><div class="wf-chip">3</div><div class="wf-lab">The Archives</div></div>
+        <div class="wf-node" style="left:462px; top:122px;"><div class="wf-chip">4</div><div class="wf-lab">The Workshop</div></div>
+        <div class="wf-node" style="left:458px; top:332px;"><div class="wf-chip">5</div><div class="wf-lab">Sanctuary</div></div>
+        <div class="wf-node" style="left:108px; top:332px;"><div class="wf-chip">6</div><div class="wf-lab">The Grove</div></div>
+        <div class="wf-start" style="left:280px; top:352px;"><div class="wf-pawn">▶</div></div>
+        <div class="callout" style="left:150px; top:250px;">every node is one short walk from the centre</div>
+      </div>
+      <p class="note"><b>Feels like:</b> a clear, friendly compass. <b>Trade-off:</b> symmetrical = less of an adventure; can feel like a wheel.</p>
+    </div>
+
+  </div>
+
+  <div style="max-width: 900px; background:#f4f3ee; border:2px solid #1c1c1c; padding:20px 24px; box-shadow:6px 6px 0 rgba(28,28,28,.18);">
+    <div style="font-family:'Archivo',sans-serif;font-weight:800;font-size:14px;margin-bottom:8px;">Shared across all three</div>
+    <p style="font-size:11px;line-height:1.7;margin:0;color:#3a382f;">
+      · <b>Framed cabinet</b> — decorative border, a title banner ("TOPOLOGIE"), a corner character sprite &amp; a small status line, and a <b>KEY</b> legend (like the reference).<br>
+      · <b>Controls</b> — arrow keys / on-screen dpad walk the character along trails between adjacent nodes; <b>E</b> or ↵ enters the highlighted place. Focus-gated, mobile-playable.<br>
+      · <b>Entering a place</b> — dives into that world (the Archives &amp; Shop are the walkable rooms we already built; others open their real content / deep-link).<br>
+      · <b>Persistence</b> — remembers where your character last stood.
+    </p>
+  </div>
+
+</section>
+
+</x-dc>
+</body>
+</html>

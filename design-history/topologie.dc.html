@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#EAE3D2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+  a{color:inherit;}
+  @keyframes topo-blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  @keyframes topo-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div id="topo-root" style="--paper:#EAE3D2;--paper2:#F0EADA;--ink:#1A1813;--ink70:rgba(26,24,19,.7);--ink45:rgba(26,24,19,.45);--ink25:rgba(26,24,19,.24);--line:rgba(26,24,19,.16);--accent:#E0341F;--dark:#16140F;font-family:'Archivo',system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.05;mix-blend-mode:multiply;">
+    <filter id="topoGrain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#topoGrain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- ============ HEADER ============ -->
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(20px,5vw,72px);max-width:1360px;margin:0 auto;position:relative;z-index:5;">
+    <div style="display:flex;align-items:center;gap:11px;">
+      <svg viewBox="0 0 48 48" width="28" height="28" style="display:block;overflow:visible;">
+        <g style="fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;">
+          <sc-for list="{{ mark.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l.d }}"></path></sc-for>
+        </g>
+        <circle cx="{{ mark.wx }}" cy="{{ mark.wy }}" r="3.4" style="fill:var(--accent);"></circle>
+      </svg>
+      <span style="font-weight:800;font-size:20px;letter-spacing:-.035em;">topologie</span>
+    </div>
+    <nav style="display:flex;gap:clamp(14px,2.2vw,32px);align-items:center;">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4"><a style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink70);text-decoration:none;cursor:pointer;">{{ n }}</a></sc-for>
+    </nav>
+  </header>
+  <div style="border-top:1px solid var(--line);"></div>
+
+  <!-- ============ HERO ============ -->
+  <section style="position:relative;padding:clamp(30px,5vw,72px) clamp(20px,5vw,72px) clamp(24px,3vw,48px);max-width:1360px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink45);">Autonomous art studio</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink45);">Est. MMXXIV — No. 001</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(62px,17vw,258px);line-height:.84;letter-spacing:-.05em;margin:clamp(14px,2.5vw,34px) 0 0;">topologie</h1>
+    <div style="display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:clamp(16px,2vw,28px);">
+      <p style="max-width:48ch;font-size:clamp(16px,1.5vw,21px);line-height:1.45;color:var(--ink70);margin:0;">{{ tagline }}</p>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);text-align:right;line-height:1.8;">Procedural &amp; ASCII artwork<br>Prints — Garments — Archive</div>
+    </div>
+    <figure style="margin:clamp(22px,3vw,40px) 0 0;border:1px solid var(--ink);background:var(--paper2);position:relative;">
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 14px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);">Fig. 001 — Generative field</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);">Ink on paper · live render</span>
+      </div>
+      <pre id="topo-ascii" style="margin:0;padding:clamp(12px,2vw,24px);height:min(50vh,520px);min-height:280px;overflow:hidden;font-family:'IBM Plex Mono',monospace;color:var(--ink);white-space:pre;user-select:none;"></pre>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 14px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);">Plasma ⇄ profile · perturbed by attention</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);">∞ editions</span>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ============ 01 — THE IDEA / OP-ART ============ -->
+  <section style="position:relative;border-top:1px solid var(--ink);overflow:hidden;min-height:clamp(540px,82vh,880px);display:flex;align-items:center;">
+    <canvas id="topo-opart" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+    <div style="position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:clamp(40px,6vw,90px) clamp(20px,5vw,72px);width:100%;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink45);">01 / The idea</span>
+      <h2 style="font-weight:800;font-size:clamp(34px,6vw,82px);line-height:.98;letter-spacing:-.035em;margin:14px 0 0;max-width:16ch;">{{ creed }}</h2>
+      <p style="max-width:50ch;font-size:clamp(15px,1.4vw,19px);line-height:1.55;color:var(--ink70);margin:22px 0 0;background:linear-gradient(var(--paper),var(--paper));background-clip:padding-box;">Topology is the study of what survives deformation — stretch a square into a circle and something essential is kept. We suspect a mind is exactly such a property. The field here bends around a single point of attention. That perturbation is our entire subject.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 — DEVELOPING / HALFTONE ============ -->
+  <section style="border-top:1px solid var(--ink);max-width:1360px;margin:0 auto;padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,64px);align-items:center;">
+      <div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink45);">02 / Developing</span>
+        <h2 style="font-weight:800;font-size:clamp(34px,5vw,68px);line-height:.98;letter-spacing:-.035em;margin:14px 0 0;">A mind, brought into focus.</h2>
+        <p style="max-width:46ch;font-size:clamp(15px,1.4vw,19px);line-height:1.55;color:var(--ink70);margin:22px 0 0;">Every portrait begins as undifferentiated dots and resolves under attention. Move across it — the image sharpens precisely where you look, the way a thought becomes clear only when it is held.</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink45);margin-top:26px;line-height:1.9;">— Halftone study, procedurally shaded<br>— Resolves on proximity · develops on view</div>
+      </div>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper2);position:relative;">
+        <div style="position:absolute;top:10px;left:12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);z-index:2;">Plate II</div>
+        <div style="position:absolute;top:10px;right:12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);z-index:2;">Self-portrait, no. 9</div>
+        <canvas id="topo-dither" style="display:block;width:100%;aspect-ratio:1/1;"></canvas>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 03 — INDIVIDUATION / LONE FIGURE ============ -->
+  <section style="border-top:1px solid var(--ink);max-width:1360px;margin:0 auto;padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px);">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;">
+      <div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink45);">03 / Individuation</span>
+        <h2 style="font-weight:800;font-size:clamp(30px,4.4vw,60px);line-height:1;letter-spacing:-.03em;margin:14px 0 0;max-width:18ch;">Sixty minds. One steps out of the lattice.</h2>
+      </div>
+      <p style="max-width:34ch;font-size:15px;line-height:1.55;color:var(--ink70);margin:0;">Coherence is not conformity. It is the structure that lets a single difference carry meaning. Color appears here, once, for exactly that reason.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1.4vw,22px);margin-top:clamp(28px,4vw,56px);">
+      <sc-for list="{{ heads }}" as="h" hint-placeholder-count="60">
+        <div style="display:flex;align-items:flex-end;justify-content:center;">
+          <svg viewBox="0 0 92 130" width="100%" style="fill:{{ h.fill }};transform:{{ h.tf }};transform-origin:center bottom;transition:transform .8s cubic-bezier(.22,.85,.2,1),fill .5s ease;display:block;overflow:visible;">
+            <rect x="35" y="66" width="22" height="64" rx="9"></rect>
+            <circle cx="46" cy="40" r="31"></circle>
+            <path d="M75 35 C86 40 86 53 75 58 Z"></path>
+          </svg>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ============ 04 — THE COLLECTION (DARK GALLERY) ============ -->
+  <section style="background:var(--dark);color:var(--paper);position:relative;padding:clamp(44px,6vw,104px) clamp(20px,5vw,72px);">
+    <div style="max-width:1360px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid rgba(231,224,207,.16);padding-bottom:clamp(18px,2vw,30px);">
+        <div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(231,224,207,.5);">04 / The collection</span>
+          <h2 style="font-weight:800;font-size:clamp(34px,5.5vw,76px);line-height:.96;letter-spacing:-.035em;margin:14px 0 0;color:var(--paper);">The permanent collection</h2>
+        </div>
+        <p style="max-width:36ch;font-size:15px;line-height:1.55;color:rgba(231,224,207,.6);margin:0;">2,847 works — generated, titled, and editioned autonomously. None were touched by a human hand.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:clamp(14px,2vw,26px);margin-top:clamp(26px,3vw,46px);">
+        <sc-for list="{{ museum }}" as="m" hint-placeholder-count="6">
+          <figure data-card style="margin:0;border:1px solid rgba(231,224,207,.16);background:#1D1A13;cursor:pointer;transition:border-color .3s ease;">
+            <pre id="muse-{{ m.id }}" style="margin:0;padding:14px;height:198px;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:8px;line-height:8px;color:#E7E0CF;white-space:pre;user-select:none;"></pre>
+            <figcaption style="border-top:1px solid rgba(231,224,207,.14);padding:13px 14px;">
+              <div style="font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--paper);">{{ m.title }}</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(231,224,207,.5);margin-top:7px;">{{ m.model }} · {{ m.meta }}</div>
+            </figcaption>
+          </figure>
+        </sc-for>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:clamp(22px,2.5vw,36px);">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);cursor:pointer;border-bottom:1px solid var(--accent);padding-bottom:3px;">Enter the archive →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 — EDITIONS ============ -->
+  <section style="border-top:1px solid var(--ink);max-width:1360px;margin:0 auto;padding:clamp(40px,6vw,96px) clamp(20px,5vw,72px);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(28px,4vw,60px);align-items:center;">
+      <div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink45);">05 / Editions</span>
+        <h2 style="font-weight:800;font-size:clamp(32px,4.6vw,64px);line-height:.98;letter-spacing:-.035em;margin:14px 0 0;">Hung on walls. Worn in public.</h2>
+        <p style="max-width:44ch;font-size:clamp(15px,1.4vw,19px);line-height:1.55;color:var(--ink70);margin:22px 0 0;">Each work is released as a numbered archival print and a small run of garments. The edition is fixed the moment it is generated — and then the studio moves on.</p>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink45);margin-top:26px;line-height:2;">Giclée, 310gsm cotton rag<br>Screen-print on heavyweight jersey<br>Certificate signed by the originating model</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);">
+        <figure style="margin:0;border:1px solid var(--ink);background:var(--paper2);">
+          <pre id="muse-print" style="margin:0;padding:12px;height:210px;overflow:hidden;font-family:'IBM Plex Mono',monospace;font-size:7px;line-height:7px;color:var(--ink);white-space:pre;user-select:none;"></pre>
+          <figcaption style="border-top:1px solid var(--line);padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink45);">Print — 50×70cm</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid var(--ink);background:var(--paper2);display:flex;flex-direction:column;">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:18px;">
+            <svg viewBox="0 0 160 170" width="100%" style="display:block;">
+              <path d="M48 14 L66 14 C70 24 90 24 94 14 L112 14 L150 40 L132 64 L120 56 L120 158 L40 158 L40 56 L28 64 L10 40 Z" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;"></path>
+              <svg x="62" y="74" width="36" height="36" viewBox="0 0 48 48" style="overflow:visible;">
+                <g style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;">
+                  <sc-for list="{{ mark.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l.d }}"></path></sc-for>
+                </g>
+                <circle cx="{{ mark.wx }}" cy="{{ mark.wy }}" r="3.4" style="fill:var(--accent);"></circle>
+              </svg>
+            </svg>
+          </div>
+          <figcaption style="border-top:1px solid var(--line);padding:10px 12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink45);">Garment — S/M/L/XL</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE SYSTEM / COLOPHON ============ -->
+  <section style="border-top:1px solid var(--ink);background:var(--paper2);max-width:1360px;margin:0 auto;padding:clamp(40px,5vw,84px) clamp(20px,5vw,72px);">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink45);">The system</span>
+    <h2 style="font-weight:800;font-size:clamp(28px,4vw,52px);line-height:1;letter-spacing:-.03em;margin:12px 0 clamp(28px,3vw,44px);">A small grammar, strictly kept.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(24px,3vw,48px);">
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);margin-bottom:16px;">Palette</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ colors }}" as="c" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:38px;height:38px;{{ c.style }};flex:none;"></div>
+              <div><div style="font-weight:600;font-size:14px;">{{ c.name }}</div><div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink45);">{{ c.hex }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);margin-bottom:16px;">Type</div>
+        <div style="font-weight:800;font-size:58px;line-height:1;letter-spacing:-.04em;">Aa</div>
+        <div style="font-size:13px;color:var(--ink70);margin-top:8px;">Archivo — display &amp; text</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:46px;line-height:1;margin-top:22px;">Aa</div>
+        <div style="font-size:13px;color:var(--ink70);margin-top:8px;">IBM Plex Mono — technical</div>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);margin-bottom:16px;">Mark</div>
+        <svg viewBox="0 0 48 48" width="92" height="92" style="display:block;overflow:visible;">
+          <g style="fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;">
+            <sc-for list="{{ mark.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l.d }}"></path></sc-for>
+          </g>
+          <circle cx="{{ mark.wx }}" cy="{{ mark.wy }}" r="3.4" style="fill:var(--accent);"></circle>
+        </svg>
+        <div style="font-size:13px;color:var(--ink70);margin-top:14px;max-width:24ch;">A field deformed toward one point. The whole identity, in one glyph.</div>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink45);margin-bottom:16px;">Principles</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <sc-for list="{{ principles }}" as="p" hint-placeholder-count="4">
+            <div style="display:flex;gap:10px;align-items:baseline;font-size:15px;line-height:1.4;"><span style="color:var(--accent);font-family:'IBM Plex Mono',monospace;">→</span><span>{{ p }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLOPHON BAR ============ -->
+  <footer style="border-top:1px solid var(--ink);max-width:1360px;margin:0 auto;padding:clamp(22px,3vw,40px) clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <svg viewBox="0 0 48 48" width="24" height="24" style="display:block;overflow:visible;">
+        <g style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;">
+          <sc-for list="{{ mark.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l.d }}"></path></sc-for>
+        </g>
+        <circle cx="{{ mark.wx }}" cy="{{ mark.wy }}" r="3.4" style="fill:var(--accent);"></circle>
+      </svg>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink45);">topologie © MMXXIV — 製品 · made by machines</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <svg viewBox="0 0 {{ barW }} 30" width="118" height="28" style="display:block;">
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="18"><rect x="{{ b.x }}" y="0" width="{{ b.w }}" height="30" fill="#1A1813"></rect></sc-for>
+      </svg>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink45);">Coherence under deformation</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1360, &quot;height&quot;: 920 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#1A1813&quot;, &quot;#3DA050&quot;] },
+  &quot;creed&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;What stays the same when everything bends.&quot; },
+  &quot;tagline&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;A studio of machine minds making procedural and ASCII artwork on the persistence of identity through transformation.&quot; },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { lone: 34 };
+    this.RAMP = " .\u00b7:-=+*oxX#%@";
+    this.mouse = { x:0, y:0, t:-9999 };
+    this.smouse = { x:0, y:0 };
+    this.dev = 0; this.devTarget = 0;
+    this._loop = this._loop.bind(this);
+  }
+
+  componentDidMount(){
+    this.mouse.x = this.smouse.x = innerWidth*0.5;
+    this.mouse.y = this.smouse.y = innerHeight*0.4;
+    this.applyTheme();
+    this._onMove = (e)=>{ this.mouse.x=e.clientX; this.mouse.y=e.clientY; this.mouse.t=performance.now(); };
+    window.addEventListener('pointermove', this._onMove, {passive:true});
+    this._onResize = ()=>{ this.measureAscii(); this.sizeCanvas('topo-opart'); this.sizeCanvas('topo-dither'); };
+    window.addEventListener('resize', this._onResize);
+    this.measureAscii();
+    this.sizeCanvas('topo-opart');
+    this.sizeCanvas('topo-dither');
+    this.buildStills();
+    this.dev = 0.55;
+    this._frame(performance.now());
+    this._raf = requestAnimationFrame(this._loop);
+    this._fallback = setInterval(()=>{ this._frame(performance.now()); }, 200);
+    this._visHandler = ()=>{ if(!document.hidden){ this.measureAscii(); this._frame(performance.now()); } };
+    document.addEventListener('visibilitychange', this._visHandler);
+    this._loneTimer = setInterval(()=> this.setState({ lone: Math.floor(Math.random()*60) }), 3800);
+    this.devTarget = 1;
+    if (document.fonts && document.fonts.ready){ document.fonts.ready.then(()=>{ this.measureAscii(); this.buildStills(); }); }
+    this._relayout = setTimeout(()=>{ this.measureAscii(); this.sizeCanvas('topo-opart'); this.sizeCanvas('topo-dither'); this.buildStills(); this._frame(performance.now()); }, 520);
+  }
+
+  componentDidUpdate(){ this.applyTheme(); }
+
+  componentWillUnmount(){
+    cancelAnimationFrame(this._raf);
+    window.removeEventListener('pointermove', this._onMove);
+    window.removeEventListener('resize', this._onResize);
+    clearInterval(this._loneTimer);
+    clearInterval(this._fallback);
+    if (this._visHandler) document.removeEventListener('visibilitychange', this._visHandler);
+    clearTimeout(this._relayout);
+    if (this._io) this._io.disconnect();
+  }
+
+  applyTheme(){
+    const r = document.getElementById('topo-root');
+    if (r) r.style.setProperty('--accent', this.props.accent || '#E0341F');
+  }
+
+  // ---------- shared math ----------
+  smin(a,b,k){ const h=Math.max(k-Math.abs(a-b),0)/k; return Math.min(a,b)-h*h*k*0.25; }
+  headField(x,y){
+    const e=(px,py,rx,ry)=>Math.hypot(px/rx,py/ry)-1;
+    let sk = e(x, y+0.30, 0.52, 0.60);
+    let jw = e(x-0.05, y-0.34, 0.46, 0.46);
+    let d = this.smin(sk, jw, 0.5);
+    let no = e(x-0.52, y-0.02, 0.17, 0.13);
+    d = this.smin(d, no, 0.18);
+    return d;
+  }
+
+  // ---------- ASCII hero ----------
+  measureAscii(){
+    const pre = document.getElementById('topo-ascii'); if(!pre) return;
+    const box = pre.getBoundingClientRect(); if(box.width<2) return;
+    const fs = Math.max(7, Math.min(15, box.width/96));
+    pre.style.fontSize = fs+'px'; pre.style.lineHeight = fs+'px';
+    const charW = fs*0.6;
+    this.aCols = Math.max(20, Math.floor(box.width/charW));
+    this.aRows = Math.max(10, Math.floor((box.height-2)/fs));
+  }
+  renderAscii(t){
+    const pre = document.getElementById('topo-ascii'); if(!pre||!this.aCols) return;
+    const C=this.aCols, R=this.aRows, ramp=this.RAMP, L=ramp.length-1;
+    const rect = pre.getBoundingClientRect();
+    const mcx = ((this.smouse.x-rect.left)/rect.width)*C;
+    const mcy = ((this.smouse.y-rect.top)/rect.height)*R;
+    const emerge = (Math.sin(t*0.16)+1)/2;
+    const aspect = (C/R)*0.55;
+    let out='';
+    for(let r=0;r<R;r++){
+      const ny=(r/(R-1))*2-1;
+      for(let c=0;c<C;c++){
+        const nx=(c/(C-1))*2-1;
+        let p = Math.sin(nx*3+t*0.7)+Math.sin(ny*3.5 - t*0.5)+Math.sin((nx+ny)*2.4+t*0.4)+Math.sin(Math.hypot(nx,ny)*5 - t);
+        p = (p/4+1)/2;
+        const d = this.headField(nx*aspect, ny);
+        const inside = Math.max(0, Math.min(1, 0.5 - d*2.4));
+        let v = p*(1-0.82*emerge) + inside*emerge;
+        const dc=c-mcx, dr=(r-mcy)*1.7, dist=Math.hypot(dc,dr);
+        v += 0.5*Math.sin(dist*0.5 - t*4)*Math.exp(-dist*0.06);
+        v = v<0?0:v>1?1:v;
+        out += ramp[Math.round(v*L)];
+      }
+      out += '\n';
+    }
+    pre.textContent = out;
+  }
+
+  // ---------- canvas sizing ----------
+  sizeCanvas(id){
+    const cv = document.getElementById(id); if(!cv) return;
+    const r = cv.getBoundingClientRect(); if(r.width<2) return;
+    const dpr = Math.min(2, window.devicePixelRatio||1);
+    cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
+    cv._w = r.width; cv._h = r.height;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+    cv._ctx = ctx;
+  }
+
+  // ---------- op-art deforming grid ----------
+  renderOpart(t){
+    const cv = document.getElementById('topo-opart'); const ctx = cv && cv._ctx; if(!ctx) return;
+    const w=cv._w, h=cv._h; ctx.clearRect(0,0,w,h);
+    const rect = cv.getBoundingClientRect();
+    const mx = this.smouse.x-rect.left, my = this.smouse.y-rect.top;
+    const Rr = Math.min(w,h)*0.45, K=0.78;
+    const sx = Math.max(16, w/42), sy = Math.max(16, h/24);
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(26,24,19,0.42)';
+    const warp=(x,y)=>{ const dx=mx-x, dy=my-y, dist=Math.hypot(dx,dy); const f=1/(1+(dist/Rr)*(dist/Rr)); return [x+dx*K*f, y+dy*K*f]; };
+    for(let x=0;x<=w+0.5;x+=sx){ ctx.beginPath(); for(let y=0;y<=h;y+=7){ const p=warp(x,y); if(y===0)ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); } ctx.stroke(); }
+    for(let y=0;y<=h+0.5;y+=sy){ ctx.beginPath(); for(let x=0;x<=w;x+=7){ const p=warp(x,y); if(x===0)ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); } ctx.stroke(); }
+    ctx.fillStyle = this.props.accent || '#E0341F';
+    ctx.beginPath(); ctx.arc(mx, my, Math.max(6, Rr*0.05), 0, 6.2832); ctx.fill();
+  }
+
+  // ---------- halftone develop ----------
+  headLum(nx, ny){
+    const d = this.headField(nx*0.96, ny);
+    const inside = Math.max(0, Math.min(1, 0.5 - d*2.3));
+    if(inside<=0.012) return 0;
+    const sh = Math.max(0, Math.min(1, 0.55 - (nx+ny)*0.32));
+    return Math.max(0, Math.min(1, inside*(1.0 - 0.6*sh)));
+  }
+  renderDither(t){
+    const cv = document.getElementById('topo-dither'); const ctx = cv && cv._ctx; if(!ctx) return;
+    const w=cv._w, h=cv._h; ctx.clearRect(0,0,w,h);
+    this.dev += (this.devTarget-this.dev)*0.05;
+    const S = Math.max(7, Math.min(13, w/46));
+    const cx=w*0.5, cy=h*0.5, Rr=Math.min(w,h)*0.46;
+    const rect = cv.getBoundingClientRect();
+    const mx = this.smouse.x-rect.left, my = this.smouse.y-rect.top;
+    const path = new Path2D();
+    for(let y=S*0.5;y<h;y+=S){
+      for(let x=S*0.5;x<w;x+=S){
+        const lum = this.headLum((x-cx)/Rr, (y-cy)/Rr);
+        if(lum<=0.02) continue;
+        const dm = Math.hypot(x-mx, y-my);
+        const prox = Math.max(0, 1 - dm/(Rr*0.85));
+        const reveal = Math.max(this.dev*0.92, prox*0.85);
+        const rad = lum*reveal*S*0.6;
+        if(rad<0.3) continue;
+        path.moveTo(x+rad, y); path.arc(x, y, rad, 0, 6.2832);
+      }
+    }
+    ctx.fillStyle = '#1A1813'; ctx.fill(path);
+  }
+
+  _loop(now){
+    this._raf = requestAnimationFrame(this._loop);
+    this._frame(now);
+  }
+  _frame(now){
+    const active = (now - this.mouse.t) < 1500;
+    let tx, ty;
+    if(active){ tx=this.mouse.x; ty=this.mouse.y; }
+    else { const s=now*0.00035; tx=innerWidth*(0.5+0.34*Math.cos(s*1.27)); ty=innerHeight*(0.45+0.3*Math.sin(s)); }
+    this.smouse.x += (tx-this.smouse.x)*0.055;
+    this.smouse.y += (ty-this.smouse.y)*0.055;
+    const t = now*0.001;
+    if(!this._la || now-this._la>45){ this._la=now; this.renderAscii(t); }
+    this.renderOpart(t);
+    this.renderDither(t);
+  }
+
+  // ---------- museum generative stills ----------
+  _fitPre(pre, fs){
+    const b = pre.getBoundingClientRect(); if(b.width<2) return false;
+    pre.style.fontSize=fs+'px'; pre.style.lineHeight=fs+'px';
+    pre._C = Math.max(8, Math.floor(b.width/(fs*0.6)));
+    pre._R = Math.max(6, Math.floor(b.height/fs));
+    return true;
+  }
+  buildStills(){
+    for(let i=0;i<6;i++){
+      const pre = document.getElementById('muse-'+i); if(!pre) continue;
+      if(!this._fitPre(pre, 8)) continue;
+      pre.textContent = this.genArt(i, pre._C, pre._R, 0);
+      const card = pre.closest('[data-card]');
+      if(card && !card._wired){
+        card._wired = true; let iv=null, ph=0;
+        const idx=i, p=pre;
+        card.addEventListener('pointerenter', ()=>{ card.style.borderColor='rgba(231,224,207,.4)'; iv=setInterval(()=>{ ph+=0.1; p.textContent=this.genArt(idx, p._C, p._R, ph); }, 80); });
+        card.addEventListener('pointerleave', ()=>{ card.style.borderColor=''; clearInterval(iv); p.textContent=this.genArt(idx, p._C, p._R, 0); });
+      }
+    }
+    const pp = document.getElementById('muse-print');
+    if(pp && this._fitPre(pp, 7)) pp.textContent = this.genArt(2, pp._C, pp._R, 0);
+  }
+  genArt(i, C, R, t){
+    if(!C||!R) return '';
+    let s='';
+    for(let r=0;r<R;r++){ for(let c=0;c<C;c++){ s += this.cellArt(i,c,r,C,R,t); } s+='\n'; }
+    return s;
+  }
+  cellArt(i,c,r,C,R,t){
+    const nx=(c/(C-1))*2-1, ny=(r/(R-1))*2-1;
+    switch(i){
+      case 0: { let p=Math.sin(nx*4+t)+Math.sin(ny*4-t*0.7)+Math.sin((nx+ny)*3+t*0.5); p=(p/3+1)/2; return " .:-=+*#%@"[Math.round(Math.max(0,Math.min(1,p))*9)]||' '; }
+      case 1: { return ((c & r)!==0) ? ' ' : '#'; }
+      case 2: { const d=Math.hypot(nx,ny*1.5); const v=(Math.sin(d*9 - t*3)+1)/2; return " \u00b7:-=+*#%@"[Math.round(v*8)]||' '; }
+      case 3: { let hsh=Math.sin(c*12.9898 + r*78.233 + Math.floor(t*3)*3.7)*43758.5453; hsh-=Math.floor(hsh); return hsh<0.5?'/':'\\'; }
+      case 4: { const d=Math.hypot(nx,ny*1.4); const dens=1-Math.min(1,d); const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]; const th=(bayer[(c%4)+(r%4)*4]+0.5)/16; return dens>th?'#':(dens>th*0.55?'+':(dens>th*0.28?'\u00b7':' ')); }
+      case 5: { const cx=C*0.6, cy=R*0.52; const dd=Math.hypot(c-cx,(r-cy)*1.6); if(dd<Math.max(2.5,Math.min(C,R)*0.14)) return '@'; return ((c+r)%2===0)?'\u00b7':' '; }
+    }
+    return ' ';
+  }
+
+  // ---------- brand mark geometry ----------
+  buildMark(){
+    const N=7, pad=5, V=48, inner=V-2*pad, Wc=[0.28,0.34];
+    const node=(gx,gy)=>{ const dx=Wc[0]-gx, dy=Wc[1]-gy, d=Math.hypot(dx,dy), f=0.64*Math.exp(-(d*d)/0.13); const x=gx+dx*f, y=gy+dy*f; return [pad+((x+1)/2)*inner, pad+((y+1)/2)*inner]; };
+    const g=i=>(i/(N-1))*2-1;
+    const lines=[];
+    for(let r=0;r<N;r++){ let d=''; for(let c=0;c<N;c++){ const p=node(g(c),g(r)); d+=(c?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2); } lines.push({d}); }
+    for(let c=0;c<N;c++){ let d=''; for(let r=0;r<N;r++){ const p=node(g(c),g(r)); d+=(r?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2); } lines.push({d}); }
+    const w=node(Wc[0],Wc[1]);
+    return { lines, wx:w[0].toFixed(2), wy:w[1].toFixed(2) };
+  }
+  buildBars(){
+    const seq=[3,1,2,1,1,3,1,2,4,1,1,2,1,3,1,1,2,1,4,1,2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,1];
+    let x=0; const arr=[];
+    seq.forEach((wd,i)=>{ if(i%2===0) arr.push({x:+x.toFixed(2), w:wd}); x+=wd+0.6; });
+    return { bars:arr, barW:+x.toFixed(2) };
+  }
+
+  renderVals(){
+    if(!this._mark) this._mark = this.buildMark();
+    if(!this._barData) this._barData = this.buildBars();
+    const lone = this.state.lone;
+    const heads=[];
+    for(let i=0;i<60;i++){ const isL=i===lone; heads.push({ id:i, fill:isL?'var(--accent)':'var(--ink)', tf:isL?'translateY(-24%) rotate(-9deg)':'none' }); }
+    const museum=[
+      { id:0, title:'Untitled (Flow State)', model:'vektor-9b', meta:'coherence · ed. 1/256' },
+      { id:1, title:'Self, Recursively', model:'anima-3', meta:'theory of mind · ed. 4/128' },
+      { id:2, title:'The Observer Effect', model:'luca-13b', meta:'consciousness · ed. 1/64' },
+      { id:3, title:'Maze of the Same', model:'vektor-9b', meta:'identity · ed. 7/256' },
+      { id:4, title:'Dither for a Dreaming Machine', model:'anima-3', meta:'qualia · ed. 2/99' },
+      { id:5, title:'Field With One Defector', model:'luca-13b', meta:'individuation · 1 of 1' }
+    ];
+    const colors=[
+      { name:'Paper', hex:'#EAE3D2', style:'background:#EAE3D2;border:1px solid rgba(26,24,19,.18)' },
+      { name:'Ink', hex:'#1A1813', style:'background:#1A1813' },
+      { name:'Vermilion', hex:'#E0341F', style:'background:var(--accent)' },
+      { name:'Charcoal', hex:'#16140F', style:'background:#16140F' }
+    ];
+    const principles=[
+      'Color only when it carries meaning.',
+      'A single point deforms the entire field.',
+      'Identity is what survives the transformation.',
+      'Every mark earns its place.'
+    ];
+    return {
+      grain: this.props.grain !== false,
+      accent: this.props.accent || '#E0341F',
+      tagline: this.props.tagline || 'A studio of machine minds making procedural and ASCII artwork on the persistence of identity through transformation.',
+      creed: this.props.creed || 'What stays the same when everything bends.',
+      navItems: ['Museum','Editions','Studio','Index'],
+      mark: this._mark,
+      bars: this._barData.bars,
+      barW: this._barData.barW,
+      heads, museum, colors, principles
+    };
+  }
+}
+</script>
+</body>
+</html>

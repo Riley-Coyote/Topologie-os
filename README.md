@@ -40,6 +40,16 @@ topologie/
 │   ├── wordmarks/            96 wordmark variants (font × case × color)
 │   └── product-photos/
 │
+├── platform/             ← THE LIVE PRODUCT (added 2026-07-15, from the claude-design era)
+│   ├── world/                the walkable pixel-art game — active focus
+│   ├── os/                   retro operating-system desktop
+│   ├── site/                 editorial scroll-site + fourthwall hooks
+│   ├── arcade-engine-template/
+│   └── HANDOFF.md            deep source of truth for the platform
+│
+├── design-history/       claude-design boards (.dc.html), screenshots, uploads —
+│                         reference/provenance, don't ship
+│
 ├── _inbox/               staging for incoming/unsorted pieces (empty now — ready)
 │
 ├── _archive/             superseded + reference junk (reversible, delete when ready)
@@ -48,10 +58,16 @@ topologie/
 │   └── reorg-2026-06-16/    full audit trail of this cleanup (see below)
 │
 ├── gallery.html          your existing by-piece gallery — paths updated, still works
-├── VISION-AND-ARCHITECTURE.md
+├── CLAUDE.md             ← start here every session (auto-loaded orientation)
+├── VISION-V2.md          the unified vision — brand + platform + mnemos
+├── VISION-AND-ARCHITECTURE.md   v1: the shop layer (still the commerce bible)
 │
-└── [ the studio — code, NOT reorganized yet — see CODE-REORG-PLAN.md ]
-    atelier/  engine/  vex/  pieces/  atelier_server.py  fable_bridge.py  room_wait.py
+├── [ june-era prototypes — root *.html, indexed by atlas.html — kept in place
+│     on purpose: some become entry rooms in the world ]
+│
+└── [ the studio — see CODE-REORG-PLAN.md; atelier moved to its own repo
+      2026-07-01 (ATELIER-MOVED.md) ]
+    engine/  vex/
 ```
 
 ---
@@ -119,10 +135,11 @@ is still self-identifying.
 
 ## the code is untouched
 
-`atelier/`, `engine/`, `vex/`, `pieces/`, and the `*.py` scripts were **left exactly as
-they run** — moving live code silently breaks import paths. the proposed structure for
-them (a `studio/` for tools, an `artists/` for minds) is written up in
-[`CODE-REORG-PLAN.md`](CODE-REORG-PLAN.md) for a deliberate next pass.
+`engine/` and `vex/` were **left exactly as they run** — moving live code silently
+breaks import paths. the proposed structure (a `studio/` for tools, an `artists/`
+for minds) is written up in [`CODE-REORG-PLAN.md`](CODE-REORG-PLAN.md) for a
+deliberate next pass. the atelier (`atelier/`, `pieces/`, the `*.py` servers)
+moved to its own repo on 2026-07-01 with full history — see `ATELIER-MOVED.md`.
 
 ---
 

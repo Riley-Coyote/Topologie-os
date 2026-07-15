@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologie — The Lookout</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Press+Start+2P&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#08060f;height:100%;}
+  body{font-family:'JetBrains Mono',ui-monospace,monospace;}
+  @keyframes wlPulse{0%,100%{opacity:1}50%{opacity:.3}}
+  #wl-root{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;background:radial-gradient(120% 120% at 50% 0%,#140f22 0%,#08060f 70%);}
+  #wl-cab{width:100%;max-width:1080px;display:flex;flex-direction:column;background:#0d0a16;border:1px solid rgba(243,236,223,0.09);box-shadow:0 50px 130px -50px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4);overflow:hidden;}
+  .wl-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid rgba(243,236,223,0.08);background:#0a0812;flex-wrap:wrap;}
+  .wl-bar .m{font-size:12px;font-weight:700;letter-spacing:.26em;color:rgba(243,236,223,0.92);white-space:nowrap;}
+  .wl-bar .r{font-size:10px;letter-spacing:.2em;color:rgba(243,236,223,0.34);white-space:nowrap;}
+  .wl-bar .clk{font-size:9.5px;letter-spacing:.14em;color:rgba(243,236,223,0.34);white-space:nowrap;}
+  #wl-live{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.14em;color:#e0341f;white-space:nowrap;opacity:.25;transition:opacity .3s;}
+  #wl-live i{width:5px;height:5px;border-radius:50%;background:#e0341f;display:inline-block;animation:wlPulse 2.6s ease-in-out infinite;}
+  .wl-btn{background:none;border:1px solid rgba(243,236,223,0.14);color:rgba(243,236,223,0.6);border-radius:5px;padding:5px 9px;cursor:pointer;font-family:inherit;font-size:9px;letter-spacing:.14em;white-space:nowrap;transition:color .2s,border-color .2s;}
+  .wl-btn:hover{border-color:rgba(243,236,223,0.4);color:rgba(243,236,223,0.9);}
+  #wl-full{font-size:11px;line-height:1;padding:5px 9px;}
+  #wl-stage{position:relative;flex:1;min-height:0;outline:none;background:#0d0a16;line-height:0;}
+  #wl-stage canvas{display:block;width:100%;height:auto;image-rendering:pixelated;}
+  .wl-placard{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:.06em;color:rgba(243,236,223,0.95);background:rgba(10,7,16,0.7);border:1px solid rgba(243,236,223,0.12);padding:10px 16px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .4s;z-index:5;}
+  .wl-pad{position:absolute;left:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,clamp(30px,5vw,36px));grid-template-rows:repeat(3,clamp(30px,5vw,36px));gap:3px;user-select:none;touch-action:none;z-index:6;}
+  .wl-pad button{background:rgba(13,10,22,0.78);color:rgba(243,236,223,0.9);border:1px solid rgba(243,236,223,0.16);cursor:pointer;font-size:12px;backdrop-filter:blur(3px);}
+  .wl-pad button:active{background:rgba(242,193,78,0.5);color:#0d0a16;}
+  [data-dpad="up"]{grid-column:2;grid-row:1;}[data-dpad="left"]{grid-column:1;grid-row:2;}[data-dpad="down"]{grid-column:2;grid-row:2;}[data-dpad="right"]{grid-column:3;grid-row:2;}
+  .wl-e{position:absolute;right:16px;bottom:16px;width:clamp(46px,8vw,54px);height:clamp(46px,8vw,54px);border-radius:50%;background:#e0341f;color:#fff;border:2px solid #1a0f0c;box-shadow:0 3px 0 #9c2412;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;cursor:pointer;z-index:6;}
+  .wl-e:active{transform:translateY(2px);box-shadow:0 1px 0 #9c2412;}
+  .wl-hud{border-top:1px solid rgba(243,236,223,0.08);background:#0a0812;padding:14px 18px;min-height:104px;display:flex;flex-direction:column;gap:7px;}
+  .wl-hud .head{display:flex;align-items:baseline;gap:10px;}
+  .wl-title{font-family:'Instrument Serif',Georgia,serif;font-size:21px;line-height:1;color:rgba(243,236,223,0.95);}
+  #wl-note{font-size:10px;color:rgba(242,193,78,0.55);}
+  .wl-body{font-size:13.5px;line-height:1.5;color:rgba(243,236,223,0.6);margin:0;max-width:80ch;min-height:2.1em;}
+  .wl-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .wl-hint{font-size:10px;letter-spacing:.12em;color:rgba(243,236,223,0.34);text-transform:uppercase;}
+  .wl-cta{background:rgba(243,236,223,0.92);color:#0d0a16;border:0;cursor:pointer;font-family:inherit;font-size:11px;letter-spacing:.1em;padding:.7em 1.3em;}
+  .wl-cta:hover{background:#f2c14e;}
+</style>
+</head>
+<body>
+<div id="wl-root">
+  <div id="wl-cab">
+    <header class="wl-bar">
+      <span style="color:rgba(242,193,78,0.9);font-size:12px;">◐</span>
+      <span class="m">TOPOLOGIE</span>
+      <span class="r" data-hud="room">THE LOOKOUT</span>
+      <span style="flex:1;"></span>
+      <span class="clk">PERPETUAL DUSK · <span id="wl-clock">18:31</span></span>
+      <span id="wl-live"><i></i>CONTROLS LIVE</span>
+      <button class="wl-btn" id="wl-sound">◇ SOUND</button>
+      <button class="wl-btn" id="wl-full">⤢</button>
+    </header>
+    <div id="wl-stage" tabindex="0" role="application" aria-label="The Lookout — a walkable pixel world. Arrow keys or the on-screen pad to walk; E to enter a building or inspect.">
+      <canvas></canvas>
+      <div class="wl-placard" data-hud="placard"></div>
+      <div class="wl-pad" aria-hidden="true">
+        <button data-dpad="up" tabindex="-1">▲</button>
+        <button data-dpad="left" tabindex="-1">◀</button>
+        <button data-dpad="down" tabindex="-1">▼</button>
+        <button data-dpad="right" tabindex="-1">▶</button>
+      </div>
+      <button class="wl-e" data-inspect tabindex="-1" aria-label="Enter or inspect">E</button>
+    </div>
+    <div class="wl-hud">
+      <div class="head"><span class="wl-title" data-hud="title">THE LOOKOUT</span><span id="wl-note"></span></div>
+      <p class="wl-body" data-hud="body"></p>
+      <div class="wl-foot">
+        <span class="wl-hint" data-hud="hint">click to enter</span>
+        <button class="wl-cta" data-hud="cta" hidden></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { create } from './engine.js';
+  import { PALETTE, makeHub, CAST, CAT, SCRIPTS, GROUP_SCRIPTS, AMBIENT } from './lookout.js';
+
+  const stage = document.getElementById('wl-stage');
+  const noteEl = document.getElementById('wl-note');
+  let noteClear = null;
+  const bridge = { note: (t) => { noteEl.textContent = t; clearTimeout(noteClear); noteClear = setTimeout(() => { noteEl.textContent = ''; }, 5200); } };
+
+  const world = window.__WORLD = create({
+    mount: stage, palette: PALETTE, rooms: makeHub(bridge), start: 'lookout',
+    width: 960, height: 420, walkBand: [352, 402], wallBase: 300,
+    cast: CAST, cat: CAT, scripts: SCRIPTS, groupScripts: GROUP_SCRIPTS, ambient: AMBIENT, bubbles: true,
+    onClock: (s) => { document.getElementById('wl-clock').textContent = s; },
+    onLive: (on) => { document.getElementById('wl-live').style.opacity = on ? '1' : '0.25'; }
+  });
+
+  const sb = document.getElementById('wl-sound'); let snd = false;
+  sb.addEventListener('click', () => { snd = !snd; world.setSound(snd); sb.textContent = snd ? '◆ SOUND' : '◇ SOUND'; });
+
+  const cab = document.getElementById('wl-cab'), fb = document.getElementById('wl-full');
+  let full = false, prev = '';
+  const setFull = (on) => {
+    full = on;
+    if (on) { prev = cab.style.cssText; cab.style.cssText += ';position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;max-width:none;width:100%;height:100%;border:0;'; document.body.style.overflow = 'hidden'; fb.textContent = '◱'; }
+    else { cab.style.cssText = prev; document.body.style.overflow = ''; fb.textContent = '⤢'; }
+    setTimeout(() => { try { stage.focus({ preventScroll: true }); } catch (e) {} }, 30);
+  };
+  fb.addEventListener('click', () => setFull(!full));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && full) setFull(false); });
+</script>
+</body>
+</html>

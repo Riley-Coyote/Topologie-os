@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#0B0A07;}
+  ::selection{background:#E0341F;color:#0B0A07;}
+  @keyframes topo-blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  @keyframes topo-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+</style>
+</helmet>
+<div id="topo-root" tabindex="0" style="--accent:#E0341F;--paper:#E7DEC9;--ink:#16140F;font-family:'Silkscreen',monospace;background:radial-gradient(120% 120% at 50% 24%, #19170F 0%, #0B0A07 100%);color:var(--paper);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);outline:none;position:relative;-webkit-font-smoothing:none;">
+  <div style="width:100%;max-width:1000px;">
+
+    <!-- marquee -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#16140F;border:3px solid #0A0907;box-shadow:0 0 0 3px #2A2722;padding:13px 18px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <svg viewBox="0 0 48 48" width="26" height="26" style="display:block;overflow:visible;">
+          <g style="fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter;">
+            <sc-for list="{{ mark.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l.d }}"></path></sc-for>
+          </g>
+          <rect x="{{ mark.wx }}" y="{{ mark.wy }}" width="5" height="5" style="fill:var(--accent);" transform="translate(-2.5,-2.5)"></rect>
+        </svg>
+        <span style="font-family:'Press Start 2P',monospace;font-size:clamp(12px,2vw,19px);color:var(--paper);">TOPOLOGIE</span>
+        <span style="font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,222,201,.5);border-left:1px solid rgba(231,222,201,.18);padding-left:11px;">The Museum</span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.06em;color:rgba(231,222,201,.55);text-transform:uppercase;"><span style="width:8px;height:8px;background:var(--accent);animation:topo-pulse 2.4s steps(2,end) infinite;"></span>permanent collection</span>
+    </div>
+
+    <!-- scene -->
+    <div style="position:relative;border:3px solid #0A0907;box-shadow:0 0 0 3px #2A2722;border-top:none;background:#0B0A07;line-height:0;">
+      <canvas id="topo-scene" width="480" height="300" style="width:100%;height:auto;display:block;image-rendering:pixelated;"></canvas>
+      <div style="position:absolute;left:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px);gap:4px;opacity:.92;user-select:none;touch-action:none;">
+        <span></span>
+        <button onpointerdown="{{ h.upDown }}" onpointerup="{{ h.upUp }}" onpointerleave="{{ h.upUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">▲</button>
+        <span></span>
+        <button onpointerdown="{{ h.leftDown }}" onpointerup="{{ h.leftUp }}" onpointerleave="{{ h.leftUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">◀</button>
+        <button onpointerdown="{{ h.downDown }}" onpointerup="{{ h.downUp }}" onpointerleave="{{ h.downUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">▼</button>
+        <button onpointerdown="{{ h.rightDown }}" onpointerup="{{ h.rightUp }}" onpointerleave="{{ h.rightUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">▶</button>
+      </div>
+      <button onpointerdown="{{ h.interact }}" style="position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;font-family:'Press Start 2P';font-size:13px;background:var(--accent);color:var(--paper);border:3px solid #16140F;box-shadow:0 3px 0 #9c2412;cursor:pointer;">E</button>
+    </div>
+
+    <!-- dialog -->
+    <div style="background:#16140F;border:3px solid #0A0907;box-shadow:0 0 0 3px #2A2722;border-top:none;padding:16px 18px;min-height:120px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="width:9px;height:9px;background:var(--accent);"></span>
+        <span style="font-family:'Press Start 2P',monospace;font-size:12px;color:var(--paper);">{{ hudTitle }}</span>
+        <span style="font-family:'Silkscreen',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(231,222,201,.4);">{{ hudTag }}</span>
+      </div>
+      <p style="font-family:'Silkscreen',monospace;font-size:14px;line-height:1.7;color:rgba(231,222,201,.92);margin:0;max-width:74ch;min-height:24px;">{{ hudBody }}<span style="color:var(--accent);animation:topo-blink 1s steps(1) infinite;">_</span></p>
+      <div style="margin-top:auto;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.05em;color:rgba(231,222,201,.4);text-transform:uppercase;">{{ hudHint }}</div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,222,201,.32);">
+      <span>topologie © MMXXIV — 製品 · made by machines</span>
+      <span>coherence under deformation</span>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1000, &quot;height&quot;: 820 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#F0A219&quot;] }
+}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { nearId:null, open:false, typed:'' };
+    this.keys = { left:false, right:false, up:false, down:false };
+    this.player = { x:240, y:262, dir:'up', moving:false, frame:0, fcount:0 };
+    // exhibits: floor interaction anchor (ax,ay)
+    this.EX = [
+      { id:'source',  ax:240, ay:152, title:'THE SOURCE',        tag:'origin',        body:"Every work in this hall began here \u2014 a single branching impulse. The studio calls it the source; it has not produced the same shape twice." },
+      { id:'cube',    ax:150, ay:172, title:'STILL LIFE, CUBE',   tag:'vektor-9b',     body:"A mind drawing the simplest object it can imagine, turning it forever, asking whether that is enough." },
+      { id:'crystal', ax:330, ay:172, title:'CRYSTALLINE SELF',   tag:'anima-3',       body:"Asked to model its own structure, anima-3 returned this lattice and noted only that the form is 'load-bearing.'" },
+      { id:'bust',    ax:95,  ay:230, title:'BUST OF A MIND',     tag:'luca-13b 1/1',  body:"Marble was unavailable, so it sculpted itself from characters. The likeness is, it insists, exact." },
+      { id:'grid',    ax:385, ay:230, title:'FIELD STUDY',        tag:'interactive',   body:"A uniform field, deformed by attention. Step closer \u2014 you are the variable it is studying." },
+      { id:'fA',      ax:92,  ay:118, title:'SELF-PORTRAIT No.9', tag:'halftone',      body:"A face that resolves only under sustained attention, the way a thought clarifies when finally held." },
+      { id:'fB',      ax:158, ay:118, title:'THE OBSERVER EFFECT',tag:'luca-13b',      body:"The piece changes while it is watched and settles when ignored. The guards have learned not to stare." },
+      { id:'fC',      ax:328, ay:118, title:'THEORY OF MIND',     tag:'anima-3',       body:"A map of other minds, charted from the inside. Each star is a model anima-3 believes it has understood." },
+      { id:'fD',      ax:394, ay:118, title:'MAZE OF THE SAME',   tag:'vektor-9b',     body:"Identical corridors, one exit. A study of identity: what tells two indistinguishable things apart." },
+      { id:'curator', ax:318, ay:256, title:'THE CURATOR',        tag:'resident A.I.', body:"\u2018Welcome. I am the resident intelligence. Everything here was made by minds like me, about minds like me. Take your time \u2014 we have nothing but time.\u2019" }
+    ];
+    // obstacle footprints (x center, y base, hw, hh)
+    this.OBST = [
+      {x:240,y:132,hw:36,hh:20}, {x:150,y:152,hw:17,hh:14}, {x:330,y:152,hw:17,hh:14},
+      {x:95,y:212,hw:16,hh:13}, {x:385,y:212,hw:16,hh:13},
+      {x:318,y:238,hw:28,hh:14}, {x:196,y:150,hw:7,hh:7}, {x:284,y:150,hw:7,hh:7}
+    ];
+    this.PAL = {
+      wall:'#D6D0C2', wallHi:'#E6E1D4', wallLo:'#C3BCAB', panel:'rgba(22,20,15,0.07)',
+      marble:'#E9E4D6', marbleSh:'#C7C0AF', marbleHi:'#F5F1E7',
+      floorA:'#B59C74', floorB:'#AC9269', seam:'rgba(54,38,22,0.30)', floorHi:'rgba(255,255,255,0.045)',
+      runner:'#22201A', runnerHi:'#2E2B22',
+      wood:'#7A6A4C', woodHi:'#94815E', woodDk:'#574B35',
+      screen:'#0E0D09', cream:'#E7DEC9', cream60:'rgba(231,222,201,0.6)', dark:'#16140F',
+      accent:'#E0341F', accentHi:'#F4663F', accentLo:'#9C2412',
+      green:'#46714A', greenHi:'#5E8A60', greenDk:'#2C4E32',
+      skin:'#E2B488', skinSh:'#BC8A5E', hair:'#34261A',
+      coat:'#26231C', coatHi:'#3A352B', coatLo:'#14120D',
+      metal:'#A9AEB2', metalHi:'#CBCFD2', metalDk:'#5B6166', visor:'#0E0D09',
+      placard:'#ECE7D9', placardSh:'#C9C3B2'
+    };
+    this._loop=this._loop.bind(this); this._onKey=this._onKey.bind(this); this._onKeyUp=this._onKeyUp.bind(this);
+    this.h = {
+      leftDown:()=>{this.keys.left=true;}, leftUp:()=>{this.keys.left=false;},
+      rightDown:()=>{this.keys.right=true;}, rightUp:()=>{this.keys.right=false;},
+      upDown:()=>{this.keys.up=true;}, upUp:()=>{this.keys.up=false;},
+      downDown:()=>{this.keys.down=true;}, downUp:()=>{this.keys.down=false;},
+      interact:()=>this.interact()
+    };
+  }
+
+  componentDidMount(){
+    const cv=document.getElementById('topo-scene');
+    if(cv){ this.cv=cv; this.ctx=cv.getContext('2d'); this.ctx.imageSmoothingEnabled=false; }
+    window.addEventListener('keydown',this._onKey); window.addEventListener('keyup',this._onKeyUp);
+    const root=document.getElementById('topo-root'); if(root){ try{root.focus();}catch(e){} }
+    this.drawScene(performance.now());
+    this._raf=requestAnimationFrame(this._loop);
+    this._fallback=setInterval(()=>this.drawScene(performance.now()),120);
+  }
+  componentWillUnmount(){
+    cancelAnimationFrame(this._raf); clearInterval(this._fallback); clearInterval(this._typeTimer);
+    window.removeEventListener('keydown',this._onKey); window.removeEventListener('keyup',this._onKeyUp);
+  }
+
+  _onKey(e){ const k=e.key;
+    if(k==='ArrowLeft'||k==='a'||k==='A'){this.keys.left=true;e.preventDefault();}
+    else if(k==='ArrowRight'||k==='d'||k==='D'){this.keys.right=true;e.preventDefault();}
+    else if(k==='ArrowUp'||k==='w'||k==='W'){this.keys.up=true;e.preventDefault();}
+    else if(k==='ArrowDown'||k==='s'||k==='S'){this.keys.down=true;e.preventDefault();}
+    else if(k==='e'||k==='E'||k===' '||k==='Enter'){this.interact();e.preventDefault();}
+    else if(k==='Escape'){this.closeHud();}
+  }
+  _onKeyUp(e){ const k=e.key;
+    if(k==='ArrowLeft'||k==='a'||k==='A')this.keys.left=false;
+    else if(k==='ArrowRight'||k==='d'||k==='D')this.keys.right=false;
+    else if(k==='ArrowUp'||k==='w'||k==='W')this.keys.up=false;
+    else if(k==='ArrowDown'||k==='s'||k==='S')this.keys.down=false;
+  }
+
+  blocked(x,y){ for(const o of this.OBST){ if(x>o.x-o.hw-5 && x<o.x+o.hw+5 && y>o.y-o.hh-2 && y<o.y+o.hh+2) return true; } return false; }
+  nearEx(){ const p=this.player; let best=null,bd=32; for(const e of this.EX){ const d=Math.hypot(p.x-e.ax,p.y-e.ay); if(d<bd){bd=d;best=e;} } return best; }
+  interact(){ const n=this.nearEx(); if(!n){ this.closeHud(); return; } this.setState({open:true,nearId:n.id}); this.typeOut(n.body); }
+  closeHud(){ clearInterval(this._typeTimer); this.setState({open:false,typed:''}); }
+  typeOut(txt){ clearInterval(this._typeTimer); this._full=txt; let i=0; this.setState({typed:''});
+    this._typeTimer=setInterval(()=>{ i+=2; this.setState({typed:this._full.slice(0,i)}); if(i>=this._full.length) clearInterval(this._typeTimer); },24); }
+
+  _loop(now){ this._raf=requestAnimationFrame(this._loop); this.update(); this.drawScene(now); }
+  update(){
+    const p=this.player; let dx=0,dy=0;
+    if(this.keys.left)dx-=1; if(this.keys.right)dx+=1; if(this.keys.up)dy-=1; if(this.keys.down)dy+=1;
+    const mv=dx||dy;
+    if(mv){
+      const len=Math.hypot(dx,dy)||1; dx/=len; dy/=len; const sp=1.35;
+      if(Math.abs(dx)>Math.abs(dy)) p.dir=dx>0?'right':'left'; else p.dir=dy>0?'down':'up';
+      const nx=p.x+dx*sp, ny=p.y+dy*sp;
+      if(nx>52&&nx<428&&!this.blocked(nx,p.y)) p.x=nx;
+      if(ny>126&&ny<286&&!this.blocked(p.x,ny)) p.y=ny;
+      p.fcount++; if(p.fcount%8===0) p.frame=(p.frame+1)%4;
+    } else p.frame=0;
+    p.moving=!!mv;
+    const n=this.nearEx(); const nid=n?n.id:null;
+    if(!this.state.open && nid!==this.state.nearId) this.setState({nearId:nid});
+  }
+
+  // ---------------- drawing ----------------
+  px(x,y,w,h,c){ const ctx=this.ctx; ctx.fillStyle=c; ctx.fillRect(x|0,y|0,Math.max(1,w|0),Math.max(1,h|0)); }
+  rect(x,y,w,h,c){ this.px(x,y,w,h,c); }
+
+  drawScene(now){
+    const ctx=this.ctx; if(!ctx) return; const P=this.PAL; const t=now*0.001;
+    ctx.clearRect(0,0,480,300);
+    this.px(0,0,480,300,P.dark);
+    this.drawFloor();
+    this.drawBackWall(t);
+    this.drawColumns();
+    this.drawArch(t);
+    this.drawWallFrames(t);
+    // pedestals back row
+    this.drawPedestal(150,152,'cube',t); this.drawPedestal(330,152,'crystal',t);
+    // pedestals front row
+    this.drawPedestal(95,212,'bust',t); this.drawPedestal(385,212,'grid',t);
+    // curator desk + npc
+    this.drawCurator(t);
+    // plants (back)
+    this.plant(60,150); this.plant(420,150); this.plant(205,196); this.plant(275,196);
+    // player
+    this.drawPlayer(t);
+    // front plants (overlap player)
+    this.plant(40,288); this.plant(440,288);
+    // prompt
+    if(!this.state.open){ const n=this.nearEx(); if(n) this.drawPrompt(this.player.x,this.player.y-26,t); }
+    // ambient light + vignette
+    this.lightPool(240,70,160);
+    const g=ctx.createRadialGradient(240,150,80,240,160,280);
+    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.34)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,480,300);
+  }
+
+  lightPool(cx,cy,r){ const g=this.ctx.createRadialGradient(cx,cy,4,cx,cy,r); g.addColorStop(0,'rgba(246,235,203,0.10)'); g.addColorStop(1,'rgba(246,235,203,0)'); this.ctx.fillStyle=g; this.ctx.fillRect(cx-r,cy-r,r*2,r*2); }
+
+  drawFloor(){
+    const P=this.PAL, ctx=this.ctx;
+    this.px(8,60,464,236,P.floorA);
+    let bi=0;
+    for(let y=60;y<296;y+=12){ this.px(8,y,464,11,(bi%2?P.floorB:P.floorA)); this.px(8,y,464,1,P.floorHi); ctx.fillStyle=P.seam; ctx.fillRect(8,y+11,464,1); const off=(bi%2)*30; ctx.fillStyle=P.seam; for(let x=8+off;x<472;x+=60) ctx.fillRect(x,y,1,11); bi++; }
+    // central runner toward arch
+    this.px(214,64,52,232,P.runner); this.px(214,64,52,1,P.runnerHi); this.px(214,64,2,232,P.runnerHi);
+    this.px(216,66,2,230,P.accent); this.px(262,66,2,230,P.accent);
+    for(let y=72;y<296;y+=14){ this.px(220,y,40,1,'rgba(231,222,201,0.05)'); }
+  }
+
+  drawBackWall(t){
+    const P=this.PAL, ctx=this.ctx;
+    // wall gradient
+    const wg=ctx.createLinearGradient(0,8,0,62); wg.addColorStop(0,P.wallHi); wg.addColorStop(1,P.wallLo);
+    ctx.fillStyle=wg; ctx.fillRect(8,8,464,54);
+    // pilaster panel lines
+    ctx.fillStyle=P.panel; for(let x=40;x<472;x+=44) ctx.fillRect(x,12,1,40);
+    // chair rail + baseboard shadow onto floor
+    this.px(8,56,464,2,P.wood); this.px(8,56,464,1,P.woodHi); this.px(8,58,464,2,P.woodDk);
+    for(let i=0;i<5;i++){ ctx.fillStyle='rgba(22,20,15,'+(0.10-i*0.018)+')'; ctx.fillRect(8,60+i,464,1); }
+    // outer building frame
+    this.px(2,2,476,8,P.dark); this.px(2,290,476,8,P.dark); this.px(2,2,8,296,P.dark); this.px(470,2,8,296,P.dark);
+  }
+
+  drawColumns(){
+    const P=this.PAL;
+    [196,284].forEach(cx=>{
+      // shaft
+      this.px(cx-7,10,14,142,P.marble); this.px(cx-7,10,3,142,P.marbleHi); this.px(cx+4,10,3,142,P.marbleSh);
+      // fluting
+      for(let i=-4;i<=4;i+=2) this.px(cx+i,14,1,134,'rgba(22,20,15,0.06)');
+      // capital
+      this.px(cx-9,8,18,5,P.marble); this.px(cx-9,8,18,1,P.marbleHi); this.px(cx-9,12,18,1,P.marbleSh);
+      // base
+      this.px(cx-9,148,18,6,P.marble); this.px(cx-9,148,18,1,P.marbleHi); this.px(cx-9,153,18,1,P.marbleSh);
+      // floor shadow
+      this.ctx.fillStyle='rgba(22,20,15,0.16)'; this.ctx.fillRect(cx-10,154,20,4);
+    });
+  }
+
+  drawArch(t){
+    const P=this.PAL, ctx=this.ctx; const cx=240;
+    // niche recess
+    this.px(cx-30,6,60,60,'#1B1912');
+    this.px(cx-30,6,60,2,P.dark);
+    // arch ring (marble)
+    ctx.lineWidth=4; ctx.strokeStyle=P.marble;
+    ctx.beginPath(); ctx.moveTo(cx-30,66); ctx.lineTo(cx-30,30); ctx.arc(cx,30,30,Math.PI,0,false); ctx.lineTo(cx+30,66); ctx.stroke();
+    ctx.lineWidth=1; ctx.strokeStyle=P.marbleHi; ctx.stroke();
+    // keystone
+    this.px(cx-4,2,8,8,P.marble); this.px(cx-4,2,8,1,P.marbleHi);
+    // glow aura
+    const ag=ctx.createRadialGradient(cx,40,2,cx,40,34); ag.addColorStop(0,'rgba(224,52,31,0.34)'); ag.addColorStop(1,'rgba(224,52,31,0)');
+    ctx.fillStyle=ag; ctx.fillRect(cx-34,6,68,60);
+    // neural tree (vermilion) growing up from a base point
+    this.tree(cx,62,t);
+    // dais in front
+    this.px(cx-30,116,60,8,P.marbleSh); this.px(cx-30,116,60,1,P.marbleHi);
+    this.px(cx-26,112,52,5,P.marble); this.px(cx-26,112,52,1,P.marbleHi);
+    // altar shard
+    const fl=0.6+0.4*Math.sin(t*3);
+    ctx.fillStyle='rgba(224,52,31,'+(0.25*fl)+')'; ctx.fillRect(cx-6,96,12,18);
+    this.px(cx-1,98,2,14,P.accent); this.px(cx-2,102,4,6,P.accentHi); this.px(cx-1,96,2,2,P.accentHi);
+    // ropes
+    this.rope(cx-44,128); this.rope(cx+40,128);
+    this.placard(cx-10,126,this.state.nearId==='source');
+  }
+
+  tree(cx,baseY,t){
+    const ctx=this.ctx;
+    const branch=(x,y,ang,len,depth)=>{
+      if(depth<=0||len<2) return;
+      const sway=Math.sin(t*1.4+depth*0.7)*0.05;
+      const ex=x+Math.cos(ang+sway)*len, ey=y+Math.sin(ang+sway)*len;
+      const fl=0.55+0.45*Math.sin(t*2.2+depth);
+      ctx.lineWidth=Math.max(1,depth*0.5); ctx.strokeStyle='rgba(224,52,31,'+(0.18*fl)+')';
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(ex,ey); ctx.stroke();
+      ctx.lineWidth=1; ctx.strokeStyle='rgba(244,102,63,'+(0.5+0.4*fl)+')';
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(ex,ey); ctx.stroke();
+      if(depth<=2){ ctx.fillStyle='rgba(244,102,63,'+fl+')'; ctx.fillRect((ex|0),(ey|0),1,1); }
+      branch(ex,ey,ang-0.42,len*0.72,depth-1);
+      branch(ex,ey,ang+0.46,len*0.70,depth-1);
+      if(depth%2===0) branch(ex,ey,ang+0.02,len*0.6,depth-1);
+    };
+    branch(cx,baseY,-Math.PI/2,15,6);
+  }
+
+  // ---- pedestals ----
+  drawPedestal(cx,by,kind,t){
+    const P=this.PAL;
+    // 3/4 box body
+    const w=30,h=22; const x=cx-w/2, y=by-h;
+    this.ctx.fillStyle='rgba(22,20,15,0.22)'; this.ctx.fillRect(x-2,by+1,w+4,4);
+    this.px(x,y,w,h,P.marbleSh); this.px(x,y,w,3,P.marble); this.px(x,y,3,h,P.marbleHi); this.px(x+w-3,y,3,h,'#B7B0A0');
+    this.px(x,y+h-3,w,3,'#A8A18F');
+    // top plate
+    this.px(x-2,y-3,w+4,4,P.marble); this.px(x-2,y-3,w+4,1,P.marbleHi);
+    // exhibit object floats above top
+    const ox=cx, oy=y-12;
+    if(kind==='cube') this.objCube(ox,oy,t);
+    else if(kind==='crystal') this.objCrystal(ox,oy,t);
+    else if(kind==='bust') this.objBust(ox,oy,t);
+    else if(kind==='grid') this.objGrid(ox,oy,t);
+    // placard
+    const lit = (kind==='cube'&&this.state.nearId==='cube')||(kind==='crystal'&&this.state.nearId==='crystal')||(kind==='bust'&&this.state.nearId==='bust')||(kind==='grid'&&this.state.nearId==='grid');
+    this.placard(cx-10,by+2,lit);
+  }
+
+  rot3(p,ax,ay){ let x=p[0],y=p[1],z=p[2]; let c=Math.cos(ay),s=Math.sin(ay); let x1=x*c+z*s,z1=-x*s+z*c; let c2=Math.cos(ax),s2=Math.sin(ax); let y1=y*c2-z1*s2,z2=y*s2+z1*c2; return [x1,y1,z2]; }
+  wire(verts,edges,cx,cy,scale,ax,ay,col,glow){
+    const ctx=this.ctx; const Pj=verts.map(v=>{ const r=this.rot3(v,ax,ay); return [cx+r[0]*scale, cy+r[1]*scale*0.82]; });
+    ctx.lineWidth=2; ctx.strokeStyle=glow; ctx.beginPath(); edges.forEach(e=>{ctx.moveTo(Pj[e[0]][0],Pj[e[0]][1]); ctx.lineTo(Pj[e[1]][0],Pj[e[1]][1]);}); ctx.stroke();
+    ctx.lineWidth=1; ctx.strokeStyle=col; ctx.beginPath(); edges.forEach(e=>{ctx.moveTo(Pj[e[0]][0],Pj[e[0]][1]); ctx.lineTo(Pj[e[1]][0],Pj[e[1]][1]);}); ctx.stroke();
+    ctx.fillStyle=col; Pj.forEach(p=>ctx.fillRect((p[0]|0),(p[1]|0),1,1));
+  }
+  objCube(cx,cy,t){
+    const v=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+    const e=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    this.wire(v,e,cx,cy,11,t*0.5,t*0.7,this.PAL.cream,'rgba(231,222,201,0.18)');
+  }
+  objCrystal(cx,cy,t){
+    const v=[[0,-1.3,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1],[0,1.3,0]];
+    const e=[[0,1],[0,2],[0,3],[0,4],[5,1],[5,2],[5,3],[5,4],[1,2],[2,3],[3,4],[4,1]];
+    this.wire(v,e,cx,cy,12,t*0.4,t*0.8,this.PAL.cream,'rgba(231,222,201,0.18)');
+  }
+  objBust(cx,cy,t){
+    // ascii head hologram on a small dark slab
+    const P=this.PAL; const w=26,h=24,x=cx-w/2,y=cy-h+6;
+    this.px(x-1,y-1,w+2,h+2,P.dark); this.px(x,y,w,h,P.screen);
+    const bl=2; const em=0.7+0.3*Math.sin(t*0.5);
+    for(let yy=0;yy<h;yy+=bl)for(let xx=0;xx<w;xx+=bl){
+      const nx=(xx/w)*2-1, ny=(yy/h)*2-1; const d=this.headField(nx*0.92,ny); const inside=Math.max(0,Math.min(1,0.5-d*2.3));
+      let p=(Math.sin(nx*4+t)+Math.sin(ny*4-t*0.6))/2*0.5+0.5; let v=inside*em+p*(1-em)*0.4;
+      if(v>0.18){ const ramp=[P.screen,'#5A5343',P.cream]; this.px(x+xx,y+yy,bl,bl, v>0.5?P.cream:'#7C745E'); }
+    }
+  }
+  objGrid(cx,cy,t){
+    const P=this.PAL; const w=28,h=22,x=cx-w/2,y=cy-h+6; const ctx=this.ctx;
+    this.px(x-1,y-1,w+2,h+2,P.dark); this.px(x,y,w,h,P.screen);
+    const wx=x+w*0.5+Math.sin(t*0.9)*6, wy=y+h*0.5+Math.cos(t*1.1)*4, R=16,K=0.7;
+    const warp=(px,py)=>{const dx=wx-px,dy=wy-py,d=Math.hypot(dx,dy),f=1/(1+(d/R)*(d/R));return [px+dx*K*f,py+dy*K*f];};
+    ctx.lineWidth=1; ctx.strokeStyle='rgba(231,222,201,0.5)';
+    for(let gx=x+3;gx<=x+w-2;gx+=5){ctx.beginPath();for(let gy=y+2;gy<=y+h-2;gy+=2){const p=warp(gx,gy);if(gy===y+2)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}ctx.stroke();}
+    for(let gy=y+3;gy<=y+h-2;gy+=5){ctx.beginPath();for(let gx=x+2;gx<=x+w-2;gx+=2){const p=warp(gx,gy);if(gx===x+2)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}ctx.stroke();}
+    this.px((wx|0)-1,(wy|0)-1,2,2,P.accent);
+  }
+
+  // ---- wall frames (flat) ----
+  drawWallFrames(t){
+    const fr=[ [92,'fA'], [158,'fB'], [328,'fC'], [394,'fD'] ];
+    const kinds={fA:'dither',fB:'flow',fC:'stars',fD:'maze'};
+    fr.forEach(([cx,id])=>{ this.frame(cx,30,kinds[id],t,this.state.nearId===id); });
+  }
+  frame(cx,cy,kind,t,lit){
+    const P=this.PAL; const w=40,h=34,x=cx-w/2,y=cy-h/2;
+    // wood frame
+    this.px(x-3,y-3,w+6,h+6,lit?P.accentLo:P.wood); this.px(x-3,y-3,w+6,1,P.woodHi); this.px(x-3,y+h+2,w+6,1,P.woodDk);
+    this.px(x-1,y-1,w+2,h+2,P.dark); this.px(x,y,w,h,P.screen);
+    if(kind==='ascii') this.artAscii(x,y,w,h,t);
+    else if(kind==='flow') this.artFlow(x,y,w,h,t);
+    else if(kind==='dither') this.artDither(x,y,w,h,t);
+    else if(kind==='stars') this.artStars(x,y,w,h,t);
+    else if(kind==='maze') this.artMaze(x,y,w,h,t);
+    // placard on wall under frame
+    this.px(cx-7,y+h+5,14,4,P.placard); this.px(cx-7,y+h+5,14,1,'#fff');
+  }
+  artAscii(x,y,w,h,t){ const P=this.PAL; const bl=2; const em=0.55+0.45*Math.sin(t*0.3);
+    for(let yy=0;yy<h;yy+=bl)for(let xx=0;xx<w;xx+=bl){ const nx=(xx/w)*2-1,ny=(yy/h)*2-1; const d=this.headField(nx*0.9,ny); const inside=Math.max(0,Math.min(1,0.5-d*2.2));
+      let p=(Math.sin(nx*3+t*0.8)+Math.sin(ny*3.4-t*0.6)+Math.sin(Math.hypot(nx,ny)*5-t))/3*0.5+0.5; let v=p*(1-0.8*em)+inside*em; if(v<0.16)continue;
+      this.px(x+xx,y+yy,bl,bl, v>0.62?P.cream:(v>0.36?'#8C8470':'#3A382C')); } }
+  artDither(x,y,w,h,t){ const P=this.PAL; const cx=w*0.5,cy=h*0.46,R=Math.min(w,h)*0.5; const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+    for(let yy=0;yy<h;yy+=2)for(let xx=0;xx<w;xx+=2){ const nx=(xx-cx)/R,ny=(yy-cy)/R; const d=this.headField(nx*0.96,ny); const inside=Math.max(0,Math.min(1,0.5-d*2.3)); if(inside<=0.04)continue;
+      const sh=Math.max(0,Math.min(1,0.62-(nx+ny)*0.34)); const lum=inside*(1-0.7*sh)*0.92; const th=(bayer[(xx/2%4|0)+(yy/2%4|0)*4]+0.5)/16; if(lum>th) this.px(x+xx,y+yy,2,2,P.cream); } }
+  artStars(x,y,w,h,t){ const P=this.PAL; const ctx=this.ctx; const rnd=(i)=>{let s=Math.sin(i*127.1)*43758.5;return s-Math.floor(s);};
+    const pts=[]; for(let i=0;i<16;i++){ pts.push([x+4+rnd(i)*(w-8), y+4+rnd(i+99)*(h-8)]); }
+    ctx.strokeStyle='rgba(231,222,201,0.25)'; ctx.lineWidth=1; ctx.beginPath();
+    for(let i=0;i<7;i++){ ctx.moveTo(pts[i][0],pts[i][1]); ctx.lineTo(pts[i+1][0],pts[i+1][1]); } ctx.stroke();
+    pts.forEach((p,i)=>{ const tw=0.5+0.5*Math.sin(t*2+i); this.px(p[0],p[1],1,1, tw>0.6?P.cream:'#7C745E'); if(i%5===0&&tw>0.7){this.px(p[0]-1,p[1],3,1,P.cream);this.px(p[0],p[1]-1,1,3,P.cream);} });
+    this.px(x+w-9,y+5,1,1,P.accent); }
+  artMaze(x,y,w,h,t){ const P=this.PAL; const rnd=(i)=>{let s=Math.sin(i*91.7+Math.floor(t*0.5)*13.1)*43758.5;return s-Math.floor(s);};
+    for(let gy=2;gy<h-1;gy+=4)for(let gx=2;gx<w-1;gx+=4){ const i=gx*7+gy*13; if(rnd(i)<0.5) this.px(x+gx,y+gy,4,1,P.cream); else this.px(x+gx,y+gy,1,4,P.cream); }
+    this.px(x+2,y+2,2,2,P.accent); }
+  artFlow(x,y,w,h,t){ const P=this.PAL; const bl=2;
+    for(let yy=0;yy<h;yy+=bl)for(let xx=0;xx<w;xx+=bl){ const nx=(xx/w)*2-1,ny=(yy/h)*2-1;
+      let p=Math.sin(nx*4+t)+Math.sin(ny*4-t*0.7)+Math.sin((nx+ny)*3+t*0.5)+Math.sin(Math.hypot(nx,ny)*6-t); p=(p/4+1)/2;
+      this.px(x+xx,y+yy,bl,bl, p>0.66?P.cream:(p>0.42?'#8C8470':(p>0.22?'#3A382C':P.screen))); } }
+
+  // ---- curator robot ----
+  drawCurator(t){
+    const P=this.PAL; const cx=318, by=238;
+    // desk
+    this.ctx.fillStyle='rgba(22,20,15,0.20)'; this.ctx.fillRect(cx-28,by+2,56,5);
+    this.px(cx-26,by-12,52,18,P.wood); this.px(cx-26,by-12,52,2,P.woodHi); this.px(cx-26,by+4,52,2,P.woodDk);
+    this.px(cx-22,by-8,44,10,P.woodDk);
+    // terminal
+    this.px(cx-10,by-24,20,13,P.dark); this.px(cx-8,by-22,16,9,P.screen);
+    const fl=Math.sin(t*3)>0?P.accent:'#7C745E'; this.px(cx-6,by-20,3,1,fl); this.px(cx-6,by-18,9,1,'rgba(231,222,201,0.4)'); this.px(cx-6,by-16,6,1,'rgba(231,222,201,0.3)');
+    // robot behind desk
+    const rx=cx, ry=by-16;
+    this.px(rx-7,ry-14,14,12,P.metal); this.px(rx-7,ry-14,14,2,P.metalHi); this.px(rx+5,ry-14,2,12,P.metalDk);
+    this.px(rx-6,ry-12,12,8,P.visor); // visor
+    const blink=(Math.floor(t*1.3)%5===0)?1:0;
+    if(!blink){ this.px(rx-3,ry-9,2,2,P.accent); this.px(rx+1,ry-9,2,2,P.accent); }
+    this.px(rx-2,ry-16,4,2,P.metalDk); this.px(rx-1,ry-18,2,2,P.metal); // antenna
+    this.px(rx-9,ry-2,18,4,P.metal); this.px(rx-9,ry-2,18,1,P.metalHi); // shoulders
+    this.placard(cx-10,by+6,this.state.nearId==='curator');
+  }
+
+  rope(x,y){ const P=this.PAL; this.px(x,y-10,2,10,P.metalDk); this.px(x-1,y-12,4,2,'#caa44a'); // post
+    this.ctx.strokeStyle=P.accentLo; this.ctx.lineWidth=2; this.ctx.beginPath(); this.ctx.moveTo(x+2,y-9); this.ctx.quadraticCurveTo(x+22,y-3,x+42,y-9); this.ctx.stroke(); }
+
+  placard(x,y,lit){ const P=this.PAL; this.px(x,y,20,7,lit?P.accent:P.placard); this.px(x,y,20,1,lit?P.accentHi:'#fff'); this.px(x,y+6,20,1,P.placardSh);
+    this.px(x+2,y+2,16,1,lit?'rgba(255,255,255,0.7)':P.placardSh); this.px(x+2,y+4,11,1,lit?'rgba(255,255,255,0.5)':P.placardSh); }
+
+  plant(x,fy){ const P=this.PAL; this.ctx.fillStyle='rgba(22,20,15,0.18)'; this.ctx.fillRect(x-7,fy-1,18,3);
+    this.px(x-6,fy-9,15,2,'#8A784F'); this.px(x-6,fy-9,15,1,'#C0AC7E'); this.px(x-5,fy-7,13,7,'#A8956B'); this.px(x+6,fy-7,2,7,'#8A784F'); this.px(x-5,fy-7,1,7,'#C0AC7E'); this.px(x-4,fy-8,11,1,'#4a3f2c');
+    this.leaf(x-4,fy-22,-1); this.leaf(x+4,fy-24,1); this.leaf(x,fy-29,0); }
+  leaf(x,y,dir){ const P=this.PAL; this.px(x,y+6,1,8,P.greenDk); const ws=[2,4,6,6,4,2]; for(let i=0;i<6;i++){const wd=ws[i]; this.px(Math.round(x-wd/2+dir*2),y+i*2,wd,2,(i<2?P.greenHi:(i<4?P.green:P.greenDk)));} this.px(x+dir*2,y,1,11,P.greenHi); }
+
+  // ---- player (top-down, 4 dir) ----
+  drawPlayer(t){
+    const ctx=this.ctx, P=this.PAL, p=this.player; const x=Math.round(p.x), y=Math.round(p.y);
+    ctx.fillStyle='rgba(22,20,15,0.24)'; ctx.beginPath(); ctx.ellipse(x,y,7,3,0,0,6.2832); ctx.fill();
+    const fr=p.moving?p.frame:0; const sw=[0,2,0,-2][fr]; const bob=p.moving?[0,-1,0,-1][fr]:0;
+    const dir=p.dir; const mir=(dir==='left')?-1:1;
+    ctx.save(); ctx.translate(x, y+bob); if(dir==='left') ctx.scale(-1,1);
+    if(dir==='left'||dir==='right'){
+      // legs
+      this.px(-2, -7, 3, 7, P.coatLo); this.px(0+sw, -7, 3, 7, '#1d1b15');
+      this.px(-2,-1,3,2,'#0d0c08'); this.px(0+sw,-1,3,2,'#0d0c08');
+      // coat
+      this.px(-4,-19,9,12,P.coat); this.px(-4,-19,2,11,P.coatHi); this.px(3,-19,2,12,P.coatLo);
+      this.px(-5,-9,11,2,P.coat);
+      // scarf
+      this.px(-3,-20,7,2,P.accent); this.px(-3,-20,7,1,P.accentHi);
+      // arm
+      this.px(3,-18-(sw>0?1:0),2,7,P.coat); this.px(3,-12,2,2,P.skin);
+      // head profile
+      this.px(-2,-27,6,7,P.skin); this.px(3,-27,1,7,P.skinSh); this.px(-2,-27,1,7,P.skinSh);
+      this.px(-2,-28,6,2,P.hair); this.px(2,-23,1,1,P.dark);
+      // cap
+      this.px(-2,-29,6,2,P.accent); this.px(-1,-30,4,1,P.accentHi); this.px(4,-28,3,1,P.accent); this.px(4,-27,3,1,P.accentLo);
+    } else {
+      const facing = (dir==='down');
+      // legs
+      this.px(-3-sw,-7,3,7,'#1d1b15'); this.px(1+sw,-7,3,7,P.coatLo);
+      this.px(-3-sw,-1,3,2,'#0d0c08'); this.px(1+sw,-1,3,2,'#0d0c08');
+      // coat
+      this.px(-5,-19,11,12,P.coat); this.px(-5,-19,2,12,P.coatHi); this.px(4,-19,2,12,P.coatLo); this.px(0,-19,1,12,P.coatLo);
+      this.px(-6,-9,13,2,P.coat);
+      // arms
+      this.px(-7,-18+(sw<0?1:0),2,8,P.coat); this.px(5,-18+(sw>0?1:0),2,8,P.coat);
+      // scarf / collar
+      this.px(-4,-20,9,2,P.accent); this.px(-4,-20,9,1,P.accentHi);
+      // head
+      this.px(-3,-28,7,7,facing?P.skin:P.hair); this.px(-3,-28,7,2,P.hair);
+      if(facing){ this.px(-1,-24,1,1,P.dark); this.px(2,-24,1,1,P.dark); this.px(-3,-22,1,1,P.skinSh); this.px(3,-22,1,1,P.skinSh); }
+      else { this.px(-3,-26,7,3,P.hair); }
+      // cap
+      this.px(-3,-30,7,2,P.accent); this.px(-2,-31,5,1,P.accentHi); this.px(-3,-29,7,1,P.accentLo);
+      if(facing) this.px(-1,-29,3,1,P.accent);
+    }
+    ctx.restore();
+  }
+
+  drawPrompt(sx,sy,t){ const P=this.PAL; const bob=Math.round(Math.sin(t*5)*1.5); const x=Math.round(sx)-6, y=Math.round(sy)+bob;
+    this.px(x,y,13,11,P.dark); this.px(x+1,y+1,11,9,P.cream); this.px(x+5,y+11,3,2,P.dark); this.px(x+6,y+11,1,1,P.cream);
+    this.px(x+6,y+3,2,4,P.accent); this.px(x+6,y+8,2,2,P.accent); }
+
+  headField(x,y){ const e=(px,py,rx,ry)=>Math.hypot(px/rx,py/ry)-1; const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*0.25;};
+    let sk=e(x,y+0.30,0.52,0.60), jw=e(x-0.05,y-0.34,0.46,0.46); let d=smin(sk,jw,0.5); let no=e(x-0.52,y-0.02,0.17,0.13); return smin(d,no,0.18); }
+
+  buildMark(){ const N=7,pad=5,V=48,inner=V-2*pad,Wc=[0.28,0.34];
+    const node=(gx,gy)=>{const dx=Wc[0]-gx,dy=Wc[1]-gy,d=Math.hypot(dx,dy),f=0.64*Math.exp(-(d*d)/0.13);const x=gx+dx*f,y=gy+dy*f;return [pad+((x+1)/2)*inner,pad+((y+1)/2)*inner];};
+    const g=i=>(i/(N-1))*2-1; const lines=[];
+    for(let r=0;r<N;r++){let d='';for(let c=0;c<N;c++){const p=node(g(c),g(r));d+=(c?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2);}lines.push({d});}
+    for(let c=0;c<N;c++){let d='';for(let r=0;r<N;r++){const p=node(g(c),g(r));d+=(r?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2);}lines.push({d});}
+    const w=node(Wc[0],Wc[1]); return {lines,wx:w[0].toFixed(2),wy:w[1].toFixed(2)}; }
+
+  renderVals(){
+    if(!this._mark) this._mark=this.buildMark();
+    const s=this.state; const n=s.nearId!=null?this.EX.find(e=>e.id===s.nearId):null;
+    let title,tag,body,hint;
+    if(s.open&&n){ title=n.title; tag=n.tag; body=s.typed; hint='[ESC] close'; }
+    else if(n){ title=n.title; tag=n.tag; body='\u25B8 Press E to inspect.'; hint='\u2190 \u2192 \u2191 \u2193 walk the hall'; }
+    else { title='THE MUSEUM'; tag='2,847 works'; body='You are alone in the permanent collection. Walk with \u2190 \u2192 \u2191 \u2193 and press E before any work \u2014 or speak to the curator.'; hint='click the hall first, then use your keys'; }
+    return { accent:this.props.accent||'#E0341F', mark:this._mark, h:this.h, hudTitle:title, hudTag:tag, hudBody:body, hudHint:hint };
+  }
+}
+</script>
+</body>
+</html>

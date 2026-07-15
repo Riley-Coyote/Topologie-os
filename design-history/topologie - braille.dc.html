@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#C9C2B2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+</style>
+</helmet>
+<div id="lgb-root" style="--paper:#EAE3D2;--paper2:#F1EBDB;--ink:#1A1813;--mut:rgba(26,24,19,.46);--line:rgba(26,24,19,.16);--accent:#E0341F;--dark:#16140F;--page:#C9C2B2;font-family:'Archivo',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.05;mix-blend-mode:multiply;">
+    <filter id="lgbGrain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#lgbGrain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- HEADER -->
+  <header style="max-width:1380px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) clamp(18px,2vw,28px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Brand mark — exploration · No. 005</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Sheet 04 · braille · tactile · 8 studies</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(38px,8vw,118px);line-height:.86;letter-spacing:-.045em;margin:clamp(12px,2vw,26px) 0 0;">Topologie,<br>read by touch.</h1>
+    <p style="max-width:66ch;font-size:clamp(15px,1.5vw,20px);line-height:1.5;color:rgba(26,24,19,.7);margin:clamp(16px,2vw,26px) 0 0;text-wrap:pretty;">The name spelled in Grade-1 braille — nine six-dot cells, <strong>t·o·p·o·l·o·g·i·e</strong>. A field of points that resolves into language only if you know how to read it: a topology of meaning, encoded. Same paper-ink-vermilion grammar. The mark sits above the wordmark, so the curious decode it and everyone else just sees a clean constellation.</p>
+  </header>
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+
+  <!-- HERO — PRIMARY LOCKUP -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(26px,3.5vw,48px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 18px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);"><span>Fig. ✦ — Primary lockup</span><span>Braille over wordmark</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(26px,3.6vw,52px);padding:clamp(40px,6vw,96px) clamp(20px,4vw,56px);">
+        <svg viewBox="{{ hero.vb }}" style="width:min(760px,94%);height:auto;display:block;overflow:visible;">
+          <sc-for list="{{ hero.dots }}" as="d" hint-placeholder-count="27"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+        </svg>
+        <span style="font-weight:800;font-size:clamp(34px,6.6vw,84px);letter-spacing:-.045em;line-height:1;text-transform:lowercase;">topologie</span>
+      </div>
+      <figcaption style="border-top:1px solid var(--line);padding:13px 18px;font-size:13.5px;line-height:1.45;color:rgba(26,24,19,.74);max-width:78ch;"><strong>The primary mark.</strong> Pure raised dots, no decoration — the braille reads first as rhythm, then as the name. Monochrome ink on paper; works at any size down to the cells staying legible.</figcaption>
+    </figure>
+  </section>
+
+  <!-- A — LOCKUPS -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">A</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Lockups</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Ghost grid · topo · accent</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- A1 ghost grid -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·01</span><span>Ghost grid</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(28px,4vw,56px);min-height:220px;">
+          <svg viewBox="{{ ghost.vb }}" style="width:min(440px,90%);height:auto;display:block;overflow:visible;">
+            <sc-for list="{{ ghost.dots }}" as="d" hint-placeholder-count="54"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The cell, made visible.</strong> Empty positions held as faint rings — the full 2×3 lattice shows, raised dots sit inside it. Reads more instrument, more technical.</figcaption>
+      </figure>
+
+      <!-- A2 topo + english -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·02</span><span>topo · alt</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.4vw,30px);padding:clamp(28px,4vw,52px);min-height:220px;">
+          <svg viewBox="{{ topo.vb }}" style="width:min(300px,72%);height:auto;display:block;overflow:visible;">
+            <sc-for list="{{ topo.dots }}" as="d" hint-placeholder-count="13"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(26px,3.6vw,40px);letter-spacing:-.04em;line-height:1;text-transform:lowercase;">topologie</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Short mark, full name.</strong> Just <em>topo</em> in braille — four cells, compact and balanced — with the wordmark spelling it out beneath. Your suggested alternate.</figcaption>
+      </figure>
+
+      <!-- A3 accent -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·03</span><span>Accent</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.4vw,30px);padding:clamp(28px,4vw,52px);min-height:220px;">
+          <svg viewBox="{{ accentB.vb }}" style="width:min(440px,92%);height:auto;display:block;overflow:visible;">
+            <sc-for list="{{ accentB.dots }}" as="d" hint-placeholder-count="27"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3.4vw,38px);letter-spacing:-.04em;line-height:1;text-transform:lowercase;">top<span style="color:var(--accent);">o</span>logie</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>One cell burns.</strong> The second <em>o</em> goes vermilion in both braille and wordmark — ties the mark to the house red without breaking the monochrome calm.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- B — MONOGRAMS -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">B</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Monograms</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Icon · avatar · stamp</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- B1 single t -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·01</span><span>Cell · t</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(24px,3.4vw,44px);min-height:200px;">
+          <svg viewBox="{{ monoT.vb }}" style="width:min(120px,52%);height:auto;display:block;overflow:visible;">
+            <sc-for list="{{ monoT.dots }}" as="d" hint-placeholder-count="4"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>One letter, one cell.</strong> The braille <em>t</em> as a standalone icon — four dots, perfectly square footprint. App tile, favicon, embossed seal.</figcaption>
+      </figure>
+
+      <!-- B2 to -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·02</span><span>Cells · to</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(24px,3.4vw,44px);min-height:200px;">
+          <svg viewBox="{{ monoTo.vb }}" style="width:min(180px,68%);height:auto;display:block;overflow:visible;">
+            <sc-for list="{{ monoTo.dots }}" as="d" hint-placeholder-count="7"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Two-cell monogram.</strong> <em>to</em> — a touch wider, more obviously a pair of cells. Good where the single <em>t</em> reads too sparse.</figcaption>
+      </figure>
+
+      <!-- B3 t on dark -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. B·03</span><span>Tile · reversed</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(24px,3.4vw,44px);min-height:200px;">
+          <svg viewBox="{{ monoTdark.vb }}" style="width:min(120px,52%);height:auto;display:block;overflow:visible;">
+            <sc-for list="{{ monoTdark.dots }}" as="d" hint-placeholder-count="4"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>Reversed icon.</strong> The <em>t</em> cell in paper on near-black — the app-icon form. Dots glow like a control panel.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- C — REVERSED -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(40px,6vw,90px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">C</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Reversed</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">On dark · horizontal</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- C1 dark full lockup -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. C·01</span><span>Reversed lockup</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,3vw,38px);padding:clamp(36px,5vw,72px) clamp(20px,4vw,48px);min-height:240px;">
+          <svg viewBox="{{ darkFull.vb }}" style="width:min(560px,92%);height:auto;display:block;overflow:visible;">
+            <sc-for list="{{ darkFull.dots }}" as="d" hint-placeholder-count="27"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(28px,4.4vw,52px);letter-spacing:-.045em;line-height:1;text-transform:lowercase;color:var(--paper);">topologie</span>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>Night mode.</strong> The primary lockup reversed — paper dots on near-black. Where the brand lives on screens and spines.</figcaption>
+      </figure>
+
+      <!-- C2 horizontal lockup -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. C·02</span><span>Horizontal</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,34px);padding:clamp(32px,4vw,60px) clamp(20px,4vw,48px);min-height:240px;">
+          <svg viewBox="{{ monoTdark2.vb }}" style="width:clamp(48px,7vw,72px);height:auto;display:block;flex:none;overflow:visible;">
+            <sc-for list="{{ monoTdark2.dots }}" as="d" hint-placeholder-count="4"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+          <span style="width:1px;align-self:stretch;background:rgba(241,235,219,.18);"></span>
+          <span style="font-weight:800;font-size:clamp(28px,4.6vw,54px);letter-spacing:-.045em;line-height:1;text-transform:lowercase;color:var(--paper);">topologie</span>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>Side by side.</strong> The <em>t</em> cell as a mark beside the wordmark, divided by a hairline — for headers, footers, and narrow horizontal spaces.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+  <footer style="max-width:1380px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(20px,5vw,64px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);">
+    <span>topologie © MMXXVI — mark studies · sheet 04 · braille</span>
+    <span>Point &amp; curate · I'll tighten the winner</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1380, &quot;height&quot;: 1860 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#1A1813&quot;] },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  componentDidMount(){ this.applyAccent(); }
+  componentDidUpdate(){ this.applyAccent(); }
+  applyAccent(){ const r=document.getElementById('lgb-root'); if(r) r.style.setProperty('--accent', this.props.accent || '#E0341F'); }
+
+  // Grade-1 braille: dot positions per letter (cell numbered 1 4 / 2 5 / 3 6)
+  static LET = {
+    a:[1], b:[1,2], c:[1,4], d:[1,4,5], e:[1,5], f:[1,2,4], g:[1,2,4,5], h:[1,2,5],
+    i:[2,4], j:[2,4,5], k:[1,3], l:[1,2,3], m:[1,3,4], n:[1,3,4,5], o:[1,3,5],
+    p:[1,2,3,4], q:[1,2,3,4,5], r:[1,2,3,5], s:[2,3,4], t:[2,3,4,5], u:[1,3,6],
+    v:[1,2,3,6], w:[2,4,5,6], x:[1,3,4,6], y:[1,3,4,5,6], z:[1,3,5,6]
+  };
+  static POS = [[1,0,0],[2,0,1],[3,0,2],[4,1,0],[5,1,1],[6,1,2]];
+
+  // Build dot geometry for a word. Returns {vb, dots:[{x,y,r,fill}]}.
+  make(word, opts){
+    opts = opts || {};
+    const dotR = 10;
+    const col = 2.7*dotR;        // horizontal gap between a cell's two columns
+    const row = 2.7*dotR;        // vertical gap between rows
+    const cellGap = 2.6*dotR;    // empty space between adjacent cells
+    const adv = col + cellGap;   // distance from one cell's col0 to the next cell's col0
+    const pad = dotR*1.7;
+    const ghost = !!opts.ghost;
+    const onColor = opts.onColor || 'var(--ink)';
+    const ghostColor = opts.ghostColor || 'var(--line)';
+    const accentColor = opts.accentColor || 'var(--accent)';
+    const accentCell = (opts.accentCell == null) ? -1 : opts.accentCell;
+    const dots = [];
+    const letters = word.split('');
+    letters.forEach((ch, ci) => {
+      const on = new Set(Component.LET[ch] || []);
+      const baseX = ci * adv;
+      Component.POS.forEach(([p, c, r]) => {
+        const x = pad + baseX + c*col;
+        const y = pad + r*row;
+        if(on.has(p)){
+          const acc = (ci === accentCell);
+          dots.push({ x:x.toFixed(2), y:y.toFixed(2), r:dotR, fill: acc ? accentColor : onColor });
+        } else if(ghost){
+          dots.push({ x:x.toFixed(2), y:y.toFixed(2), r:(dotR*0.32).toFixed(2), fill: ghostColor });
+        }
+      });
+    });
+    const w = pad*2 + (letters.length-1)*adv + col;
+    const h = pad*2 + 2*row;
+    return { vb: '0 0 ' + w.toFixed(2) + ' ' + h.toFixed(2), dots };
+  }
+
+  renderVals(){
+    if(!this._geo){
+      const dark = { onColor:'var(--paper)', ghostColor:'rgba(241,235,219,.18)' };
+      this._geo = {
+        hero:       this.make('topologie'),
+        ghost:      this.make('topologie', { ghost:true }),
+        topo:       this.make('topo'),
+        accentB:    this.make('topologie', { accentCell:3 }),
+        monoT:      this.make('t'),
+        monoTo:     this.make('to'),
+        monoTdark:  this.make('t', dark),
+        monoTdark2: this.make('t', dark),
+        darkFull:   this.make('topologie', dark)
+      };
+    }
+    return {
+      grain: this.props.grain !== false,
+      accent: this.props.accent || '#E0341F',
+      ...this._geo
+    };
+  }
+}
+</script>
+</body>
+</html>

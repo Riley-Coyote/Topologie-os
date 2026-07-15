@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#C9C2B2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+</style>
+</helmet>
+<div id="topo-root" style="--paper:#EAE3D2;--paper2:#F1EBDB;--ink:#1A1813;--mut:rgba(26,24,19,.46);--line:rgba(26,24,19,.15);--accent:#E0341F;--dark:#16140F;--page:#C9C2B2;font-family:'Archivo',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.045;mix-blend-mode:multiply;">
+    <filter id="topoGrain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#topoGrain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- HEADER -->
+  <header style="max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,56px) clamp(18px,2vw,26px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Brand mark — exploration · No. 009</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">φ = 1.61803… · the deepest reading</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(38px,8vw,112px);line-height:.86;letter-spacing:-.045em;margin:clamp(12px,2vw,24px) 0 0;">Topology<span style="color:var(--accent);">,</span> properly.</h1>
+    <p style="max-width:72ch;font-size:clamp(15px,1.5vw,19px);line-height:1.5;color:rgba(26,24,19,.7);margin:clamp(16px,2vw,24px) 0 0;">Sheet 08 read φ as <em>shape</em>. This one reads it as <em>topology</em> — knots, surfaces, deformations, aperiodic order — and shows that in every case the golden ratio is not decoration but the structural reason the figure works. Five marks where the maths is the logo, and the logo is true.</p>
+  </header>
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+
+  <!-- ============ 01 · KNOT ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">01</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Knot</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">The (3,5) torus knot · winding numbers 3 &amp; 5</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>T·01</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(228px,78%);height:auto;display:block;overflow:visible;">
+            <path d="{{ knot.base }}" style="fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <g style="fill:none;stroke:var(--paper);stroke-linecap:round;"><sc-for list="{{ knot.cuts }}" as="c" hint-placeholder-count="18"><path d="{{ c }}" style="stroke-width:3.8;"></path></sc-for></g>
+            <g style="fill:none;stroke:var(--ink);stroke-linecap:round;"><sc-for list="{{ knot.caps }}" as="c" hint-placeholder-count="18"><path d="{{ c }}" style="stroke-width:1.8;"></path></sc-for></g>
+            <circle cx="{{ knot.dot.x }}" cy="{{ knot.dot.y }}" r="2.8" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>T·01·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(228px,78%);height:auto;display:block;overflow:visible;">
+            <path d="{{ knot.base }}" style="fill:none;stroke:var(--paper);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <g style="fill:none;stroke:var(--dark);stroke-linecap:round;"><sc-for list="{{ knot.cuts }}" as="c" hint-placeholder-count="18"><path d="{{ c }}" style="stroke-width:3.8;"></path></sc-for></g>
+            <g style="fill:none;stroke:var(--paper);stroke-linecap:round;"><sc-for list="{{ knot.caps }}" as="c" hint-placeholder-count="18"><path d="{{ c }}" style="stroke-width:1.8;"></path></sc-for></g>
+            <circle cx="{{ knot.dot.x }}" cy="{{ knot.dot.y }}" r="2.8" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>T·01·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(116px,42%);height:auto;display:block;overflow:visible;">
+            <path d="{{ knot.base }}" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <g style="fill:none;stroke:var(--paper);stroke-linecap:round;"><sc-for list="{{ knot.cuts }}" as="c" hint-placeholder-count="18"><path d="{{ c }}" style="stroke-width:4;"></path></sc-for></g>
+            <g style="fill:none;stroke:var(--ink);stroke-linecap:round;"><sc-for list="{{ knot.caps }}" as="c" hint-placeholder-count="18"><path d="{{ c }}" style="stroke-width:2;"></path></sc-for></g>
+            <circle cx="{{ knot.dot.x }}" cy="{{ knot.dot.y }}" r="3.4" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:300;font-size:clamp(22px,2.7vw,30px);letter-spacing:.42em;padding-left:.42em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">One closed loop on the surface of a torus, going round the hole 3 times and through it 5 — consecutive Fibonacci numbers, coprime, so the strand never meets a join and the knot is genuinely knotted. The over/under is computed from true depth, not faked. The hardest single idea to draw, and the most unmistakably <em>topology</em>.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 02 · WINDING ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">02</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Winding</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Slope = φ on the flat torus · the line that never closes</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>T·02</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(228px,78%);height:auto;display:block;overflow:visible;">
+            <rect x="14" y="14" width="72" height="72" style="fill:none;stroke:var(--ink);stroke-width:1.1;"></rect>
+            <g style="fill:none;stroke:var(--ink);stroke-width:1.15;stroke-linecap:round;"><sc-for list="{{ wind.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ wind.start.x }}" cy="{{ wind.start.y }}" r="2.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>T·02·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(228px,78%);height:auto;display:block;overflow:visible;">
+            <rect x="14" y="14" width="72" height="72" style="fill:none;stroke:rgba(241,235,219,.5);stroke-width:1.1;"></rect>
+            <g style="fill:none;stroke:rgba(241,235,219,.88);stroke-width:1.15;stroke-linecap:round;"><sc-for list="{{ wind.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ wind.start.x }}" cy="{{ wind.start.y }}" r="2.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>T·02·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(112px,42%);height:auto;display:block;overflow:visible;">
+            <rect x="14" y="14" width="72" height="72" style="fill:none;stroke:var(--ink);stroke-width:1.6;"></rect>
+            <g style="fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;"><sc-for list="{{ wind.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ wind.start.x }}" cy="{{ wind.start.y }}" r="3.4" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">The square is a torus — glue top to bottom, left to right — and a straight trajectory is launched across it at the golden slope. Because φ is the <em>most irrational</em> number, the line wraps forever and never lands on itself, eventually passing arbitrarily close to every point. The most economical figure in the set: one straight line, infinite consequence.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 03 · HOMEOMORPHY ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">03</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Homeomorphy</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Your spiral ≅ a circle · same curve, relaxed</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;grid-column:1 / -1;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>The deformation — primary</span><span>T·03</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,30px);flex-wrap:nowrap;padding:clamp(30px,4vw,56px) clamp(16px,3vw,40px);min-height:220px;">
+          <sc-for list="{{ morph.frames }}" as="f" hint-placeholder-count="4">
+            <svg viewBox="0 0 100 100" style="width:min(150px,22%);height:auto;display:block;overflow:visible;flex:none;">
+              <path d="{{ f.d }}" style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;"></path>
+              <circle cx="{{ morph.pole.x }}" cy="{{ morph.pole.y }}" r="2.6" style="fill:var(--accent);"></circle>
+            </svg>
+            <sc-if value="{{ f.sep }}" hint-placeholder-val="{{ true }}"><span style="font-family:'IBM Plex Mono',monospace;font-size:clamp(16px,2vw,26px);color:var(--mut);flex:none;">≅</span></sc-if>
+          </sc-for>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Resolved — reversed</span><span>T·03·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:230px;">
+          <svg viewBox="0 0 100 100" style="width:min(190px,70%);height:auto;display:block;overflow:visible;">
+            <path d="{{ morph.spiral }}" style="fill:none;stroke:rgba(241,235,219,.9);stroke-width:1.5;stroke-linecap:round;"></path>
+            <circle cx="{{ morph.pole.x }}" cy="{{ morph.pole.y }}" r="2.8" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Lockup</span><span>T·03·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:clamp(34px,4.5vw,58px);min-height:230px;">
+          <svg viewBox="0 0 100 100" style="width:min(112px,44%);height:auto;display:block;overflow:visible;">
+            <path d="{{ morph.spiral }}" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;"></path>
+            <circle cx="{{ morph.pole.x }}" cy="{{ morph.pole.y }}" r="3.2" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">The single idea the name is built on, made literal: a topologist sees no difference between your golden spiral and a plain circle — one relaxes continuously into the other without cutting. Read left to right it's a story (φ unwinding to its limit); read as a logo, the leftmost frame is the mark and the brand <em>is</em> the act of deformation.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 04 · APERIODIC ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">04</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Aperiodic</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Penrose rhombs · diagonals in ratio φ · five-fold</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>T·04</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(224px,76%);height:auto;display:block;overflow:visible;">
+            <g style="stroke:var(--ink);stroke-width:1.15;stroke-linejoin:round;"><sc-for list="{{ penrose }}" as="r" hint-placeholder-count="10"><path d="{{ r.d }}" style="fill:{{ r.fill }};"></path></sc-for></g>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>T·04·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(224px,76%);height:auto;display:block;overflow:visible;">
+            <g style="stroke:rgba(241,235,219,.85);stroke-width:1.15;stroke-linejoin:round;"><sc-for list="{{ penroseDark }}" as="r" hint-placeholder-count="10"><path d="{{ r.d }}" style="fill:{{ r.fill }};"></path></sc-for></g>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>T·04·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(114px,42%);height:auto;display:block;overflow:visible;">
+            <g style="stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round;"><sc-for list="{{ penrose }}" as="r" hint-placeholder-count="10"><path d="{{ r.d }}" style="fill:{{ r.fill }};"></path></sc-for></g>
+          </svg>
+          <span style="font-weight:300;font-size:clamp(22px,2.7vw,30px);letter-spacing:.42em;padding-left:.42em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">Penrose's fat and thin rhombs — the only shapes that tile the plane forever with five-fold symmetry but <em>never</em> repeat. Each rhomb's diagonals sit in golden ratio, and the tiles appear at frequencies that converge on φ. A star patch of them is the most ornamental mark here, yet every angle is forced by the same constant.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 05 · ONE-SIDED ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">05</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">One-sided</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Möbius edge · radius : width = φ · loops twice</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>T·05</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(226px,78%);height:auto;display:block;overflow:visible;">
+            <path d="{{ mobius.base }}" style="fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <g style="fill:none;stroke:var(--paper);stroke-linecap:round;"><sc-for list="{{ mobius.cuts }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:3.6;"></path></sc-for></g>
+            <g style="fill:none;stroke:var(--ink);stroke-linecap:round;"><sc-for list="{{ mobius.caps }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:1.7;"></path></sc-for></g>
+            <circle cx="{{ mobius.dot.x }}" cy="{{ mobius.dot.y }}" r="2.8" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>T·05·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(226px,78%);height:auto;display:block;overflow:visible;">
+            <path d="{{ mobius.base }}" style="fill:none;stroke:var(--paper);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <g style="fill:none;stroke:var(--dark);stroke-linecap:round;"><sc-for list="{{ mobius.cuts }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:3.6;"></path></sc-for></g>
+            <g style="fill:none;stroke:var(--paper);stroke-linecap:round;"><sc-for list="{{ mobius.caps }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:1.7;"></path></sc-for></g>
+            <circle cx="{{ mobius.dot.x }}" cy="{{ mobius.dot.y }}" r="2.8" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Mono glyph · favicon</span><span>T·05·G</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,34px);padding:clamp(34px,4.5vw,58px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(104px,40%);height:auto;display:block;overflow:visible;">
+            <path d="{{ mobius.base }}" style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <g style="fill:none;stroke:var(--paper);stroke-linecap:round;"><sc-for list="{{ mobius.cuts }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:4;"></path></sc-for></g>
+            <g style="fill:none;stroke:var(--ink);stroke-linecap:round;"><sc-for list="{{ mobius.caps }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:2;"></path></sc-for></g>
+            <circle cx="{{ mobius.dot.x }}" cy="{{ mobius.dot.y }}" r="3.4" style="fill:var(--accent);"></circle>
+          </svg>
+          <div style="width:64px;height:64px;border-radius:13px;background:var(--ink);display:flex;align-items:center;justify-content:center;">
+            <svg viewBox="0 0 100 100" style="width:74%;height:74%;display:block;overflow:visible;">
+              <path d="{{ mobius.base }}" style="fill:none;stroke:var(--paper);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;"></path>
+              <g style="fill:none;stroke:var(--ink);stroke-linecap:round;"><sc-for list="{{ mobius.cuts }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:5;"></path></sc-for></g>
+              <g style="fill:none;stroke:var(--paper);stroke-linecap:round;"><sc-for list="{{ mobius.caps }}" as="c" hint-placeholder-count="16"><path d="{{ c }}" style="stroke-width:2.4;"></path></sc-for></g>
+            </svg>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">A Möbius band has one side and one edge — and this mark draws only that edge: a single line that travels the loop <em>twice</em> before closing, the simplest object that confounds inside-from-outside. Band radius to width is set at φ, so even the proportion is golden. Reads as a confident monogram; detaches cleanly as a favicon.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+  <footer style="max-width:1280px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(20px,5vw,56px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);">
+    <span>topologie © MMXXVI — topology × fibonacci · sheet 09</span>
+    <span>Five marks · name the one to develop</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 3000 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#1A1813&quot;] },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  componentDidMount(){ this.applyAccent(); }
+  componentDidUpdate(){ this.applyAccent(); }
+  applyAccent(){ const r=document.getElementById('topo-root'); if(r) r.style.setProperty('--accent', this.props.accent || '#E0341F'); }
+
+  // ---- continuous line + over/under cut only at true crossings ----
+  seg(x,y,ang,len){
+    const dx=Math.cos(ang)*len, dy=Math.sin(ang)*len;
+    return 'M'+(x-dx).toFixed(2)+' '+(y-dy).toFixed(2)+'L'+(x+dx).toFixed(2)+' '+(y+dy).toFixed(2);
+  }
+  segInt(p1,p2,p3,p4){
+    const r1=p2.x-p1.x, r2=p2.y-p1.y, s1=p4.x-p3.x, s2=p4.y-p3.y;
+    const den=r1*s2-r2*s1; if(Math.abs(den)<1e-9) return null;
+    const t=((p3.x-p1.x)*s2-(p3.y-p1.y)*s1)/den;
+    const u=((p3.x-p1.x)*r2-(p3.y-p1.y)*r1)/den;
+    if(t<=0||t>=1||u<=0||u>=1) return null;
+    return { t, u, x:p1.x+t*r1, y:p1.y+t*r2 };
+  }
+  crossWeave(pts, wc, wi){
+    const n=pts.length;
+    let base='';
+    for(let i=0;i<n;i++) base+=(i?'L':'M')+pts[i].x.toFixed(2)+' '+pts[i].y.toFixed(2);
+    base+='Z';
+    const cuts=[], caps=[], cutLen=wc*0.62, capLen=wc*0.62+wi*0.9;
+    for(let i=0;i<n;i++){
+      const p1=pts[i], p2=pts[(i+1)%n];
+      for(let j=i+1;j<n;j++){
+        const dd=Math.min(Math.abs(i-j), n-Math.abs(i-j));
+        if(dd<3) continue;
+        const p3=pts[j], p4=pts[(j+1)%n];
+        const X=this.segInt(p1,p2,p3,p4); if(!X) continue;
+        const dA=p1.depth+(p2.depth-p1.depth)*X.t;
+        const dB=p3.depth+(p4.depth-p3.depth)*X.u;
+        const under = dA<dB ? [p1,p2] : [p3,p4];
+        const over  = dA<dB ? [p3,p4] : [p1,p2];
+        const ua=Math.atan2(under[1].y-under[0].y, under[1].x-under[0].x);
+        const oa=Math.atan2(over[1].y-over[0].y, over[1].x-over[0].x);
+        cuts.push(this.seg(X.x,X.y,ua,cutLen));
+        caps.push(this.seg(X.x,X.y,oa,capLen));
+      }
+    }
+    return { base, cuts, caps };
+  }
+  frontDot(pts){
+    let bi=0; for(let i=1;i<pts.length;i++) if(pts[i].depth>pts[bi].depth) bi=i;
+    return { x:pts[bi].x.toFixed(2), y:pts[bi].y.toFixed(2) };
+  }
+
+  // ---- 01 (3,5) torus knot ----
+  knotPts(M){
+    const p=3,q=5,R=27,r=10.5,tilt=0.62,cx=50,cy=50,pts=[];
+    for(let i=0;i<M;i++){
+      const th=2*Math.PI*i/M;
+      const a=R+r*Math.cos(q*th);
+      const X=a*Math.cos(p*th), Y=a*Math.sin(p*th), Z=r*Math.sin(q*th);
+      pts.push({ x:cx+X, y:cy+Y*Math.cos(tilt)-Z*Math.sin(tilt), depth:Y*Math.sin(tilt)+Z*Math.cos(tilt) });
+    }
+    return pts;
+  }
+
+  // ---- 02 golden winding on flat torus ----
+  windField(){
+    const lo=14, L=72, slope=(Math.sqrt(5)-1)/2; // 0.618...
+    const ang=Math.atan2(slope,1), dx=Math.cos(ang), dy=Math.sin(ang);
+    let x0=L*0.04, y0=L*0.30;
+    const lines=[]; let cur=''; let pmx=null, pmy=null;
+    const tMax=L*13, step=0.45;
+    let startSX=lo+x0, startSY=lo+y0;
+    for(let t=0;t<=tMax;t+=step){
+      const X=x0+dx*t, Y=y0+dy*t;
+      const mx=((X%L)+L)%L, my=((Y%L)+L)%L;
+      const sx=lo+mx, sy=lo+my;
+      if(pmx!==null && (Math.abs(mx-pmx)>L*0.5 || Math.abs(my-pmy)>L*0.5)){
+        if(cur) lines.push(cur); cur='';
+      }
+      cur += (cur?'L':'M')+sx.toFixed(2)+' '+sy.toFixed(2);
+      pmx=mx; pmy=my;
+    }
+    if(cur) lines.push(cur);
+    return { lines, start:{ x:startSX.toFixed(2), y:startSY.toFixed(2) } };
+  }
+
+  // ---- 03 spiral -> circle homeomorphy ----
+  morphFrames(){
+    const cx=50, cy=51, K=4, N=210;
+    const b=Math.log(1.6180339887)/(Math.PI/2);
+    const t0=0.0, t1=Math.PI*3.7, a=0.85, Rc=25;
+    const frames=[];
+    for(let f=0;f<K;f++){
+      const s=f/(K-1), e=s*s*(3-2*s); // smoothstep
+      let d='';
+      for(let i=0;i<=N;i++){
+        const u=i/N, t=t0+(t1-t0)*u, ph=t-Math.PI/2;
+        const rr=a*Math.exp(b*t);
+        const sx=cx+rr*Math.cos(ph), sy=cy+rr*Math.sin(ph);
+        const cxp=cx+Rc*Math.cos(ph), cyp=cy+Rc*Math.sin(ph);
+        const x=sx*(1-e)+cxp*e, y=sy*(1-e)+cyp*e;
+        d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);
+      }
+      frames.push(d);
+    }
+    const objs = frames.map((d,i)=>({ d, sep: i<frames.length-1 }));
+    return { frames:objs, spiral:frames[0], pole:{ x:cx, y:cy } };
+  }
+
+  // ---- 04 Penrose sun patch (5 fat + 5 thin) ----
+  penroseTiles(darkBg){
+    const s=23.5, cx=50, cy=50;
+    const dir=(deg)=>{ const a=deg*Math.PI/180; return [Math.cos(a), Math.sin(a)]; };
+    const rot=-90;
+    const A=k=>{ const d=dir(72*k+rot); return [cx+s*d[0], cy+s*d[1]]; };
+    const D=k=>{ const d1=dir(72*k+rot), d2=dir(72*(k+1)+rot); return [cx+s*(d1[0]+d2[0]), cy+s*(d1[1]+d2[1])]; };
+    const tiles=[];
+    const accentK=0; // one fat rhomb red
+    for(let k=0;k<5;k++){
+      const C=[cx,cy], a=A(k), d=D(k), b=A(k+1);
+      const fill = k===accentK ? 'var(--accent)' : 'none';
+      tiles.push({ d:`M${C[0].toFixed(2)} ${C[1].toFixed(2)}L${a[0].toFixed(2)} ${a[1].toFixed(2)}L${d[0].toFixed(2)} ${d[1].toFixed(2)}L${b[0].toFixed(2)} ${b[1].toFixed(2)}Z`, fill });
+    }
+    for(let k=0;k<5;k++){
+      const ak=A(k), dp=D(k-1), dk=D(k);
+      const o=[dp[0]+dk[0]-ak[0], dp[1]+dk[1]-ak[1]];
+      tiles.push({ d:`M${ak[0].toFixed(2)} ${ak[1].toFixed(2)}L${dp[0].toFixed(2)} ${dp[1].toFixed(2)}L${o[0].toFixed(2)} ${o[1].toFixed(2)}L${dk[0].toFixed(2)} ${dk[1].toFixed(2)}Z`, fill:'none' });
+    }
+    return tiles;
+  }
+
+  // ---- 05 Möbius single edge ----
+  mobiusPts(M){
+    const Rm=22, w=Rm/1.6180339887, tilt=0.52, cx=50, cy=50, pts=[];
+    for(let i=0;i<M;i++){
+      const u=4*Math.PI*i/M;
+      const a=Rm+w*Math.cos(u/2);
+      const X=a*Math.cos(u), Y=a*Math.sin(u), Z=w*Math.sin(u/2);
+      pts.push({ x:cx+X, y:cy+Y*Math.cos(tilt)-Z*Math.sin(tilt), depth:Y*Math.sin(tilt)+Z*Math.cos(tilt) });
+    }
+    return pts;
+  }
+
+  renderVals(){
+    if(!this._geo){
+      const kp=this.knotPts(240);
+      const mp=this.mobiusPts(220);
+      this._geo = {
+        knot: { ...this.crossWeave(kp,3.8,1.8), dot:this.frontDot(kp) },
+        wind: this.windField(),
+        morph: this.morphFrames(),
+        penrose: this.penroseTiles(false),
+        penroseDark: this.penroseTiles(true),
+        mobius: { ...this.crossWeave(mp,3.6,1.7), dot:this.frontDot(mp) }
+      };
+    }
+    return { grain: this.props.grain !== false, accent: this.props.accent || '#E0341F', ...this._geo };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* ==========================================================================
+   PIXEL DIORAMA ENGINE — cabinet chrome + HUD
+   Retheme via the :root variables. All the "game feel" lives in engine.js;
+   this is just the frame around it.
+   ========================================================================== */
+:root {
+  --void: #08090c;
+  --void-2: #0c0d10;
+  --ink: #e9e7e0;
+  --dim: #9a9da3;
+  --faint: #5a5e66;
+  --hair: #23262c;
+  --glow: #cdd8ea;
+  --accent: #e0341f;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --disp: "Archivo", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+}
+
+.dio { position: relative; background: var(--void-2); border: 1px solid var(--hair); outline: none;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 40px 120px -40px rgba(0,0,0,.9); max-width: 1040px; margin: 0 auto; }
+.dio:focus-visible { box-shadow: inset 0 0 0 1px var(--ink), 0 0 0 2px var(--glow); }
+.dio.is-live { box-shadow: inset 0 0 0 1px rgba(205,216,234,.4), 0 40px 120px -40px rgba(0,0,0,.9); }
+.dio::before, .dio::after { content: ''; position: absolute; width: 10px; height: 10px; border: 1px solid var(--faint); z-index: 4; pointer-events: none; }
+.dio::before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+.dio::after  { bottom: 6px; right: 6px; border-left: 0; border-top: 0; }
+
+/* marquee */
+.dio__marquee { display: flex; align-items: center; gap: 1rem; padding: .8rem clamp(.9rem,2vw,1.4rem);
+  border-bottom: 1px solid var(--hair); background: var(--void); }
+.dio__mark { display: inline-flex; align-items: center; gap: .7em; font: 500 13px/1 var(--mono); letter-spacing: .26em; color: var(--ink); white-space: nowrap; }
+.dio__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(224,52,31,.8); animation: dio-pulse 2.6s ease-in-out infinite; }
+.dio__room { flex: 1; text-align: center; font: 500 9.5px/1 var(--mono); letter-spacing: .24em; color: var(--faint); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dio__tools { display: inline-flex; align-items: center; gap: .5rem; }
+.dio__skip, .dio__full { background: none; border: 1px solid var(--hair); color: var(--dim); font: 500 9px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; height: 30px; padding: 0 .8em; border-radius: 4px; cursor: pointer; transition: color .3s, border-color .3s; }
+.dio__full { width: 30px; padding: 0; font-size: 15px; }
+.dio__skip:hover, .dio__full:hover { color: var(--ink); border-color: var(--ink); }
+
+/* screen */
+.dio__screen { position: relative; line-height: 0; background: #060708; }
+.dio__screen canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.dio__screen::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(rgba(0,0,0,0) 0 2px, rgba(0,0,0,.12) 2px 3px); mix-blend-mode: multiply; }
+
+/* room placard on entry */
+.dio__placard { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%) scale(.96); z-index: 5;
+  font: 500 13px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--ink);
+  background: rgba(6,7,10,.72); border: 1px solid var(--hair); padding: .9em 1.4em; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .4s ease, transform .4s ease; }
+.dio__placard.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.dio__placard::before { content: '\25b8  '; color: var(--accent); }
+
+/* touch controls */
+.dio__pad { position: absolute; left: clamp(8px,2vw,16px); bottom: clamp(8px,2vw,16px);
+  display: grid; grid-template-columns: repeat(3, clamp(28px,6vw,34px)); grid-template-rows: repeat(3, clamp(28px,6vw,34px)); gap: 3px; user-select: none; touch-action: none; }
+.dio__key { background: rgba(12,13,16,.82); color: var(--ink); border: 1px solid var(--hair); cursor: pointer; font-size: 13px; line-height: 1; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.dio__key:active { background: var(--glow); color: var(--void); }
+[data-dpad="up"]    { grid-column: 2; grid-row: 1; }
+[data-dpad="left"]  { grid-column: 1; grid-row: 2; }
+[data-dpad="down"]  { grid-column: 2; grid-row: 2; }
+[data-dpad="right"] { grid-column: 3; grid-row: 2; }
+.dio__e { position: absolute; right: clamp(8px,2vw,16px); bottom: clamp(8px,2vw,16px);
+  width: clamp(44px,9vw,52px); height: clamp(44px,9vw,52px); border-radius: 50%;
+  background: var(--accent); color: #fff; border: 2px solid #16140f; box-shadow: 0 3px 0 #9c2412; font: 700 15px/1 var(--mono); cursor: pointer; }
+.dio__e:active { transform: translateY(2px); box-shadow: 0 1px 0 #9c2412; }
+
+/* HUD */
+.dio__hud { border-top: 1px solid var(--hair); background: var(--void); padding: clamp(1rem,2.4vw,1.5rem) clamp(.9rem,2vw,1.4rem); min-height: 132px; display: flex; flex-direction: column; gap: .7rem; }
+.dio__hudhead { display: flex; align-items: center; gap: .7em; }
+.dio__title { font-family: var(--disp); font-weight: 600; font-size: clamp(1rem,1.6vw,1.3rem); letter-spacing: .02em; color: var(--ink); }
+.dio__body { font-family: var(--serif); font-size: clamp(1.15rem,2vw,1.5rem); line-height: 1.4; color: var(--dim); margin: 0; max-width: 70ch; min-height: 2.1em; }
+.dio__body::after { content: '_'; color: var(--glow); animation: dio-blink 1s steps(1) infinite; }
+.dio__hudfoot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.dio__hint { font: 500 10px/1.5 var(--mono); letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
+.dio__cta { background: var(--ink); color: var(--void); border: 0; cursor: pointer; font: 500 11px/1 var(--mono); letter-spacing: .14em; padding: .85em 1.4em; transition: background .3s; }
+.dio__cta:hover { background: var(--glow); }
+
+/* fullscreen takeover */
+body.dio-locked { overflow: hidden; }
+.dio-wrap.is-full { position: fixed; inset: 0; z-index: 9600; background: var(--void); display: flex; align-items: center; justify-content: center; padding: clamp(12px,3vh,32px); }
+.dio-wrap.is-full .dio { max-height: 96vh; display: flex; flex-direction: column; width: min(1100px,96vw); }
+.dio-wrap.is-full .dio__screen { flex: 1; min-height: 0; display: flex; align-items: center; }
+
+@keyframes dio-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes dio-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dio__dot, .dio__body::after, .dio__placard { animation: none; transition: none; } }

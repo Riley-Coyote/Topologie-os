@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#C9C2B2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+</style>
+</helmet>
+<div id="logo3-root" style="--paper:#EAE3D2;--paper2:#F1EBDB;--ink:#1A1813;--mut:rgba(26,24,19,.46);--line:rgba(26,24,19,.16);--accent:#E0341F;--dark:#16140F;--page:#C9C2B2;font-family:'Archivo',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.05;mix-blend-mode:multiply;">
+    <filter id="lg3Grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#lg3Grain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- HEADER -->
+  <header style="max-width:1380px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) clamp(18px,2vw,28px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Brand mark — exploration · No. 004</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Sheet 03 · bauhaus · cosmos · 16 studies</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(38px,8vw,118px);line-height:.86;letter-spacing:-.045em;margin:clamp(12px,2vw,26px) 0 0;">Bauhaus,<br>and the cosmos.</h1>
+    <p style="max-width:64ch;font-size:clamp(15px,1.5vw,20px);line-height:1.5;color:rgba(26,24,19,.7);margin:clamp(16px,2vw,26px) 0 0;">Built from your shortlist and the new board — <strong>70s-corporate geometry</strong> (Bauhaus discs, NASA economy), <strong>op-art radials</strong>, <strong>retro physics</strong> (gravity wells, oscilloscopes, particle fields), and <strong>ASCII/demoscene</strong> matter. Same paper-ink-vermilion grammar, pushed warmer and weirder. Each plate captions the idea it tests.</p>
+  </header>
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+
+  <!-- HERO — GRAVITY WELL -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(26px,3.5vw,48px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;color:var(--paper);">
+      <div style="border-right:1px solid rgba(241,235,219,.14);display:flex;align-items:center;justify-content:center;padding:clamp(28px,4vw,64px);min-height:360px;">
+        <svg viewBox="0 0 100 100" style="width:min(440px,86%);height:auto;display:block;overflow:visible;">
+          <g style="fill:none;stroke:rgba(241,235,219,.34);stroke-width:0.7;">
+            <sc-for list="{{ well.rings }}" as="r" hint-placeholder-count="9"><ellipse cx="{{ r.cx }}" cy="{{ r.cy }}" rx="{{ r.rx }}" ry="{{ r.ry }}"></ellipse></sc-for>
+          </g>
+          <g style="fill:none;stroke:rgba(241,235,219,.72);stroke-width:0.8;stroke-linecap:round;">
+            <sc-for list="{{ well.spokes }}" as="s" hint-placeholder-count="16"><path d="{{ s }}"></path></sc-for>
+          </g>
+          <circle cx="{{ well.dot.x }}" cy="{{ well.dot.y }}" r="4.6" style="fill:var(--accent);"></circle>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,44px);">
+        <div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);">Retro physics</span>
+          <h2 style="font-weight:800;font-size:clamp(26px,3.4vw,46px);line-height:1.02;letter-spacing:-.03em;margin:12px 0 0;color:var(--paper);">A field falling into one point.</h2>
+          <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:rgba(241,235,219,.72);margin:18px 0 0;max-width:42ch;">The rubber-sheet gravity well — Atari-grid, science-textbook, unmistakably <em>topology</em>. It's the literal picture of the whole brand thesis: spacetime deformed toward a singularity. Reads on dark, animates beautifully.</p>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,235,219,.5);margin-top:24px;border-top:1px solid rgba(241,235,219,.14);padding-top:14px;display:flex;justify-content:space-between;">
+          <span>Fig. ✦ — Gravity well</span><span>Hero candidate</span>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- A — BAUHAUS GEOMETRIC -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">A</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Bauhaus geometric</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Disc · bar · arc</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- A1 solar bar -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·01</span><span>Solar bar</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,76%);height:auto;display:block;">
+            <circle cx="50" cy="50" r="34" style="fill:var(--accent);"></circle>
+            <g style="fill:var(--ink);"><sc-for list="{{ solar.bars }}" as="b" hint-placeholder-count="12"><rect x="{{ b.x }}" y="16" width="1.7" height="68"></rect></sc-for></g>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The disc dissolves into field.</strong> Bauhaus red sun, half-eaten by the lattice. Pure 1926 poster logic.</figcaption>
+      </figure>
+
+      <!-- A2 eclipse split -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·02</span><span>Eclipse</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,76%);height:auto;display:block;">
+            <defs><clipPath id="ecl"><circle cx="50" cy="50" r="34"></circle></clipPath></defs>
+            <circle cx="50" cy="50" r="34" style="fill:none;stroke:var(--ink);stroke-width:1.6;"></circle>
+            <path d="M50 16 A34 34 0 0 0 50 84 Z" style="fill:var(--ink);" clip-path="url(#ecl)"></path>
+            <g clip-path="url(#ecl)" style="fill:var(--ink);"><sc-for list="{{ eclipse.stripes }}" as="s" hint-placeholder-count="10"><rect x="50" y="{{ s.y }}" width="34" height="1.7"></rect></sc-for></g>
+            <circle cx="50" cy="50" r="4.4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Solid meets halftone.</strong> One disc, two states of matter — full ink resolving into stripes. The dot holds the seam.</figcaption>
+      </figure>
+
+      <!-- A3 quarter -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·03</span><span>Quarters</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(190px,72%);height:auto;display:block;">
+            <rect x="16" y="16" width="68" height="68" style="fill:none;stroke:var(--ink);stroke-width:1.5;"></rect>
+            <path d="M50 50 L50 16 A34 34 0 0 0 16 50 Z" style="fill:var(--ink);"></path>
+            <path d="M50 50 L50 84 A34 34 0 0 0 84 50 Z" style="fill:var(--accent);"></path>
+            <circle cx="50" cy="50" r="3.6" style="fill:var(--paper);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Two quarters, opposed.</strong> Bauhaus quarter-discs in tension across a square — balance through asymmetry.</figcaption>
+      </figure>
+
+      <!-- A4 half rings + bar -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·04</span><span>Arch</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,76%);height:auto;display:block;">
+            <g style="fill:none;stroke:var(--ink);stroke-width:4;"><sc-for list="{{ arches.rings }}" as="r" hint-placeholder-count="5"><path d="M{{ r.x0 }} 64 A{{ r.r }} {{ r.r }} 0 0 1 {{ r.x1 }} 64"></path></sc-for></g>
+            <rect x="47" y="20" width="6" height="44" style="fill:var(--ink);"></rect>
+            <circle cx="50" cy="64" r="5" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Concentric horizons.</strong> Nested arches rising from a single base node — architectural, calm, very Bauhaus-jacket.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- B — RADIAL & OP-ART -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">B</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Radial &amp; op-art</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Burst · moiré · spiral · eye</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- B1 sunburst -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·01</span><span>Sunburst</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,76%);height:auto;display:block;">
+            <g style="stroke:var(--ink);stroke-width:1.1;"><sc-for list="{{ burst.lines }}" as="l" hint-placeholder-count="72"><line x1="{{ l.x1 }}" y1="{{ l.y1 }}" x2="{{ l.x2 }}" y2="{{ l.y2 }}"></line></sc-for></g>
+            <circle cx="50" cy="50" r="9" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Emission from the point.</strong> Op-art rays radiating out — the singularity as a source, not a sink.</figcaption>
+      </figure>
+
+      <!-- B2 moiré -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·02</span><span>Moiré</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,76%);height:auto;display:block;">
+            <defs><clipPath id="moc"><rect x="12" y="12" width="76" height="76" rx="2"></rect></clipPath></defs>
+            <g clip-path="url(#moc)" style="fill:none;stroke:var(--ink);stroke-width:1;">
+              <sc-for list="{{ moire.a }}" as="c" hint-placeholder-count="11"><circle cx="42" cy="50" r="{{ c }}"></circle></sc-for>
+              <sc-for list="{{ moire.b }}" as="c" hint-placeholder-count="11"><circle cx="58" cy="50" r="{{ c }}"></circle></sc-for>
+            </g>
+            <circle cx="42" cy="50" r="3.4" style="fill:var(--accent);"></circle>
+            <circle cx="58" cy="50" r="3.4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Two fields interfering.</strong> Offset ripples create a third pattern neither owns — emergence, drawn literally.</figcaption>
+      </figure>
+
+      <!-- B3 spiral -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·03</span><span>Phase spiral</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,76%);height:auto;display:block;overflow:visible;">
+            <path d="{{ spiral.d }}" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;"></path>
+            <circle cx="50" cy="50" r="4.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The attractor.</strong> A logarithmic spiral winding to a fixed point — dynamical systems as a single confident gesture.</figcaption>
+      </figure>
+
+      <!-- B4 eye -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·04</span><span>Aperture</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,80%);height:auto;display:block;">
+            <ellipse cx="50" cy="50" rx="40" ry="22" style="fill:none;stroke:var(--ink);stroke-width:2;"></ellipse>
+            <g style="fill:none;stroke:var(--ink);stroke-width:1;"><sc-for list="{{ eye.rings }}" as="r" hint-placeholder-count="6"><circle cx="50" cy="50" r="{{ r }}"></circle></sc-for></g>
+            <circle cx="50" cy="50" r="5" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The observer.</strong> Op-art iris inside an eye — attention made into an aperture. A nod to your existing 'develops on view'.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- C — FIELD & MATTER -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">C</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Field &amp; matter</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Halftone · ASCII · scope · particles</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- C1 halftone -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. C·01</span><span>Halftone</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,80%);height:auto;display:block;">
+            <sc-for list="{{ halftone.dots }}" as="d" hint-placeholder-count="200"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Gradient as a grid.</strong> A diagonal halftone ramp — the 'mono' poster's DNA, one cell switched on in red.</figcaption>
+      </figure>
+
+      <!-- C2 ascii -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. C·02</span><span>ASCII field</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(16px,2.5vw,30px);min-height:200px;position:relative;">
+          <pre style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:7px;line-height:7px;color:rgba(241,235,219,.86);white-space:pre;user-select:none;">{{ ascii }}</pre>
+          <div style="position:absolute;width:10px;height:10px;border-radius:50%;background:var(--accent);left:53%;top:50%;transform:translate(-50%,-50%);"></div>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>Made of characters.</strong> The mark rendered in the studio's own ASCII medium — demoscene ripple round the point.</figcaption>
+      </figure>
+
+      <!-- C3 lissajous -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. C·03</span><span>Oscilloscope</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,78%);height:auto;display:block;overflow:visible;">
+            <path d="{{ lissajous.d }}" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;"></path>
+            <circle cx="86" cy="50" r="4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>One continuous trace.</strong> A Lissajous figure — the whole logo drawn without lifting the beam. Endlessly animatable.</figcaption>
+      </figure>
+
+      <!-- C4 particles -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. C·04</span><span>Particles</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,80%);height:auto;display:block;">
+            <sc-for list="{{ particles.pts }}" as="p" hint-placeholder-count="150"><circle cx="{{ p.x }}" cy="{{ p.y }}" r="{{ p.r }}" style="fill:{{ p.fill }};"></circle></sc-for>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>Matter, condensing.</strong> A 'dataism' particle cloud collapsing toward the attractor. Generative, never the same twice.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- D — WORDMARK & LOCKUP -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(40px,6vw,90px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">D</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Wordmark &amp; lockup</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Pushing your shortlist</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- D1 justified block v2 -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. D·01</span><span>Type block</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(24px,3vw,44px);min-height:170px;">
+          <div style="font-weight:900;font-size:clamp(30px,4.6vw,52px);line-height:.82;letter-spacing:-.045em;text-transform:lowercase;">
+            <div style="display:flex;justify-content:space-between;width:4.05em;">t<span>o</span>p<span style="color:var(--accent);">o</span></div>
+            <div style="display:flex;justify-content:space-between;width:4.05em;">l<span>o</span>g<span>i</span>e</div>
+          </div>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The name as a brick.</strong> Justified Müller-Brockmann block — your liked direction, tightened. One o burns red.</figcaption>
+      </figure>
+
+      <!-- D2 badge lockup -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. D·02</span><span>Badge</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3vw,40px);min-height:170px;">
+          <div style="border:2px solid var(--ink);border-radius:14px;padding:18px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--paper2);">
+            <svg viewBox="0 0 100 100" width="48" height="48" style="display:block;"><circle cx="50" cy="50" r="34" style="fill:var(--accent);"></circle><g style="fill:var(--ink);"><sc-for list="{{ solar.bars }}" as="b" hint-placeholder-count="12"><rect x="{{ b.x }}" y="16" width="1.7" height="68"></rect></sc-for></g></svg>
+            <span style="font-weight:900;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.04em;">topologie</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);">No. 001 — Est. MMXXVI</span>
+          </div>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>70s product seal.</strong> Mark, name, and registry tag stacked into a patch — merch, hangtags, stamps.</figcaption>
+      </figure>
+
+      <!-- D3 horizontal lockup -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. D·03</span><span>Lockup</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,22px);padding:clamp(24px,3vw,44px);min-height:170px;">
+          <svg viewBox="0 0 100 100" style="width:clamp(54px,8vw,76px);height:auto;display:block;flex:none;">
+            <circle cx="50" cy="50" r="34" style="fill:var(--accent);"></circle>
+            <g style="fill:var(--dark);"><sc-for list="{{ solar.bars }}" as="b" hint-placeholder-count="12"><rect x="{{ b.x }}" y="16" width="1.7" height="68"></rect></sc-for></g>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(26px,4vw,46px);letter-spacing:-.04em;color:var(--paper);">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>Disc + red tittle, paired.</strong> Your D·02 and D·04 picks combined — solar mark beside the heavy wordmark, reversed.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+  <footer style="max-width:1380px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(20px,5vw,64px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);">
+    <span>topologie © MMXXVI — mark studies · sheet 03</span>
+    <span>Point &amp; curate · I'll tighten the winners</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1380, &quot;height&quot;: 1700 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#1A1813&quot;] },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  constructor(props){ super(props); }
+  componentDidMount(){ this.applyAccent(); }
+  componentDidUpdate(){ this.applyAccent(); }
+  applyAccent(){ const r=document.getElementById('logo3-root'); if(r) r.style.setProperty('--accent', this.props.accent || '#E0341F'); }
+
+  well(){
+    const cx=50, cy=40, rings=[], spokes=[];
+    const dip = rr => 28/(1+(rr/9)*(rr/9));
+    for(let i=0;i<9;i++){ const t=i/8, rr=5+t*40; rings.push({ cx, cy:(cy+dip(rr)).toFixed(2), rx:rr.toFixed(2), ry:(rr*0.42).toFixed(2) }); }
+    for(let s=0;s<16;s++){ const a=s/16*2*Math.PI; let d='';
+      for(let k=0;k<=22;k++){ const rr=1.5+k/22*43; const x=cx+Math.cos(a)*rr, y=cy+dip(rr)+Math.sin(a)*rr*0.42; d+=(k?'L':'M')+x.toFixed(2)+' '+y.toFixed(2); }
+      spokes.push(d); }
+    return { rings, spokes, dot:{ x:cx.toFixed(2), y:(cy+dip(0)).toFixed(2) } };
+  }
+
+  solar(){ const bars=[]; for(let x=50;x<=84;x+=3) bars.push({ x:x.toFixed(2) }); return { bars }; }
+  eclipse(){ const stripes=[]; for(let y=18;y<=82;y+=3.6) stripes.push({ y:y.toFixed(2) }); return { stripes }; }
+  arches(){ const rings=[]; for(let i=0;i<5;i++){ const r=8+i*7.4; rings.push({ r:r.toFixed(2), x0:(50-r).toFixed(2), x1:(50+r).toFixed(2) }); } return { rings }; }
+
+  burst(){ const N=72, lines=[]; for(let i=0;i<N;i++){ const a=i/N*2*Math.PI; lines.push({ x1:(50+Math.cos(a)*11).toFixed(2), y1:(50+Math.sin(a)*11).toFixed(2), x2:(50+Math.cos(a)*42).toFixed(2), y2:(50+Math.sin(a)*42).toFixed(2) }); } return { lines }; }
+  moire(){ const a=[], b=[]; for(let i=1;i<=11;i++){ a.push((i*3.6).toFixed(2)); b.push((i*3.6).toFixed(2)); } return { a, b }; }
+  spiral(){ const cx=50,cy=50; let d='',first=true; for(let i=0;i<=320;i++){ const t=i/320*8*Math.PI; const r=0.55*Math.exp(0.158*t); if(r>42) break; const x=cx+Math.cos(t)*r, y=cy+Math.sin(t)*r; d+=(first?'M':'L')+x.toFixed(2)+' '+y.toFixed(2); first=false; } return { d }; }
+  eye(){ const rings=[]; for(let i=1;i<=6;i++) rings.push((i*2.7).toFixed(2)); return { rings }; }
+
+  halftone(){
+    const dots=[], G=15; let best=-1, bestI=-1;
+    for(let r=0;r<G;r++) for(let c=0;c<G;c++){
+      const nx=c/(G-1), ny=r/(G-1);
+      const w=Math.sin(nx*Math.PI*2.1 - ny*1.4)*0.5+0.5;
+      const grad=nx*0.55+(1-ny)*0.45;
+      let v=Math.min(1,Math.max(0, grad*0.72 + w*0.42 - 0.12));
+      const rad=0.5+v*3.4;
+      const cd=Math.hypot(nx-0.5,ny-0.42);
+      if(v>0.78 && cd<0.18 && v>best){ best=v; bestI=dots.length; }
+      dots.push({ x:(12+nx*76).toFixed(2), y:(12+ny*76).toFixed(2), r:rad.toFixed(2), fill:'var(--ink)' });
+    }
+    if(bestI>=0) dots[bestI].fill='var(--accent)';
+    return { dots };
+  }
+
+  rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
+  particles(){
+    const rand=this.rng(11), pts=[], fx=56, fy=46; let n=0;
+    while(pts.length<150 && n<4000){ n++;
+      const x=8+rand()*84, y=8+rand()*84, d=Math.hypot(x-fx,y-fy), p=Math.exp(-(d*d)/640);
+      if(rand()<p*0.92+0.05){ pts.push({ x:x.toFixed(2), y:y.toFixed(2), r:(0.7+(1-Math.min(1,d/52))*1.9).toFixed(2), fill: d<7 ? 'var(--accent)' : 'rgba(241,235,219,.82)' }); }
+    }
+    return { pts };
+  }
+
+  lissajous(){ const cx=50,cy=50,A=36,B=30; let d=''; for(let i=0;i<=420;i++){ const t=i/420*2*Math.PI; const x=cx+A*Math.sin(3*t+Math.PI/2), y=cy+B*Math.sin(2*t); d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2); } return { d }; }
+
+  ascii(){
+    const C=48, R=24, ramp=' .:-=+*oxX#%@', L=ramp.length-1, wx=0.06, wy=0.0; let out='';
+    for(let r=0;r<R;r++){ const ny=(r/(R-1))*2-1;
+      for(let c=0;c<C;c++){ const nx=(c/(C-1))*2-1; const dx=nx-wx, dy=ny-wy, dist=Math.sqrt(dx*dx+dy*dy);
+        let v=Math.exp(-(dist*dist)/0.42) + 0.16*Math.sin(dist*9 - 0.6) - 0.04;
+        v=Math.min(1,Math.max(0,v)); out+=ramp[Math.round(v*L)]; }
+      out+='\n'; }
+    return out;
+  }
+
+  renderVals(){
+    if(!this._geo){
+      this._geo = {
+        well: this.well(), solar: this.solar(), eclipse: this.eclipse(), arches: this.arches(),
+        burst: this.burst(), moire: this.moire(), spiral: this.spiral(), eye: this.eye(),
+        halftone: this.halftone(), particles: this.particles(), lissajous: this.lissajous(), ascii: this.ascii()
+      };
+    }
+    return { grain: this.props.grain !== false, accent: this.props.accent || '#E0341F', ...this._geo };
+  }
+}
+</script>
+</body>
+</html>
