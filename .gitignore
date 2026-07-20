@@ -18,3 +18,7 @@ output/
 # To back these up, use git-lfs or cloud storage instead.
 print-library/raster-300dpi/
 _archive/
+
+# screen recordings — huge (100 MB+) and never worth versioning. Stills are fine.
+*.mov
+*.mp4
