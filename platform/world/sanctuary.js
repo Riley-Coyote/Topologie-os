@@ -45,6 +45,35 @@ function lerpHex(a, c, f) {
 function bloom(b, cx, cy, r, rgb, peak) {              // baked radial glow (cheap painter's version)
   for (let i = r; i > 0; i -= 2) { const a = (peak * (1 - i / r) * (1 - i / r)).toFixed(3); b.px(cx - i, cy - i, i * 2, i * 2, 'rgba(' + rgb + ',' + a + ')'); }
 }
+function mixA(a, c, f, alpha) {                        // lerpHex, but as an rgba() string
+  return lerpHex(a, c, f).replace('rgb(', 'rgba(').replace(')', ',' + alpha + ')');
+}
+/* Light landing on the floor.
+   The nave shafts in draw() rake down-LEFT — each ends ~55px left of where it
+   springs — so a window's light lands beside it, not beneath it. The pool
+   stretches toward the viewer, widens, cools from the sky's amber into its
+   rose, and dies with distance. Baked here (before furniture) so chairs,
+   plinths and benches occlude it the way solid things occlude light.
+   RAKE is shared with draw() so the shaft and its landing can never disagree. */
+const RAKE = 55;
+function lightPool(b, cx, H, opts) {
+  const o = opts || {};
+  const lx = cx - (o.rake === undefined ? RAKE : o.rake);
+  const depth = H - WB, near = o.near || '#f2ad5f', far = o.far || '#ab4f43';
+  const peak = o.peak || 0.115, w0 = o.w0 || 46, spread = o.spread || 88;
+  for (let i = 0; i < depth; i++) {
+    const f = i / depth, a = peak * Math.pow(1 - f, o.fall || 1.7);
+    if (a < 0.002) break;
+    const half = w0 + f * spread;
+    // Bands are drawn wide→narrow at a FIXED low alpha, so they accumulate into a
+    // soft-edged falloff instead of compounding into opaque cream. Kept translucent
+    // on purpose: the floor's plank and grid lines must stay legible through it —
+    // light that erases the surface it lands on reads as paint, not light.
+    const band = (a * 0.22).toFixed(3);
+    for (let s = 0; s < 5; s++) b.px(lx - half * (1 - s * 0.17), WB + i, half * 2 * (1 - s * 0.17), 1, mixA(near, far, f, band));
+  }
+  b.px(lx - w0 * 0.8, WB, w0 * 1.6, 1, 'rgba(255,222,168,' + (peak * 0.5).toFixed(3) + ')');   // the line where it strikes
+}
 const WIN_CX = [772, 924, 1076];                       // three nave windows (was five; keeps 924 centre so colonnade furniture stays aligned)
 
 /* frontier vista behind a window opening (the richer "far" layer) */
@@ -175,8 +204,10 @@ export function makeSanctuary(bridge) {
       // ═══ the five great windows (the nave) ═══
       WIN_CX.forEach((cx) => greatWindow(b, cx));
       for (let i = 0; i <= WIN_CX.length; i++) { const px = i === 0 ? 696 : i === WIN_CX.length ? 1152 : (WIN_CX[i - 1] + WIN_CX[i]) / 2; b.px(px - 4, 40, 8, WB - 40, S.stone); b.px(px - 4, 40, 3, WB - 40, S.stoneHi); b.px(px - 4, 40, 8, 4, S.stoneHi); }
-      // warm reflections of the windows on the nave floor (under furniture)
-      WIN_CX.forEach((cx) => { for (let i = 0; i < 40; i++) b.px(cx - 56, WB + 4 + i, 112, 1, 'rgba(242,171,92,' + (0.10 * (1 - i / 40)).toFixed(3) + ')'); });
+      // the windows put their light on the floor (raked left, per the shafts in draw())
+      WIN_CX.forEach((cx) => lightPool(b, cx, H));
+      // the hearth throws its own pool, warmer and shorter — firelight doesn't reach
+      lightPool(b, 300, H, { rake: 0, near: '#e0662e', far: '#5a2f2c', peak: 0.10, w0: 40, spread: 52, fall: 2.4 });
       // an inlaid floor medallion under the centre window
       for (let r = 44; r > 4; r -= 6) { b.ctx.strokeStyle = 'rgba(122,63,56,' + (0.10 + (44 - r) / 44 * 0.14).toFixed(3) + ')'; b.ctx.lineWidth = 1; b.ctx.beginPath(); b.ctx.ellipse(924, 338, r, r * 0.34, 0, 0, 6.2832); b.ctx.stroke(); }
 
@@ -392,9 +423,24 @@ export function makeSanctuary(bridge) {
       g.text('THE ATELIER', 1620, 44, 'rgba(205,216,234,0.5)', 5);
       g.text('THE CONSERVATORY', 2000, 44, 'rgba(94,234,212,0.5)', 5);
 
-      // ── god-ray shafts from the five windows ──
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, SANCT_W, 420); ctx.clip();
-      WIN_CX.forEach((cx, k) => { for (let i = 0; i < 3; i++) { const sx = cx - 30 + i * 30, sway = Math.sin(t * 0.5 + k + i) * 6, a = 0.04 + 0.025 * Math.sin(t * 0.9 + k + i); ctx.fillStyle = 'rgba(255,214,150,' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(sx + sway, 150); ctx.lineTo(sx + 14 + sway, 150); ctx.lineTo(sx - 40 + sway, 300); ctx.lineTo(sx - 70 + sway, 300); ctx.closePath(); ctx.fill(); } });
+      // ── god-ray shafts from the windows — they carry the sky down and LAND ──
+      // Each shaft runs wall (150) → floor line (300) → out across the floor (470),
+      // brightest at the strike. Rose at the springing, the sky's amber where it
+      // hits, gone by the time it reaches the viewer.
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, SANCT_W, 620); ctx.clip();
+      WIN_CX.forEach((cx, k) => { for (let i = 0; i < 3; i++) {
+        const sx = cx - 30 + i * 30, sway = Math.sin(t * 0.5 + k + i) * 6, a = 0.04 + 0.025 * Math.sin(t * 0.9 + k + i);
+        const gr = ctx.createLinearGradient(0, 150, 0, 470);
+        gr.addColorStop(0, 'rgba(212,138,150,' + (a * 0.7).toFixed(3) + ')');    // sky's rose, high
+        gr.addColorStop(0.469, 'rgba(255,214,150,' + a.toFixed(3) + ')');        // the strike
+        gr.addColorStop(1, 'rgba(255,214,150,0)');                               // spent
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.moveTo(sx + sway, 150); ctx.lineTo(sx + 14 + sway, 150);
+        ctx.lineTo(sx - 40 + sway, 300); ctx.lineTo(sx - 18 + sway, 470);        // across the floor
+        ctx.lineTo(sx - 118 + sway, 470); ctx.lineTo(sx - 70 + sway, 300);
+        ctx.closePath(); ctx.fill();
+      } });
       // cool shafts through the conservatory glass roof
       for (let i = 0; i < 3; i++) { const sx = 1880 + i * 60, sway = Math.sin(t * 0.4 + i) * 7, a = 0.03 + 0.02 * Math.sin(t * 0.7 + i); ctx.fillStyle = 'rgba(159,214,224,' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(sx + sway, 150); ctx.lineTo(sx + 16 + sway, 150); ctx.lineTo(sx - 30 + sway, 300); ctx.lineTo(sx - 58 + sway, 300); ctx.closePath(); ctx.fill(); }
       ctx.restore();
