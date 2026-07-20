@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#C9C2B2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+</style>
+</helmet>
+<div id="logo2-root" style="--paper:#EAE3D2;--paper2:#F1EBDB;--ink:#1A1813;--mut:rgba(26,24,19,.46);--line:rgba(26,24,19,.16);--accent:#E0341F;--dark:#16140F;--page:#C9C2B2;font-family:'Archivo',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.05;mix-blend-mode:multiply;">
+    <filter id="lg2Grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#lg2Grain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- HEADER -->
+  <header style="max-width:1380px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) clamp(18px,2vw,28px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Brand mark — exploration · No. 003</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Sheet 02 · heavier · stranger · 14 studies</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(38px,8vw,118px);line-height:.86;letter-spacing:-.045em;margin:clamp(12px,2vw,26px) 0 0;">Break<br>the pattern.</h1>
+    <p style="max-width:64ch;font-size:clamp(15px,1.5vw,20px);line-height:1.5;color:rgba(26,24,19,.7);margin:clamp(16px,2vw,26px) 0 0;">Sheet 01 was thin and linear. This one goes the other way — <strong>solid &amp; heavy</strong> forms in the Swiss / 70s-broadcast tradition, <strong>literal type &amp; monogram</strong> play, and the <strong>genuinely weird</strong>: knot-theory diagrams, the literal mathematics behind the name. Every plate is captioned with the <em>idea</em> it tests, not the picture.</p>
+  </header>
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+
+  <!-- HERO — TREFOIL -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(26px,3.5vw,48px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;">
+      <div style="border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:clamp(30px,5vw,72px);min-height:340px;">
+        <svg viewBox="0 0 100 100" style="width:min(420px,82%);height:auto;display:block;overflow:visible;">
+          <path d="{{ trefoil.d }}" style="fill:none;stroke:var(--ink);stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round;"></path>
+          <sc-for list="{{ trefoil.gaps }}" as="g" hint-placeholder-count="3">
+            <circle cx="{{ g.x }}" cy="{{ g.y }}" r="6.2" style="fill:var(--paper);"></circle>
+            <line x1="{{ g.x1 }}" y1="{{ g.y1 }}" x2="{{ g.x2 }}" y2="{{ g.y2 }}" style="stroke:{{ g.stroke }};stroke-width:7.5;stroke-linecap:round;"></line>
+          </sc-for>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,44px);">
+        <div>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);">The literal object</span>
+          <h2 style="font-weight:800;font-size:clamp(26px,3.4vw,46px);line-height:1.02;letter-spacing:-.03em;margin:12px 0 0;">A knot that cannot be undone.</h2>
+          <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:rgba(26,24,19,.72);margin:18px 0 0;max-width:42ch;">The trefoil is the simplest knot topology cannot untie — the discipline's signature object. As a mark it's heavy, woven, unmistakably mathematical, and entirely ownable. One crossing carries the colour.</p>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-top:24px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;">
+          <span>Fig. ✦ — Trefoil (3₁)</span><span>Hero candidate</span>
+        </div>
+      </div>
+    </figure>
+  </section>
+
+  <!-- A — SOLID & HEAVY -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">A</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Solid &amp; heavy</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Swiss · 70s broadcast idents</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(232px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- A1 mass grid -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·01</span><span>Mass field</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,76%);height:auto;display:block;">
+            <rect x="10" y="10" width="80" height="80" style="fill:var(--ink);"></rect>
+            <g style="fill:var(--paper);"><sc-for list="{{ massGrid.sq }}" as="s" hint-placeholder-count="100"><rect x="{{ s.x }}" y="{{ s.y }}" width="{{ s.s }}" height="{{ s.s }}"></rect></sc-for></g>
+            <circle cx="{{ massGrid.dotx }}" cy="{{ massGrid.doty }}" r="4.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Mass, not line.</strong> The field reads as collapsing ink — pixels thicken into a solid where attention lands.</figcaption>
+      </figure>
+
+      <!-- A2 broadcast roundel -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·02</span><span>Roundel</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(190px,70%);height:auto;display:block;">
+            <circle cx="50" cy="50" r="40" style="fill:var(--ink);"></circle>
+            <rect x="30" y="33" width="40" height="9" style="fill:var(--paper);"></rect>
+            <rect x="45.5" y="33" width="9" height="36" style="fill:var(--paper);"></rect>
+            <circle cx="50" cy="50" r="4.4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The ident logic.</strong> One letter, one disc — CBS-era economy. The crossbar's red node ties back to the field.</figcaption>
+      </figure>
+
+      <!-- A3 heavy bands -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·03</span><span>Heavy bands</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,76%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke-linecap:round;"><sc-for list="{{ heavyBands.bands }}" as="b" hint-placeholder-count="7"><path d="{{ b.d }}" style="stroke:{{ b.stroke }};stroke-width:8;"></path></sc-for></g>
+            <circle cx="{{ heavyBands.dot.x }}" cy="{{ heavyBands.dot.y }}" r="5" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Deformation as weight.</strong> Fat slabs bend around the point; the red bar drives straight through it.</figcaption>
+      </figure>
+
+      <!-- A4 eclipse -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. A·04</span><span>Eclipse</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,74%);height:auto;display:block;">
+            <circle cx="44" cy="50" r="28" style="fill:var(--ink);"></circle>
+            <circle cx="64" cy="50" r="28" style="fill:var(--accent);"></circle>
+            <circle cx="64" cy="50" r="28" style="fill:none;stroke:var(--paper);stroke-width:1.4;"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Two bodies, one field.</strong> Solid discs overlapping — the simplest topology of contact, in pure Swiss flatness.</figcaption>
+      </figure>
+
+      <!-- A5 wedge ident -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. A·05</span><span>Wedge</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(200px,74%);height:auto;display:block;">
+            <path d="M22 30 L44 50 L22 70 Z" style="fill:var(--paper);"></path>
+            <path d="M40 30 L62 50 L40 70 Z" style="fill:var(--paper);"></path>
+            <path d="M58 30 L80 50 L58 70 Z" style="fill:var(--accent);"></path>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>Motion, frozen.</strong> A 70s-ident chevron stack accelerating toward the point. Wants to animate.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- B — TYPE & MONOGRAM -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">B</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Type &amp; monogram</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">The name does the work</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- B1 o→dot -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·01</span><span>o → dot</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3vw,44px);min-height:150px;">
+          <span style="display:inline-flex;align-items:baseline;font-weight:900;font-size:clamp(28px,4.2vw,48px);letter-spacing:-.045em;">t<span style="display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--accent);margin:0 .03em;transform:translateY(.02em);"></span>pologie</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The mark hides in the name.</strong> The first <em>o</em> becomes the red point — logo and wordmark are the same object.</figcaption>
+      </figure>
+
+      <!-- B2 to ligature -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·02</span><span>to · ligature</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3vw,42px);min-height:150px;">
+          <svg viewBox="0 0 120 100" style="width:min(190px,64%);height:auto;display:block;overflow:visible;">
+            <path d="M30 18 V74 a12 12 0 0 0 12 12 H48" style="fill:none;stroke:var(--ink);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <path d="M16 38 H46" style="fill:none;stroke:var(--ink);stroke-width:11;stroke-linecap:round;"></path>
+            <circle cx="78" cy="60" r="22" style="fill:none;stroke:var(--accent);stroke-width:11;"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Bind the first two letters.</strong> <em>t</em> and <em>o</em> fused into one monogram; the o is the ever-present ring.</figcaption>
+      </figure>
+
+      <!-- B3 justified block -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·03</span><span>Justified block</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3vw,40px);min-height:150px;">
+          <div style="font-weight:900;font-size:clamp(26px,3.8vw,42px);line-height:.86;letter-spacing:-.04em;text-transform:lowercase;">
+            <div style="display:flex;justify-content:space-between;width:4.2em;">t<span>o</span>p<span style="color:var(--accent);">o</span></div>
+            <div style="display:flex;justify-content:space-between;width:4.2em;">l<span>o</span>g<span>i</span>e</div>
+          </div>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The name as a solid.</strong> Set as a justified Müller-Brockmann block — type becomes a brick, one o glows.</figcaption>
+      </figure>
+
+      <!-- B4 negative t square -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. B·04</span><span>Negative t</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(22px,3vw,40px);min-height:150px;">
+          <svg viewBox="0 0 100 100" style="width:min(170px,62%);height:auto;display:block;">
+            <rect x="14" y="14" width="72" height="72" rx="6" style="fill:var(--ink);"></rect>
+            <rect x="30" y="32" width="40" height="9" style="fill:var(--paper);"></rect>
+            <rect x="45.5" y="32" width="9" height="38" style="fill:var(--paper);"></rect>
+            <circle cx="62" cy="62" r="5" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Cut the letter from the mass.</strong> The t is absence, not stroke — a heavy stamp with a red node in its field.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- C — KNOT THEORY / WEIRD -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(30px,4vw,52px) clamp(20px,5vw,64px) clamp(40px,6vw,90px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">C</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Knot theory &amp; the weird</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">The actual mathematics</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(14px,1.6vw,22px);">
+
+      <!-- C2 hopf -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. C·01</span><span>Hopf link</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,78%);height:auto;display:block;">
+            <path d="{{ hopf.back }}" style="fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;"></path>
+            <circle cx="{{ hopf.aCircle.cx }}" cy="{{ hopf.aCircle.cy }}" r="{{ hopf.aCircle.r }}" style="fill:none;stroke:var(--ink);stroke-width:8;"></circle>
+            <path d="{{ hopf.front }}" style="fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;"></path>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Identity is what stays linked.</strong> Two rings you cannot separate without cutting — a clean metaphor, drawn heavy.</figcaption>
+      </figure>
+
+      <!-- C3 torus -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. C·02</span><span>Torus</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,78%);height:auto;display:block;">
+            <circle cx="50" cy="50" r="38" style="fill:var(--ink);"></circle>
+            <circle cx="50" cy="50" r="15" style="fill:var(--paper);"></circle>
+            <circle cx="50" cy="50" r="15" style="fill:none;stroke:var(--accent);stroke-width:3.4;"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>The hole that survives.</strong> Genus-1: a mug is a donut. The void is the feature, ringed in red.</figcaption>
+      </figure>
+
+      <!-- C4 superMorph -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. C·03</span><span>Squircle</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,78%);height:auto;display:block;overflow:visible;">
+            <rect x="16" y="16" width="68" height="68" style="fill:none;stroke:var(--line);stroke-width:1.4;"></rect>
+            <circle cx="50" cy="50" r="34" style="fill:none;stroke:var(--line);stroke-width:1.4;"></circle>
+            <path d="{{ superMorph.d }}" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linejoin:round;"></path>
+            <circle cx="50" cy="50" r="4.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>A square is a circle.</strong> To a topologist they're identical — the mark sits exactly between the two ghosts.</figcaption>
+      </figure>
+
+      <!-- C5 braid -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Fig. C·04</span><span>Braid</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(190px,72%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke-linecap:round;"><sc-for list="{{ braid.strands }}" as="s" hint-placeholder-count="3"><path d="{{ s.d }}" style="stroke:{{ s.stroke }};stroke-width:5.5;"></path></sc-for></g>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(241,235,219,.66);"><strong>The same crossings, every time.</strong> A braid group — three strands woven by a fixed rule. Pattern in repetition.</figcaption>
+      </figure>
+
+      <!-- C5b trefoil mini reprise -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Fig. C·05</span><span>Trefoil · solid</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(20px,3vw,40px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(190px,72%);height:auto;display:block;overflow:visible;">
+            <path d="{{ trefoil.d }}" style="fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;"></path>
+            <sc-for list="{{ trefoil.gaps }}" as="g" hint-placeholder-count="3">
+              <circle cx="{{ g.x }}" cy="{{ g.y }}" r="9.5" style="fill:var(--paper);"></circle>
+              <line x1="{{ g.x1 }}" y1="{{ g.y1 }}" x2="{{ g.x2 }}" y2="{{ g.y2 }}" style="stroke:{{ g.stroke }};stroke-width:13;stroke-linecap:round;"></line>
+            </sc-for>
+          </svg>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:12px 15px;font-size:13px;line-height:1.4;color:rgba(26,24,19,.74);"><strong>Same knot, more weight.</strong> The trefoil at a heavier gauge — how it holds as a tiny app icon.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+  <footer style="max-width:1380px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(20px,5vw,64px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);">
+    <span>topologie © MMXXVI — mark studies · sheet 02</span>
+    <span>React &amp; curate · I'll tighten the winners</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1380, &quot;height&quot;: 1700 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#1A1813&quot;] },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  constructor(props){ super(props); }
+  componentDidMount(){ this.applyAccent(); }
+  componentDidUpdate(){ this.applyAccent(); }
+  applyAccent(){ const r=document.getElementById('logo2-root'); if(r) r.style.setProperty('--accent', this.props.accent || '#E0341F'); }
+
+  segInt(p1,p2,p3,p4){
+    const d=(p2.x-p1.x)*(p4.y-p3.y)-(p2.y-p1.y)*(p4.x-p3.x);
+    if(Math.abs(d)<1e-9) return null;
+    const u=((p3.x-p1.x)*(p4.y-p3.y)-(p3.y-p1.y)*(p4.x-p3.x))/d;
+    const v=((p3.x-p1.x)*(p2.y-p1.y)-(p3.y-p1.y)*(p2.x-p1.x))/d;
+    if(u>=0&&u<=1&&v>=0&&v<=1) return {x:p1.x+u*(p2.x-p1.x), y:p1.y+u*(p2.y-p1.y)};
+    return null;
+  }
+
+  trefoil(){
+    const S=240, raw=[];
+    for(let i=0;i<=S;i++){ const t=i/S*2*Math.PI;
+      raw.push({ x:Math.sin(t)+2*Math.sin(2*t), y:Math.cos(t)-2*Math.cos(2*t), z:-Math.sin(3*t) }); }
+    let minX=9,maxX=-9,minY=9,maxY=-9;
+    raw.forEach(p=>{minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
+    const V=100,pad=22, sc=Math.min((V-2*pad)/(maxX-minX),(V-2*pad)/(maxY-minY));
+    const ox=(V-(maxX+minX)*sc)/2, oy=(V-(maxY+minY)*sc)/2;
+    const P=raw.map(p=>({x:p.x*sc+ox, y:p.y*sc+oy, z:p.z}));
+    let d=''; P.forEach((p,i)=> d+=(i?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2));
+    const found=[];
+    for(let i=0;i<P.length-1;i++){ for(let j=i+4;j<P.length-1;j++){
+      if(Math.abs(i-j)<4 || (i===0 && j===P.length-2)) continue;
+      const I=this.segInt(P[i],P[i+1],P[j],P[j+1]);
+      if(I){
+        const zi=(P[i].z+P[i+1].z)/2, zj=(P[j].z+P[j+1].z)/2;
+        const over = zi>zj? {a:P[i],b:P[i+1]}:{a:P[j],b:P[j+1]};
+        const ang=Math.atan2(over.b.y-over.a.y, over.b.x-over.a.x);
+        found.push({x:I.x, y:I.y, ang});
+      }
+    }}
+    const gaps=[];
+    found.forEach(f=>{ if(!gaps.some(g=>Math.hypot(g.x-f.x,g.y-f.y)<8)) gaps.push(f); });
+    const L=7;
+    const out=gaps.map((g,idx)=>({
+      x:g.x.toFixed(2), y:g.y.toFixed(2),
+      x1:(g.x-Math.cos(g.ang)*L).toFixed(2), y1:(g.y-Math.sin(g.ang)*L).toFixed(2),
+      x2:(g.x+Math.cos(g.ang)*L).toFixed(2), y2:(g.y+Math.sin(g.ang)*L).toFixed(2),
+      stroke: idx===0 ? 'var(--accent)' : 'var(--ink)'
+    }));
+    return { d, gaps:out };
+  }
+
+  hopf(){
+    const A={cx:43,cy:50,r:23}, B={cx:61,cy:50,r:23};
+    const dx=B.cx-A.cx, dy=B.cy-A.cy, dd=Math.hypot(dx,dy);
+    const a=(A.r*A.r-B.r*B.r+dd*dd)/(2*dd), h=Math.sqrt(Math.max(0,A.r*A.r-a*a));
+    const px=A.cx+a*dx/dd, py=A.cy+a*dy/dd;
+    const i1=[px - h*dy/dd, py + h*dx/dd], i2=[px + h*dy/dd, py - h*dx/dd];
+    const th1=Math.atan2(i1[1]-B.cy,i1[0]-B.cx), th2=Math.atan2(i2[1]-B.cy,i2[0]-B.cx);
+    const samp=(s,e)=>{ let span=e-s; while(span<=0)span+=2*Math.PI; const n=44, arr=[];
+      for(let k=0;k<=n;k++){ const th=s+span*k/n; arr.push([B.cx+B.r*Math.cos(th), B.cy+B.r*Math.sin(th)]); } return arr; };
+    const arc1=samp(th1,th2), arc2=samp(th2,th1);
+    const toPath=ar=>ar.map((p,i)=>(i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2)).join('');
+    const avgX=ar=>ar.reduce((s,p)=>s+p[0],0)/ar.length;
+    let back=arc1, front=arc2; if(avgX(arc1)>avgX(arc2)){ back=arc2; front=arc1; }
+    return { aCircle:A, back:toPath(back), front:toPath(front) };
+  }
+
+  massGrid(){
+    const G=11,V=100,pad=10,cell=(V-2*pad)/G, wx=0.16, wy=-0.04, sq=[];
+    for(let r=0;r<G;r++) for(let c=0;c<G;c++){
+      const nx=(c+0.5)/G*2-1, ny=(r+0.5)/G*2-1, dxx=nx-wx, dyy=ny-wy, dist2=dxx*dxx+dyy*dyy;
+      const k=Math.exp(-dist2/0.11);
+      const side=cell*0.9*(1-Math.min(1,k*1.08));
+      if(side<0.5) continue;
+      sq.push({ x:(pad+c*cell+(cell-side)/2).toFixed(2), y:(pad+r*cell+(cell-side)/2).toFixed(2), s:side.toFixed(2) });
+    }
+    return { sq, dotx:(pad+((wx+1)/2)*(V-2*pad)).toFixed(2), doty:(pad+((wy+1)/2)*(V-2*pad)).toFixed(2) };
+  }
+
+  heavyBands(){
+    const N=7,V=100,pad=14, bands=[], dotx=63, doty=50;
+    for(let i=0;i<N;i++){ const base=pad+(i+0.5)/N*(V-2*pad); let d='';
+      for(let s=0;s<=48;s++){ const x=pad+s/48*(V-2*pad); const dist=Math.hypot(x-dotx, base-doty);
+        const dir = base<doty ? -1 : (base>doty?1:0);
+        const push=15*Math.exp(-(dist*dist)/280)*dir; const y=base+push;
+        d+=(s?'L':'M')+x.toFixed(2)+' '+y.toFixed(2); }
+      bands.push({ d, stroke: i===3 ? 'var(--accent)' : 'var(--ink)' });
+    }
+    return { bands, dot:{ x:dotx, y:doty } };
+  }
+
+  superMorph(){
+    const cx=50,cy=50,a=34,b=34,n=4.2,S=140,pts=[];
+    for(let i=0;i<=S;i++){ const th=i/S*2*Math.PI, ct=Math.cos(th), st=Math.sin(th);
+      const x=cx+a*Math.sign(ct)*Math.pow(Math.abs(ct),2/n);
+      const y=cy+b*Math.sign(st)*Math.pow(Math.abs(st),2/n);
+      pts.push((i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)); }
+    return { d:pts.join('')+'Z' };
+  }
+
+  braid(){
+    const V=100,pad=14,H=V-2*pad, cols=[38,50,62], phase=[0,2.094,4.188], amp=12, strands=[];
+    for(let i=0;i<3;i++){ let d='';
+      for(let s=0;s<=60;s++){ const y=pad+s/60*H; const x=cols[i]+amp*Math.sin(s/60*Math.PI*2 + phase[i]);
+        d+=(s?'L':'M')+x.toFixed(2)+' '+y.toFixed(2); }
+      strands.push({ d, stroke: i===1 ? 'var(--accent)' : 'rgba(241,235,219,.82)' });
+    }
+    return { strands };
+  }
+
+  renderVals(){
+    if(!this._geo){
+      this._geo = {
+        trefoil: this.trefoil(),
+        hopf: this.hopf(),
+        massGrid: this.massGrid(),
+        heavyBands: this.heavyBands(),
+        superMorph: this.superMorph(),
+        braid: this.braid()
+      };
+    }
+    return { grain: this.props.grain !== false, accent: this.props.accent || '#E0341F', ...this._geo };
+  }
+}
+</script>
+</body>
+</html>

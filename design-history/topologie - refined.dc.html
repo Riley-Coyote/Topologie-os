@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#C9C2B2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+</style>
+</helmet>
+<div id="ref-root" style="--paper:#EAE3D2;--paper2:#F1EBDB;--ink:#1A1813;--mut:rgba(26,24,19,.46);--line:rgba(26,24,19,.15);--accent:#E0341F;--dark:#16140F;--page:#C9C2B2;font-family:'Archivo',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.045;mix-blend-mode:multiply;">
+    <filter id="refGrain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#refGrain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- HEADER -->
+  <header style="max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,56px) clamp(18px,2vw,26px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Brand mark — production refinement · No. 007</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Four marks · resolved &amp; scale-tested</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(38px,8vw,112px);line-height:.86;letter-spacing:-.045em;margin:clamp(12px,2vw,24px) 0 0;">Production ready.</h1>
+    <p style="max-width:66ch;font-size:clamp(15px,1.5vw,19px);line-height:1.5;color:rgba(26,24,19,.7);margin:clamp(16px,2vw,24px) 0 0;">The four you kept — Singularity, Contour, Pinch and Horizon — drawn properly. Each is shown as a primary mark, a reversed lockup, and a reduction ladder that runs all the way down to a 16-pixel favicon, so you can see exactly what survives. Pinch is pulled harder this round.</p>
+  </header>
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+
+  <!-- ============ 01 · SINGULARITY ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">01</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Singularity</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Lattice · single attractor node · 12×12</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <!-- primary -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>A·00</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,72%);height:auto;display:block;overflow:visible;">
+            <rect x="11" y="11" width="78" height="78" rx="1.5" style="fill:none;stroke:var(--ink);stroke-width:1.5;"></rect>
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round;"><sc-for list="{{ singD.lines }}" as="l" hint-placeholder-count="24"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ singD.dot.x }}" cy="{{ singD.dot.y }}" r="4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <!-- reversed -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>A·00·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,72%);height:auto;display:block;overflow:visible;">
+            <rect x="11" y="11" width="78" height="78" rx="1.5" style="fill:none;stroke:rgba(241,235,219,.85);stroke-width:1.5;"></rect>
+            <g style="fill:none;stroke:rgba(241,235,219,.82);stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round;"><sc-for list="{{ singD.lines }}" as="l" hint-placeholder-count="24"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ singD.dot.x }}" cy="{{ singD.dot.y }}" r="4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <!-- lockup -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>A·00·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(132px,46%);height:auto;display:block;overflow:visible;">
+            <rect x="11" y="11" width="78" height="78" rx="1.5" style="fill:none;stroke:var(--ink);stroke-width:1.5;"></rect>
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.8;stroke-linecap:round;stroke-linejoin:round;"><sc-for list="{{ singD.lines }}" as="l" hint-placeholder-count="24"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ singD.dot.x }}" cy="{{ singD.dot.y }}" r="4" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+
+    <!-- reduction ladder -->
+    <div style="border:1px solid var(--ink);border-top:none;background:var(--paper2);display:flex;align-items:stretch;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;padding:16px 18px;border-right:1px solid var(--line);min-width:150px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);line-height:1.5;">Reduction&nbsp;→<br>down to favicon</span></div>
+      <div style="flex:1;display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(20px,3.5vw,46px);padding:16px clamp(20px,3vw,40px);flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:48px;height:48px;display:block;overflow:visible;"><rect x="11" y="11" width="78" height="78" style="fill:none;stroke:var(--ink);stroke-width:2.4;"></rect><g style="fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;"><sc-for list="{{ singC.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ singC.dot.x }}" cy="{{ singC.dot.y }}" r="6" style="fill:var(--accent);"></circle></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">48px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:32px;height:32px;display:block;overflow:visible;"><rect x="10" y="10" width="80" height="80" style="fill:none;stroke:var(--ink);stroke-width:3.4;"></rect><g style="fill:none;stroke:var(--ink);stroke-width:2.8;stroke-linecap:round;"><sc-for list="{{ singF.lines }}" as="l" hint-placeholder-count="10"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ singF.dot.x }}" cy="{{ singF.dot.y }}" r="8" style="fill:var(--accent);"></circle></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">32px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:16px;height:16px;display:block;overflow:visible;"><g style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;"><sc-for list="{{ singF.lines }}" as="l" hint-placeholder-count="10"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ singF.dot.x }}" cy="{{ singF.dot.y }}" r="10" style="fill:var(--accent);"></circle></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">16px</span></div>
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-left:clamp(6px,1.5vw,18px);border-left:1px solid var(--line);">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(255,255,255,.25) inset;"><svg viewBox="0 0 100 100" style="width:62%;height:62%;display:block;overflow:visible;"><g style="fill:none;stroke:var(--paper);stroke-width:5;stroke-linecap:round;"><sc-for list="{{ singF.lines }}" as="l" hint-placeholder-count="10"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ singF.dot.x }}" cy="{{ singF.dot.y }}" r="10" style="fill:var(--accent);"></circle></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">favicon · dark</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 100 100" style="width:62%;height:62%;display:block;overflow:visible;"><g style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;"><sc-for list="{{ singF.lines }}" as="l" hint-placeholder-count="10"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ singF.dot.x }}" cy="{{ singF.dot.y }}" r="10" style="fill:var(--accent);"></circle></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">favicon · light</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">Dropped to a 5×5 lattice for the favicon — just enough lines to read the pull, the red node doing the identifying. The frame falls away below 24px; the warp alone carries it.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 02 · CONTOUR ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">02</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Contour</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Topographic flow · fixed frame · 13 bands</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>D·01</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,72%);height:auto;display:block;">
+            <rect x="11" y="11" width="78" height="78" style="fill:none;stroke:var(--ink);stroke-width:1.5;"></rect>
+            <defs><clipPath id="cD1"><rect x="11" y="11" width="78" height="78"></rect></clipPath></defs>
+            <g clip-path="url(#cD1)" style="fill:none;stroke:var(--ink);stroke-width:0.95;stroke-linecap:round;"><sc-for list="{{ contD.lines }}" as="l" hint-placeholder-count="13"><path d="{{ l }}"></path></sc-for></g>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>D·01·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(210px,72%);height:auto;display:block;">
+            <rect x="11" y="11" width="78" height="78" style="fill:none;stroke:rgba(241,235,219,.85);stroke-width:1.5;"></rect>
+            <defs><clipPath id="cD2"><rect x="11" y="11" width="78" height="78"></rect></clipPath></defs>
+            <g clip-path="url(#cD2)" style="fill:none;stroke:rgba(241,235,219,.82);stroke-width:0.95;stroke-linecap:round;"><sc-for list="{{ contD.lines }}" as="l" hint-placeholder-count="13"><path d="{{ l }}"></path></sc-for></g>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>D·01·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(132px,46%);height:auto;display:block;">
+            <rect x="11" y="11" width="78" height="78" style="fill:none;stroke:var(--ink);stroke-width:1.5;"></rect>
+            <defs><clipPath id="cD3"><rect x="11" y="11" width="78" height="78"></rect></clipPath></defs>
+            <g clip-path="url(#cD3)" style="fill:none;stroke:var(--ink);stroke-width:0.95;stroke-linecap:round;"><sc-for list="{{ contD.lines }}" as="l" hint-placeholder-count="13"><path d="{{ l }}"></path></sc-for></g>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+
+    <div style="border:1px solid var(--ink);border-top:none;background:var(--paper2);display:flex;align-items:stretch;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;padding:16px 18px;border-right:1px solid var(--line);min-width:150px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);line-height:1.5;">Reduction&nbsp;→<br>down to favicon</span></div>
+      <div style="flex:1;display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(20px,3.5vw,46px);padding:16px clamp(20px,3vw,40px);flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:48px;height:48px;display:block;"><rect x="11" y="11" width="78" height="78" style="fill:none;stroke:var(--ink);stroke-width:2.4;"></rect><defs><clipPath id="cc1"><rect x="11" y="11" width="78" height="78"></rect></clipPath></defs><g clip-path="url(#cc1)" style="fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;"><sc-for list="{{ contC.lines }}" as="l" hint-placeholder-count="7"><path d="{{ l }}"></path></sc-for></g></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">48px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:32px;height:32px;display:block;"><rect x="10" y="10" width="80" height="80" style="fill:none;stroke:var(--ink);stroke-width:3.4;"></rect><defs><clipPath id="cc2"><rect x="10" y="10" width="80" height="80"></rect></clipPath></defs><g clip-path="url(#cc2)" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;"><sc-for list="{{ contF.lines }}" as="l" hint-placeholder-count="4"><path d="{{ l }}"></path></sc-for></g></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">32px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:16px;height:16px;display:block;"><g style="fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;"><sc-for list="{{ contF.lines }}" as="l" hint-placeholder-count="4"><path d="{{ l }}"></path></sc-for></g></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">16px</span></div>
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-left:clamp(6px,1.5vw,18px);border-left:1px solid var(--line);">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(255,255,255,.25) inset;"><svg viewBox="0 0 100 100" style="width:64%;height:64%;display:block;"><g style="fill:none;stroke:var(--paper);stroke-width:5.5;stroke-linecap:round;"><sc-for list="{{ contF.lines }}" as="l" hint-placeholder-count="4"><path d="{{ l }}"></path></sc-for></g></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">favicon · dark</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 100 100" style="width:64%;height:64%;display:block;"><g style="fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;"><sc-for list="{{ contF.lines }}" as="l" hint-placeholder-count="4"><path d="{{ l }}"></path></sc-for></g></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">favicon · light</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">Bands thin from thirteen to four and the wave amplitude opens up as it shrinks, so the flow stays legible. No accent needed — this is the one mark that reads in pure black, which makes it the safest for embossing, favicons and single-colour print.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 03 · PINCH ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">03</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Pinch</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Parallel field · cinched node · warp ↑ pronounced</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <!-- primary on dark (its home) -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Primary mark</span><span>C·04</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(218px,74%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:rgba(241,235,219,.86);stroke-width:0.9;stroke-linecap:round;"><sc-for list="{{ pinD.lines }}" as="l" hint-placeholder-count="20"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ pinD.dot.x }}" cy="{{ pinD.dot.y }}" r="3.8" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <!-- light variant -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Light variant</span><span>C·04·L</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(218px,74%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.9;stroke-linecap:round;"><sc-for list="{{ pinD.lines }}" as="l" hint-placeholder-count="20"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ pinD.dot.x }}" cy="{{ pinD.dot.y }}" r="3.8" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <!-- lockup on dark -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Stacked lockup</span><span>C·04·L·R</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(138px,48%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:rgba(241,235,219,.86);stroke-width:0.9;stroke-linecap:round;"><sc-for list="{{ pinD.lines }}" as="l" hint-placeholder-count="20"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ pinD.dot.x }}" cy="{{ pinD.dot.y }}" r="3.8" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;color:var(--paper);">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+
+    <div style="border:1px solid var(--ink);border-top:none;background:var(--dark);display:flex;align-items:stretch;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;padding:16px 18px;border-right:1px solid rgba(241,235,219,.14);min-width:150px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,235,219,.5);line-height:1.5;">Reduction&nbsp;→<br>down to favicon</span></div>
+      <div style="flex:1;display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(20px,3.5vw,46px);padding:16px clamp(20px,3vw,40px);flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:48px;height:48px;display:block;overflow:visible;"><g style="fill:none;stroke:rgba(241,235,219,.86);stroke-width:2;stroke-linecap:round;"><sc-for list="{{ pinC.lines }}" as="l" hint-placeholder-count="10"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ pinC.dot.x }}" cy="{{ pinC.dot.y }}" r="6" style="fill:var(--accent);"></circle></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:rgba(241,235,219,.5);">48px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:32px;height:32px;display:block;overflow:visible;"><g style="fill:none;stroke:rgba(241,235,219,.86);stroke-width:3;stroke-linecap:round;"><sc-for list="{{ pinF.lines }}" as="l" hint-placeholder-count="6"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ pinF.dot.x }}" cy="{{ pinF.dot.y }}" r="8" style="fill:var(--accent);"></circle></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:rgba(241,235,219,.5);">32px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:16px;height:16px;display:block;overflow:visible;"><g style="fill:none;stroke:rgba(241,235,219,.9);stroke-width:5.5;stroke-linecap:round;"><sc-for list="{{ pinF.lines }}" as="l" hint-placeholder-count="6"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ pinF.dot.x }}" cy="{{ pinF.dot.y }}" r="11" style="fill:var(--accent);"></circle></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:rgba(241,235,219,.5);">16px</span></div>
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-left:clamp(6px,1.5vw,18px);border-left:1px solid rgba(241,235,219,.14);">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(255,255,255,.18) inset;"><svg viewBox="0 0 100 100" style="width:64%;height:64%;display:block;overflow:visible;"><g style="fill:none;stroke:var(--paper);stroke-width:5.5;stroke-linecap:round;"><sc-for list="{{ pinF.lines }}" as="l" hint-placeholder-count="6"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ pinF.dot.x }}" cy="{{ pinF.dot.y }}" r="11" style="fill:var(--accent);"></circle></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:rgba(241,235,219,.5);">favicon · dark</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:var(--paper);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 100 100" style="width:64%;height:64%;display:block;overflow:visible;"><g style="fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;"><sc-for list="{{ pinF.lines }}" as="l" hint-placeholder-count="6"><path d="{{ l }}"></path></sc-for></g><circle cx="{{ pinF.dot.x }}" cy="{{ pinF.dot.y }}" r="11" style="fill:var(--accent);"></circle></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:rgba(241,235,219,.5);">favicon · light</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">Warp pulled to roughly 0.9 this round — the field really cinches now, an hourglass waist gripping the node. At favicon size it collapses to six lines snapping to a tight throat around the dot; the tension survives because it <em>is</em> the silhouette.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 04 · HORIZON ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">04</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Horizon</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Banded sun · receding grid · the narrative one</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>E·01</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(214px,74%);height:auto;display:block;overflow:visible;">
+            <defs><clipPath id="hSunD"><circle cx="50" cy="40" r="16"></circle></clipPath></defs>
+            <circle cx="50" cy="40" r="16" style="fill:var(--accent);" clip-path="url(#hSunD)"></circle>
+            <g clip-path="url(#hSunD)"><sc-for list="{{ horD.bands }}" as="b" hint-placeholder-count="4"><rect x="32" y="{{ b.y }}" width="36" height="{{ b.h }}" style="fill:var(--paper);"></rect></sc-for></g>
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.85;stroke-linecap:round;">
+              <sc-for list="{{ horD.conv }}" as="c" hint-placeholder-count="15"><line x1="{{ c.x1 }}" y1="{{ c.y1 }}" x2="{{ c.x2 }}" y2="{{ c.y2 }}"></line></sc-for>
+              <sc-for list="{{ horD.rows }}" as="y" hint-placeholder-count="7"><line x1="8" y1="{{ y }}" x2="92" y2="{{ y }}"></line></sc-for>
+            </g>
+            <line x1="8" y1="57" x2="92" y2="57" style="stroke:var(--ink);stroke-width:1.4;"></line>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>E·01·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(214px,74%);height:auto;display:block;overflow:visible;">
+            <defs><clipPath id="hSunR"><circle cx="50" cy="40" r="16"></circle></clipPath></defs>
+            <circle cx="50" cy="40" r="16" style="fill:var(--accent);" clip-path="url(#hSunR)"></circle>
+            <g clip-path="url(#hSunR)"><sc-for list="{{ horD.bands }}" as="b" hint-placeholder-count="4"><rect x="32" y="{{ b.y }}" width="36" height="{{ b.h }}" style="fill:var(--dark);"></rect></sc-for></g>
+            <g style="fill:none;stroke:rgba(241,235,219,.82);stroke-width:0.85;stroke-linecap:round;">
+              <sc-for list="{{ horD.conv }}" as="c" hint-placeholder-count="15"><line x1="{{ c.x1 }}" y1="{{ c.y1 }}" x2="{{ c.x2 }}" y2="{{ c.y2 }}"></line></sc-for>
+              <sc-for list="{{ horD.rows }}" as="y" hint-placeholder-count="7"><line x1="8" y1="{{ y }}" x2="92" y2="{{ y }}"></line></sc-for>
+            </g>
+            <line x1="8" y1="57" x2="92" y2="57" style="stroke:rgba(241,235,219,.82);stroke-width:1.4;"></line>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>E·01·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:clamp(34px,4.5vw,58px);min-height:260px;">
+          <svg viewBox="0 0 100 100" style="width:min(140px,50%);height:auto;display:block;overflow:visible;">
+            <defs><clipPath id="hSunL"><circle cx="50" cy="40" r="16"></circle></clipPath></defs>
+            <circle cx="50" cy="40" r="16" style="fill:var(--accent);" clip-path="url(#hSunL)"></circle>
+            <g clip-path="url(#hSunL)"><sc-for list="{{ horD.bands }}" as="b" hint-placeholder-count="4"><rect x="32" y="{{ b.y }}" width="36" height="{{ b.h }}" style="fill:var(--paper);"></rect></sc-for></g>
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.85;stroke-linecap:round;">
+              <sc-for list="{{ horD.conv }}" as="c" hint-placeholder-count="15"><line x1="{{ c.x1 }}" y1="{{ c.y1 }}" x2="{{ c.x2 }}" y2="{{ c.y2 }}"></line></sc-for>
+              <sc-for list="{{ horD.rows }}" as="y" hint-placeholder-count="7"><line x1="8" y1="{{ y }}" x2="92" y2="{{ y }}"></line></sc-for>
+            </g>
+            <line x1="8" y1="57" x2="92" y2="57" style="stroke:var(--ink);stroke-width:1.4;"></line>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+
+    <div style="border:1px solid var(--ink);border-top:none;background:var(--paper2);display:flex;align-items:stretch;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;padding:16px 18px;border-right:1px solid var(--line);min-width:150px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);line-height:1.5;">Reduction&nbsp;→<br>sun carries it</span></div>
+      <div style="flex:1;display:flex;align-items:flex-end;justify-content:flex-start;gap:clamp(20px,3.5vw,46px);padding:16px clamp(20px,3vw,40px);flex-wrap:wrap;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:48px;height:48px;display:block;overflow:visible;"><defs><clipPath id="hcS"><circle cx="50" cy="44" r="26"></circle></clipPath></defs><circle cx="50" cy="44" r="26" style="fill:var(--accent);" clip-path="url(#hcS)"></circle><g clip-path="url(#hcS)"><sc-for list="{{ horC.bands }}" as="b" hint-placeholder-count="3"><rect x="20" y="{{ b.y }}" width="60" height="{{ b.h }}" style="fill:var(--paper2);"></rect></sc-for></g><line x1="8" y1="76" x2="92" y2="76" style="stroke:var(--ink);stroke-width:3;"></line></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">48px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:32px;height:32px;display:block;overflow:visible;"><defs><clipPath id="hfS"><circle cx="50" cy="46" r="30"></circle></clipPath></defs><circle cx="50" cy="46" r="30" style="fill:var(--accent);" clip-path="url(#hfS)"></circle><g clip-path="url(#hfS)"><sc-for list="{{ horF.bands }}" as="b" hint-placeholder-count="2"><rect x="16" y="{{ b.y }}" width="68" height="{{ b.h }}" style="fill:var(--paper2);"></rect></sc-for></g><line x1="10" y1="80" x2="90" y2="80" style="stroke:var(--ink);stroke-width:4.5;"></line></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">32px</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg viewBox="0 0 100 100" style="width:16px;height:16px;display:block;overflow:visible;"><defs><clipPath id="hgS"><circle cx="50" cy="46" r="33"></circle></clipPath></defs><circle cx="50" cy="46" r="33" style="fill:var(--accent);" clip-path="url(#hgS)"></circle><g clip-path="url(#hgS)"><sc-for list="{{ horF.bands }}" as="b" hint-placeholder-count="2"><rect x="14" y="{{ b.y }}" width="72" height="{{ b.h }}" style="fill:var(--paper2);"></rect></sc-for></g><line x1="10" y1="82" x2="90" y2="82" style="stroke:var(--ink);stroke-width:7;"></line></svg><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">16px</span></div>
+        <div style="display:flex;align-items:flex-end;gap:14px;padding-left:clamp(6px,1.5vw,18px);border-left:1px solid var(--line);">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(255,255,255,.25) inset;"><svg viewBox="0 0 100 100" style="width:66%;height:66%;display:block;overflow:visible;"><defs><clipPath id="hfaviD"><circle cx="50" cy="46" r="33"></circle></clipPath></defs><circle cx="50" cy="46" r="33" style="fill:var(--accent);" clip-path="url(#hfaviD)"></circle><g clip-path="url(#hfaviD)"><sc-for list="{{ horF.bands }}" as="b" hint-placeholder-count="2"><rect x="14" y="{{ b.y }}" width="72" height="{{ b.h }}" style="fill:var(--ink);"></rect></sc-for></g><line x1="10" y1="82" x2="90" y2="82" style="stroke:var(--paper);stroke-width:7;"></line></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">favicon · dark</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><div style="width:64px;height:64px;border-radius:13px;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 100 100" style="width:66%;height:66%;display:block;overflow:visible;"><defs><clipPath id="hfaviL"><circle cx="50" cy="46" r="33"></circle></clipPath></defs><circle cx="50" cy="46" r="33" style="fill:var(--accent);" clip-path="url(#hfaviL)"></circle><g clip-path="url(#hfaviL)"><sc-for list="{{ horF.bands }}" as="b" hint-placeholder-count="2"><rect x="14" y="{{ b.y }}" width="72" height="{{ b.h }}" style="fill:var(--paper);"></rect></sc-for></g><line x1="10" y1="82" x2="90" y2="82" style="stroke:var(--ink);stroke-width:7;"></line></svg></div><span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--mut);">favicon · light</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">The perspective grid is scenery — it drops away first. What identifies is the banded disc over a single horizon line, and that's the favicon: a red sun, two slits, one rule. It also makes the cleanest app icon of the four because it fills the tile.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+  <footer style="max-width:1280px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(20px,5vw,56px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);">
+    <span>topologie © MMXXVI — refinement · sheet 07</span>
+    <span>Vector-clean · favicon-tested · ready to hand off</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 2400 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#1A1813&quot;] },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  componentDidMount(){ this.applyAccent(); }
+  componentDidUpdate(){ this.applyAccent(); }
+  applyAccent(){ const r=document.getElementById('ref-root'); if(r) r.style.setProperty('--accent', this.props.accent || '#E0341F'); }
+
+  g(i,n){ return (i/(n-1))*2-1; }
+  map(n,V,pad){ return pad + ((n+1)/2)*(V-2*pad); }
+
+  // SINGULARITY — lattice pulled toward a node
+  sing(N,S,nx,ny,K,fall){
+    const V=100,pad=12,lines=[];
+    const warp=(px,py)=>{ const dx=nx-px, dy=ny-py, f=K*Math.exp(-(dx*dx+dy*dy)/fall); return [px+dx*f, py+dy*f]; };
+    for(let r=0;r<N;r++){ const py=this.g(r,N); let d='';
+      for(let s=0;s<=S;s++){ const px=(s/S)*2-1; const p=warp(px,py); d+=(s?'L':'M')+this.map(p[0],V,pad).toFixed(2)+' '+this.map(p[1],V,pad).toFixed(2); }
+      lines.push(d); }
+    for(let c=0;c<N;c++){ const px=this.g(c,N); let d='';
+      for(let s=0;s<=S;s++){ const py=(s/S)*2-1; const p=warp(px,py); d+=(s?'L':'M')+this.map(p[0],V,pad).toFixed(2)+' '+this.map(p[1],V,pad).toFixed(2); }
+      lines.push(d); }
+    return { lines, dot:{ x:this.map(nx,V,pad).toFixed(2), y:this.map(ny,V,pad).toFixed(2) } };
+  }
+
+  // CONTOUR — topographic flow lines in a frame
+  contour(M,S,amp){
+    const lines=[], x0=13, x1=87, span=74, top=15, bot=85;
+    for(let r=0;r<M;r++){ const base=top+(r/(M-1))*(bot-top); let d='';
+      for(let s=0;s<=S;s++){ const x=x0+s/S*span;
+        const y=base + amp*Math.sin(x*0.11+r*0.6) + amp*0.55*Math.sin(x*0.26-r*0.45) + amp*0.3*Math.sin(x*0.05+r*1.1);
+        d+=(s?'L':'M')+x.toFixed(2)+' '+y.toFixed(2); }
+      lines.push(d); }
+    return { lines };
+  }
+
+  // PINCH — parallel lines cinched toward central node (more pronounced)
+  pinch(M,S,K,fall){
+    const V=100,pad=12,lines=[];
+    for(let r=0;r<M;r++){ const ny=this.g(r,M); let d='';
+      for(let s=0;s<=S;s++){ const nx=(s/S)*2-1; const dist2=nx*nx+ny*ny; const f=K*Math.exp(-dist2/fall); const y2=ny-ny*f;
+        d+=(s?'L':'M')+this.map(nx,V,pad).toFixed(2)+' '+this.map(y2,V,pad).toFixed(2); }
+      lines.push(d); }
+    return { lines, dot:{ x:'50.00', y:'50.00' } };
+  }
+
+  // HORIZON — banded sun + receding grid
+  sunBands(cy,r,n){
+    const bands=[]; let y=cy - r*0.14; let h=r*0.085; const step=r*0.265, grow=r*0.052;
+    for(let k=0;k<n;k++){ bands.push({ y:y.toFixed(2), h:h.toFixed(2) }); y+=step; h+=grow; }
+    return bands;
+  }
+  horizonD(){
+    const vpx=50, vpy=57, conv=[];
+    for(let i=-7;i<=7;i++){ conv.push({ x1:(50+i*8).toFixed(2), y1:'91', x2:vpx, y2:vpy }); }
+    const rows=[91,83.5,77,71.5,67,63.5,60.7,58.6].map(v=>v.toFixed(1));
+    return { conv, rows, bands:this.sunBands(40,16,4) };
+  }
+
+  renderVals(){
+    if(!this._geo){
+      this._geo = {
+        singD: this.sing(12,46,0.0,0.16,0.55,0.16),
+        singC: this.sing(7,26,0.0,0.16,0.60,0.18),
+        singF: this.sing(5,20,0.0,0.18,0.62,0.22),
+        contD: this.contour(13,60,2.4),
+        contC: this.contour(7,44,3.0),
+        contF: this.contour(4,32,3.6),
+        pinD: this.pinch(18,48,0.9,0.085),
+        pinC: this.pinch(10,38,0.92,0.10),
+        pinF: this.pinch(6,30,0.94,0.13),
+        horD: this.horizonD(),
+        horC: { bands:this.sunBands(44,26,3) },
+        horF: { bands:this.sunBands(46,30,2) }
+      };
+    }
+    return { grain: this.props.grain !== false, accent: this.props.accent || '#E0341F', ...this._geo };
+  }
+}
+</script>
+</body>
+</html>

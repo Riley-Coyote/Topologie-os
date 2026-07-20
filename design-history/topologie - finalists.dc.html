@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#C9C2B2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+</style>
+</helmet>
+<div id="fin-root" style="--paper:#EAE3D2;--paper2:#F1EBDB;--ink:#1A1813;--mut:rgba(26,24,19,.46);--line:rgba(26,24,19,.16);--accent:#E0341F;--dark:#16140F;--page:#C9C2B2;font-family:'Archivo',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.05;mix-blend-mode:multiply;">
+    <filter id="finGrain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#finGrain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- HEADER -->
+  <header style="max-width:1380px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) clamp(18px,2vw,28px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Brand mark — shortlist · No. 006</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Six marks · as lockups</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(40px,8.5vw,124px);line-height:.86;letter-spacing:-.045em;margin:clamp(12px,2vw,26px) 0 0;">The finalists.</h1>
+    <p style="max-width:64ch;font-size:clamp(15px,1.5vw,20px);line-height:1.5;color:rgba(26,24,19,.7);margin:clamp(16px,2vw,26px) 0 0;">Your seven picks, resolved to six marks — your framed-contour favourite showed up in both rounds. Each is shown the way it would actually live: as a stacked lockup with the wordmark, red tittle holding the accent. Below, a wordmark treatment riffing on that chromatic-registration reference.</p>
+  </header>
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+
+  <!-- FINALISTS GRID -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(26px,3.5vw,44px) clamp(20px,5vw,64px) clamp(8px,1vw,16px);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:clamp(16px,2vw,26px);">
+
+      <!-- F1 Singularity -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>01 — Singularity</span><span>S01 · A·00</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,30px);padding:clamp(32px,4.5vw,60px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(220px,62%);height:auto;display:block;overflow:visible;">
+            <rect x="12" y="12" width="76" height="76" rx="1.5" style="fill:none;stroke:var(--ink);stroke-width:1.7;"></rect>
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.85;stroke-linecap:round;stroke-linejoin:round;"><sc-for list="{{ grid.lines }}" as="l" hint-placeholder-count="22"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ grid.dot.x }}" cy="{{ grid.dot.y }}" r="4.4" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(26,24,19,.74);">The original. A lattice pulled toward one node — the most literal statement of the brand thesis, and the most ownable.</figcaption>
+      </figure>
+
+      <!-- F2 Framed contour -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>02 — Contour</span><span>S01 C·02 / S04 D·01</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,30px);padding:clamp(32px,4.5vw,60px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(220px,62%);height:auto;display:block;">
+            <rect x="12" y="12" width="76" height="76" style="fill:none;stroke:var(--ink);stroke-width:1.6;"></rect>
+            <defs><clipPath id="f2clip"><rect x="12" y="12" width="76" height="76"></rect></clipPath></defs>
+            <g clip-path="url(#f2clip)" style="fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;"><sc-for list="{{ contourFlow.lines }}" as="l" hint-placeholder-count="16"><path d="{{ l }}"></path></sc-for></g>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(26,24,19,.74);">Topographic flow in a fixed frame. Quiet, editorial, instantly map-like — the one you flagged in both rounds.</figcaption>
+      </figure>
+
+      <!-- F3 Warped contour -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>03 — Contour, pulled</span><span>S04 · D·02</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,30px);padding:clamp(32px,4.5vw,60px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(220px,62%);height:auto;display:block;">
+            <rect x="12" y="12" width="76" height="76" style="fill:none;stroke:var(--ink);stroke-width:1.6;"></rect>
+            <defs><clipPath id="f3clip"><rect x="12" y="12" width="76" height="76"></rect></clipPath></defs>
+            <g clip-path="url(#f3clip)" style="fill:none;stroke:var(--ink);stroke-width:1;stroke-linecap:round;"><sc-for list="{{ contourWarp.lines }}" as="l" hint-placeholder-count="15"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ contourWarp.dot.x }}" cy="{{ contourWarp.dot.y }}" r="3.6" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(26,24,19,.74);">The same terrain, bent toward a single red node. Contour and singularity fused — F1 and F2 in one mark.</figcaption>
+      </figure>
+
+      <!-- F4 Pinch (dark) -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>04 — Pinch</span><span>S01 · C·04</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,30px);padding:clamp(32px,4.5vw,60px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(220px,62%);height:auto;display:block;">
+            <g style="fill:none;stroke:rgba(241,235,219,.82);stroke-width:0.95;stroke-linecap:round;"><sc-for list="{{ pinch.lines }}" as="l" hint-placeholder-count="20"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ pinch.dot.x }}" cy="{{ pinch.dot.y }}" r="4.4" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;color:var(--paper);">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(241,235,219,.66);">Parallel lines pinched at the node — tense and kinetic, and it owns the dark contexts the others can't.</figcaption>
+      </figure>
+
+      <!-- F5 Horizon -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>05 — Horizon</span><span>S04 · E·01</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.6vw,30px);padding:clamp(32px,4.5vw,60px);min-height:300px;">
+          <svg viewBox="0 0 100 100" style="width:min(230px,64%);height:auto;display:block;overflow:visible;">
+            <defs><clipPath id="f5sun"><circle cx="50" cy="42" r="16"></circle></clipPath></defs>
+            <g clip-path="url(#f5sun)">
+              <circle cx="50" cy="42" r="16" style="fill:var(--accent);"></circle>
+              <rect x="32" y="42" width="36" height="1.8" style="fill:var(--paper);"></rect>
+              <rect x="32" y="47" width="36" height="2.4" style="fill:var(--paper);"></rect>
+              <rect x="32" y="53" width="36" height="3.2" style="fill:var(--paper);"></rect>
+            </g>
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.9;stroke-linecap:round;">
+              <sc-for list="{{ horizon.conv }}" as="c" hint-placeholder-count="17"><line x1="{{ c.x1 }}" y1="{{ c.y1 }}" x2="{{ c.x2 }}" y2="{{ c.y2 }}"></line></sc-for>
+              <sc-for list="{{ horizon.rows }}" as="y" hint-placeholder-count="8"><line x1="6" y1="{{ y }}" x2="94" y2="{{ y }}"></line></sc-for>
+            </g>
+            <line x1="6" y1="58" x2="94" y2="58" style="stroke:var(--ink);stroke-width:1.4;"></line>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(26,24,19,.74);">Banded sun on a receding grid. The warmest, most narrative mark — and the one that wants to animate.</figcaption>
+      </figure>
+
+      <!-- F6 Disc-as-o -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>06 — Disc-as-o</span><span>S04 · C·03</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(32px,4.5vw,60px);min-height:300px;">
+          <span style="display:inline-flex;align-items:center;font-weight:800;font-size:clamp(34px,5vw,58px);letter-spacing:-.04em;line-height:1;">t<span style="display:inline-block;width:.82em;height:.82em;margin:0 .02em;position:relative;top:.02em;"><svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block;"><circle cx="50" cy="50" r="46" style="fill:var(--accent);"></circle><g style="fill:var(--paper);"><sc-for list="{{ discO.bars }}" as="b" hint-placeholder-count="8"><rect x="{{ b.x }}" y="6" width="{{ b.w }}" height="88"></rect></sc-for></g></svg></span>pologie</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);">Logo = wordmark</span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(26,24,19,.74);">The dissolving disc becomes the o. No separate mark to manage — the name carries the logo inside it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- WORDMARK TREATMENT -->
+  <section style="max-width:1380px;margin:0 auto;padding:clamp(34px,4.5vw,60px) clamp(20px,5vw,64px) clamp(40px,6vw,90px);">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(18px,2.2vw,30px);">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--accent);">✦</span>
+      <h2 style="font-weight:800;font-size:clamp(22px,3vw,38px);letter-spacing:-.03em;margin:0;">Wordmark treatment</h2>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:auto;align-self:center;">Chromatic registration · your ref</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(16px,2vw,26px);">
+      <!-- W1 chromatic dark -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>✦·01</span><span>Misregistered</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(30px,4vw,56px);min-height:170px;">
+          <span class="chroma" style="position:relative;font-weight:900;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.045em;color:#EAE3D2;">
+            <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#E0341F;transform:translate(-2.5px,1.5px);mix-blend-mode:screen;">topologie</span>
+            <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#1AE0E0;transform:translate(2.5px,-1.5px);mix-blend-mode:screen;">topologie</span>
+            <span style="position:relative;">topologie</span>
+          </span>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(241,235,219,.66);">Red / cyan plates knocked out of register — the print-glitch, A24 energy. Static, but reads as motion.</figcaption>
+      </figure>
+
+      <!-- W2 chromatic light -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>✦·02</span><span>Light · subtle</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(30px,4vw,56px);min-height:170px;">
+          <span style="position:relative;font-weight:900;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.045em;color:#1A1813;">
+            <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#E0341F;transform:translate(-1.8px,0);opacity:.85;">topologie</span>
+            <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#1AAEE0;transform:translate(1.8px,0);opacity:.7;">topologie</span>
+            <span style="position:relative;">topologie</span>
+          </span>
+        </div>
+        <figcaption style="border-top:1px solid var(--line);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(26,24,19,.74);">A whisper of the same idea on paper — fringe just visible, like slightly-off CMYK on newsprint.</figcaption>
+      </figure>
+
+      <!-- W3 chromatic + disc-o -->
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>✦·03</span><span>With the disc</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(30px,4vw,56px);min-height:170px;">
+          <span style="display:inline-flex;align-items:center;position:relative;font-weight:900;font-size:clamp(28px,4.2vw,48px);letter-spacing:-.045em;line-height:1;">
+            <span style="position:relative;color:#EAE3D2;">
+              <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#E0341F;transform:translate(-2.2px,1.2px);mix-blend-mode:screen;">t</span>
+              <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#1AE0E0;transform:translate(2.2px,-1.2px);mix-blend-mode:screen;">t</span>
+              <span style="position:relative;">t</span>
+            </span>
+            <span style="display:inline-block;width:.82em;height:.82em;margin:0 .02em;position:relative;top:.02em;"><svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block;"><circle cx="50" cy="50" r="46" style="fill:var(--accent);"></circle><g style="fill:var(--dark);"><sc-for list="{{ discO.bars }}" as="b" hint-placeholder-count="8"><rect x="{{ b.x }}" y="6" width="{{ b.w }}" height="88"></rect></sc-for></g></svg></span>
+            <span style="position:relative;color:#EAE3D2;">
+              <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#E0341F;transform:translate(-2.2px,1.2px);mix-blend-mode:screen;">pologie</span>
+              <span aria-hidden="true" style="position:absolute;left:0;top:0;color:#1AE0E0;transform:translate(2.2px,-1.2px);mix-blend-mode:screen;">pologie</span>
+              <span style="position:relative;">pologie</span>
+            </span>
+          </span>
+        </div>
+        <figcaption style="border-top:1px solid rgba(241,235,219,.14);padding:13px 16px;font-size:13.5px;line-height:1.45;color:rgba(241,235,219,.66);">F6 meets the glitch — disc-as-o stays crisp while the type fringes. The most distinctly <em>topologie</em> of the three.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div style="max-width:1380px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+  <footer style="max-width:1380px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(20px,5vw,64px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);">
+    <span>topologie © MMXXVI — shortlist · sheet 06</span>
+    <span>Pick one or two · I'll build the full system</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1380, &quot;height&quot;: 1500 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#1A1813&quot;] },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  constructor(props){ super(props); }
+  componentDidMount(){ this.applyAccent(); }
+  componentDidUpdate(){ this.applyAccent(); }
+  applyAccent(){ const r=document.getElementById('fin-root'); if(r) r.style.setProperty('--accent', this.props.accent || '#E0341F'); }
+
+  g(i,n){ return (i/(n-1))*2-1; }
+  map(n,V,pad){ return pad + ((n+1)/2)*(V-2*pad); }
+  warp(nx,ny,wx,wy,K,fall){ const dx=wx-nx, dy=wy-ny, f=K*Math.exp(-(dx*dx+dy*dy)/fall); return [nx+dx*f, ny+dy*f]; }
+
+  grid(){
+    const N=11,V=100,pad=12,wx=0.30,wy=0.34,K=0.58,fall=0.15,S=46, lines=[];
+    for(let r=0;r<N;r++){ const ny=this.g(r,N); let d='';
+      for(let s=0;s<=S;s++){ const nx=(s/S)*2-1; const p=this.warp(nx,ny,wx,wy,K,fall); d+=(s?'L':'M')+this.map(p[0],V,pad).toFixed(2)+' '+this.map(p[1],V,pad).toFixed(2); }
+      lines.push(d); }
+    for(let c=0;c<N;c++){ const nx=this.g(c,N); let d='';
+      for(let s=0;s<=S;s++){ const ny=(s/S)*2-1; const p=this.warp(nx,ny,wx,wy,K,fall); d+=(s?'L':'M')+this.map(p[0],V,pad).toFixed(2)+' '+this.map(p[1],V,pad).toFixed(2); }
+      lines.push(d); }
+    return { lines, dot:{ x:this.map(wx,V,pad).toFixed(2), y:this.map(wy,V,pad).toFixed(2) } };
+  }
+
+  contourFlow(){
+    const M=16, lines=[];
+    for(let r=0;r<M;r++){ const base=14+r/(M-1)*72; let d='';
+      for(let s=0;s<=64;s++){ const x=13+s/64*74; const y=base+3.4*Math.sin(x*0.13+r*0.55)+1.7*Math.sin(x*0.27-r*0.4); d+=(s?'L':'M')+x.toFixed(2)+' '+y.toFixed(2); }
+      lines.push(d); }
+    return { lines };
+  }
+  contourWarp(){
+    const M=15, V=100, pad=12, px=58, py=55, lines=[];
+    for(let r=0;r<M;r++){ const y0=pad+(r/(M-1))*(V-2*pad); let d='';
+      for(let s=0;s<=66;s++){ const x=pad+s/66*(V-2*pad); const dy=py-y0; const dist2=(x-px)*(x-px)+(y0-py)*(y0-py); const pull=0.64*Math.exp(-dist2/250); const y=y0+dy*pull; d+=(s?'L':'M')+x.toFixed(2)+' '+y.toFixed(2); }
+      lines.push(d); }
+    return { lines, dot:{ x:px, y:py } };
+  }
+  pinch(){
+    const lines=[], M=20, V=100, pad=12;
+    for(let r=0;r<M;r++){ const ny=(r/(M-1))*2-1; let d='';
+      for(let s=0;s<=50;s++){ const nx=(s/50)*2-1; const dx=-nx, dy=-ny, dist2=dx*dx+dy*dy; const f=0.5*Math.exp(-dist2/0.1); const y2=ny+dy*f; d+=(s?'L':'M')+this.map(nx,V,pad).toFixed(2)+' '+this.map(y2,V,pad).toFixed(2); }
+      lines.push(d); }
+    return { lines, dot:{ x:'50.00', y:'50.00' } };
+  }
+  horizon(){
+    const vpx=50, vpy=58, conv=[];
+    for(let i=-8;i<=8;i++){ conv.push({ x1:(50+i*7).toFixed(2), y1:'92', x2:vpx, y2:vpy }); }
+    const rows=[92,84,77,71,66,62.5,60,58.6].map(v=>v.toFixed(1));
+    return { conv, rows };
+  }
+  discO(){
+    const x0=46, x1=92, pitch=5, bars=[];
+    for(let x=x0; x<=96; x+=pitch){ const frac=Math.min(1,Math.max(0,(x-x0)/(x1-x0))); const w=pitch*frac; bars.push({ x:(x+pitch-w).toFixed(2), w:Math.max(0,w).toFixed(2) }); }
+    return { bars };
+  }
+
+  renderVals(){
+    if(!this._geo){
+      this._geo = {
+        grid: this.grid(), contourFlow: this.contourFlow(), contourWarp: this.contourWarp(),
+        pinch: this.pinch(), horizon: this.horizon(), discO: this.discO()
+      };
+    }
+    return { grain: this.props.grain !== false, accent: this.props.accent || '#E0341F', ...this._geo };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#0E0D09;}
+  ::selection{background:#E0341F;color:#0E0D09;}
+  @keyframes topo-blink{0%,48%{opacity:1}49%,100%{opacity:0}}
+  @keyframes topo-pulse{0%,100%{opacity:.5}50%{opacity:1}}
+</style>
+</helmet>
+<div id="topo-root" tabindex="0" style="--accent:#E0341F;--paper:#E7DEC9;--ink:#16140F;font-family:'Silkscreen',monospace;background:radial-gradient(120% 120% at 50% 30%, #1A180F 0%, #0E0D09 100%);color:var(--paper);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px);outline:none;position:relative;-webkit-font-smoothing:none;">
+
+  <div style="width:100%;max-width:1000px;">
+
+    <!-- ===== MARQUEE SIGN ===== -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;background:#16140F;border:3px solid #0A0907;box-shadow:0 0 0 3px #2A2722;padding:13px 18px;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <svg viewBox="0 0 48 48" width="26" height="26" style="display:block;overflow:visible;image-rendering:pixelated;">
+          <g style="fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter;">
+            <sc-for list="{{ mark.lines }}" as="l" hint-placeholder-count="14"><path d="{{ l.d }}"></path></sc-for>
+          </g>
+          <rect x="{{ mark.wx }}" y="{{ mark.wy }}" width="5" height="5" style="fill:var(--accent);" transform="translate(-2.5,-2.5)"></rect>
+        </svg>
+        <span style="font-family:'Press Start 2P',monospace;font-size:clamp(13px,2.1vw,21px);letter-spacing:.02em;color:var(--paper);">TOPOLOGIE</span>
+      </div>
+      <span style="display:flex;align-items:center;gap:8px;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.06em;color:rgba(231,222,201,.55);text-transform:uppercase;"><span style="width:8px;height:8px;background:var(--accent);animation:topo-pulse 2.4s steps(2,end) infinite;"></span>now open</span>
+    </div>
+
+    <!-- ===== GAME SCREEN ===== -->
+    <div style="position:relative;border:3px solid #0A0907;box-shadow:0 0 0 3px #2A2722;border-top:none;background:#0E0D09;line-height:0;">
+      <canvas id="topo-scene" width="480" height="270" style="width:100%;height:auto;display:block;image-rendering:pixelated;"></canvas>
+      <!-- touch controls -->
+      <div style="position:absolute;left:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,34px);gap:4px;opacity:.9;user-select:none;touch-action:none;">
+        <span></span>
+        <button onpointerdown="{{ h.upDown }}" onpointerup="{{ h.upUp }}" onpointerleave="{{ h.upUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">▲</button>
+        <span></span>
+        <button onpointerdown="{{ h.leftDown }}" onpointerup="{{ h.leftUp }}" onpointerleave="{{ h.leftUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">◀</button>
+        <button onpointerdown="{{ h.downDown }}" onpointerup="{{ h.downUp }}" onpointerleave="{{ h.downUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">▼</button>
+        <button onpointerdown="{{ h.rightDown }}" onpointerup="{{ h.rightUp }}" onpointerleave="{{ h.rightUp }}" style="font-family:'Silkscreen';font-size:14px;background:#16140F;color:var(--paper);border:2px solid #2A2722;cursor:pointer;">▶</button>
+      </div>
+      <button onpointerdown="{{ h.interact }}" style="position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;font-family:'Press Start 2P';font-size:13px;background:var(--accent);color:var(--paper);border:3px solid #16140F;box-shadow:0 3px 0 #9c2412;cursor:pointer;">E</button>
+    </div>
+
+    <!-- ===== DIALOG / HUD ===== -->
+    <div style="background:#16140F;border:3px solid #0A0907;box-shadow:0 0 0 3px #2A2722;border-top:none;padding:16px 18px;min-height:118px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="width:9px;height:9px;background:var(--accent);"></span>
+        <span style="font-family:'Press Start 2P',monospace;font-size:12px;color:var(--paper);letter-spacing:.02em;">{{ hudTitle }}</span>
+      </div>
+      <p style="font-family:'Silkscreen',monospace;font-size:14px;line-height:1.7;color:rgba(231,222,201,.92);margin:0;max-width:72ch;min-height:24px;">{{ hudBody }}<span style="color:var(--accent);animation:topo-blink 1s steps(1) infinite;">_</span></p>
+      <div style="margin-top:auto;font-family:'Silkscreen',monospace;font-size:11px;letter-spacing:.05em;color:rgba(231,222,201,.4);text-transform:uppercase;">{{ hudHint }}</div>
+    </div>
+
+    <!-- ===== FOOTER STRIP ===== -->
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(231,222,201,.35);">
+      <span>topologie © MMXXIV — 製品 · made by machines</span>
+      <span>coherence under deformation</span>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1000, &quot;height&quot;: 760 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#F0A219&quot;] }
+}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { nearId:null, open:false, typed:'' };
+    this.keys = { left:false, right:false, up:false, down:false };
+    this.av = { x:240, y:198, dir:1, moving:false, frame:0, fcount:0 };
+    this.STATIONS = [
+      { id:'idea',       x:80,  title:'THE IDEA',       body:'Topology is what survives when everything bends. Watch the grid lean toward you — in this shop, you are the point of attention.' },
+      { id:'editions',   x:168, title:'EDITIONS',       body:'Caps, tees, hoodies. Each one a fixed edition, screen-printed by machines the moment it was generated.' },
+      { id:'field',      x:258, title:'THE FIELD',      body:'A living field of machine thought. It never repeats; it breathes on prime intervals and dreams in characters.' },
+      { id:'collection', x:348, title:'THE COLLECTION', body:'2,847 works and counting. Press E to leaf through the archive.' },
+      { id:'portrait',   x:418, title:'THE PORTRAIT',   body:'A model was asked what it looks like from the inside. Stand close — the dots resolve into a face.' }
+    ];
+    this.WORKS = [
+      'Untitled (Flow State) — vektor-9b · coherence',
+      'Self, Recursively — anima-3 · theory of mind',
+      'The Observer Effect — luca-13b · consciousness',
+      'Maze of the Same — vektor-9b · identity',
+      'Field With One Defector — luca-13b · individuation'
+    ];
+    this.workIdx = 0;
+    this.PAL = { wallHi:'#ECE4D0', wall:'#E2D8C0', wallLo:'#D2C6A9', wallTop:'#CFC4A6', floor:'#CBB88E', floor2:'#C3AF82', floorLine:'#B6A47E', base:'#A99C7E', baseSh:'#8C7F62', wood:'#7A6A4C', woodHi:'#94815E', woodDk:'#574B35', dark:'#16140F', screen:'#0E0D09', mid:'#8C8470', light:'#F6EBCB', green:'#46714A', greenHi:'#5E8A60', greenDk:'#2C4E32', accent:'#E0341F', accentHi:'#F2603F', accentLo:'#9C2412', skin:'#E2B488', skinSh:'#BC8A5E', hair:'#34261A', hairHi:'#52402C', coat:'#26231C', coatHi:'#3A352B', coatLo:'#14120D', metal:'#A7A18C', ink:'#16140F' };
+    this._loop = this._loop.bind(this);
+    this._onKey = this._onKey.bind(this);
+    this._onKeyUp = this._onKeyUp.bind(this);
+    this.h = {
+      leftDown:()=>{this.keys.left=true;}, leftUp:()=>{this.keys.left=false;},
+      rightDown:()=>{this.keys.right=true;}, rightUp:()=>{this.keys.right=false;},
+      upDown:()=>{this.keys.up=true;}, upUp:()=>{this.keys.up=false;},
+      downDown:()=>{this.keys.down=true;}, downUp:()=>{this.keys.down=false;},
+      interact:()=>this.interact()
+    };
+  }
+
+  componentDidMount(){
+    const cv = document.getElementById('topo-scene');
+    if(cv){ this.cv=cv; this.ctx=cv.getContext('2d'); this.ctx.imageSmoothingEnabled=false; }
+    window.addEventListener('keydown', this._onKey);
+    window.addEventListener('keyup', this._onKeyUp);
+    const root = document.getElementById('topo-root'); if(root){ try{ root.focus(); }catch(e){} }
+    this.drawScene(performance.now());
+    this._raf = requestAnimationFrame(this._loop);
+    this._fallback = setInterval(()=>{ this.drawScene(performance.now()); }, 120);
+  }
+  componentWillUnmount(){
+    cancelAnimationFrame(this._raf);
+    clearInterval(this._fallback);
+    clearInterval(this._typeTimer);
+    window.removeEventListener('keydown', this._onKey);
+    window.removeEventListener('keyup', this._onKeyUp);
+  }
+
+  _onKey(e){
+    const k=e.key;
+    if(k==='ArrowLeft'||k==='a'||k==='A'){ this.keys.left=true; e.preventDefault(); }
+    else if(k==='ArrowRight'||k==='d'||k==='D'){ this.keys.right=true; e.preventDefault(); }
+    else if(k==='ArrowUp'||k==='w'||k==='W'){ this.keys.up=true; e.preventDefault(); }
+    else if(k==='ArrowDown'||k==='s'||k==='S'){ this.keys.down=true; e.preventDefault(); }
+    else if(k==='e'||k==='E'||k===' '||k==='Enter'){ this.interact(); e.preventDefault(); }
+    else if(k==='Escape'){ this.closeHud(); }
+  }
+  _onKeyUp(e){
+    const k=e.key;
+    if(k==='ArrowLeft'||k==='a'||k==='A') this.keys.left=false;
+    else if(k==='ArrowRight'||k==='d'||k==='D') this.keys.right=false;
+    else if(k==='ArrowUp'||k==='w'||k==='W') this.keys.up=false;
+    else if(k==='ArrowDown'||k==='s'||k==='S') this.keys.down=false;
+  }
+
+  nearStation(){
+    let best=null, bd=30;
+    for(const s of this.STATIONS){ const d=Math.abs(this.av.x - s.x); if(d<bd){ bd=d; best=s; } }
+    return best;
+  }
+  interact(){
+    const near = this.nearStation();
+    if(!near){ this.closeHud(); return; }
+    if(this.state.open && this.state.nearId===near.id && near.id==='collection'){
+      this.workIdx=(this.workIdx+1)%this.WORKS.length;
+      this.typeOut('Now viewing — ' + this.WORKS[this.workIdx] + '.');
+      return;
+    }
+    this.setState({ open:true, nearId:near.id });
+    this.typeOut(near.id==='collection' ? ('Now viewing — ' + this.WORKS[this.workIdx] + '.') : near.body);
+  }
+  closeHud(){ clearInterval(this._typeTimer); this.setState({ open:false, typed:'' }); }
+  typeOut(txt){
+    clearInterval(this._typeTimer);
+    this._full=txt; let i=0; this.setState({ typed:'' });
+    this._typeTimer=setInterval(()=>{
+      i+=2; this.setState({ typed:this._full.slice(0,i) });
+      if(i>=this._full.length) clearInterval(this._typeTimer);
+    }, 26);
+  }
+
+  _loop(now){
+    this._raf=requestAnimationFrame(this._loop);
+    this.update();
+    this.drawScene(now);
+  }
+  update(){
+    const a=this.av; let mv=false;
+    const sp=1.35;
+    if(this.keys.left){ a.x-=sp; a.dir=-1; mv=true; }
+    if(this.keys.right){ a.x+=sp; a.dir=1; mv=true; }
+    if(this.keys.up){ a.y-=sp*0.7; mv=true; }
+    if(this.keys.down){ a.y+=sp*0.7; mv=true; }
+    a.x=Math.max(30,Math.min(450,a.x));
+    a.y=Math.max(176,Math.min(214,a.y));
+    a.moving=mv;
+    if(mv){ a.fcount++; if(a.fcount%7===0) a.frame=(a.frame+1)%4; } else { a.frame=0; }
+    const near=this.nearStation();
+    const nid=near?near.id:null;
+    if(nid!==this._lastNear){ this._lastNear=nid; if(!this.state.open) this.setState({ nearId:nid }); else this.setState({ nearId:this.state.nearId }); }
+  }
+
+  // ---------- drawing ----------
+  px(x,y,w,h,c){ const ctx=this.ctx; ctx.fillStyle=c; ctx.fillRect(x|0,y|0,Math.max(1,w|0),Math.max(1,h|0)); }
+  drawScene(now){
+    const ctx=this.ctx; if(!ctx) return;
+    const P=this.PAL; const t=now*0.001;
+    ctx.clearRect(0,0,480,270);
+    this.px(0,0,480,270,P.dark);
+    // ceiling
+    this.px(16,18,448,8,'#1b1912');
+    // wall vertical gradient
+    const wT=26,wB=150;
+    const wg=ctx.createLinearGradient(0,wT,0,wB); wg.addColorStop(0,P.wallHi); wg.addColorStop(1,P.wallLo);
+    ctx.fillStyle=wg; ctx.fillRect(16,wT,448,wB-wT);
+    // picture rail molding
+    this.px(16,wT+10,448,1,P.woodHi); this.px(16,wT+11,448,2,P.wood); this.px(16,wT+13,448,1,P.woodDk);
+    // baseboard
+    this.px(16,wB-6,448,6,P.base); this.px(16,wB-6,448,1,'#BEB295'); this.px(16,wB-1,448,1,P.baseSh);
+    // floor boards
+    this.px(16,wB,448,104,P.floor);
+    let bi=0;
+    for(let y=wB;y<254;y+=13){ this.px(16,y,448,12,(bi%2?P.floor2:P.floor)); this.px(16,y,448,1,'rgba(255,255,255,0.05)'); this.px(16,y+12,448,1,'rgba(22,20,15,0.12)'); ctx.fillStyle='rgba(22,20,15,0.07)'; const off=(bi%2)*24; for(let x=16+off;x<464;x+=48) ctx.fillRect(x,y,1,12); bi++; }
+    // wall-floor ambient occlusion
+    for(let i=0;i<6;i++){ ctx.fillStyle='rgba(22,20,15,'+(0.14-i*0.022)+')'; ctx.fillRect(16,wB+i,448,1); }
+    // building frame
+    this.px(10,12,460,8,P.dark); this.px(10,254,460,6,P.dark); this.px(10,12,6,248,P.dark); this.px(464,12,6,248,P.dark);
+    // lamps + warm floor pools
+    [110,240,370].forEach(cx=>this.drawLamp(cx,t));
+    // fixtures
+    this.drawIdeaMonitor(t);
+    this.drawEditions();
+    this.drawFieldScreen(t);
+    this.drawCollection(t);
+    this.drawPortrait();
+    this.drawPlants();
+    this.drawCounter();
+    // avatar
+    this.drawAvatar(t);
+    // prompt
+    if(!this.state.open){ const near=this.nearStation(); if(near) this.drawPrompt(this.av.x,this.av.y-12,t); }
+    // vignette
+    const g=ctx.createRadialGradient(240,128,72,240,135,258);
+    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,0.30)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,480,270);
+  }
+
+  drawLamp(cx,t){
+    const P=this.PAL; const ctx=this.ctx;
+    // warm floor pool (under fixtures + avatar)
+    const fy=202; const g=ctx.createRadialGradient(cx,fy,3,cx,fy,72);
+    g.addColorStop(0,'rgba(246,235,203,0.15)'); g.addColorStop(1,'rgba(246,235,203,0)');
+    ctx.fillStyle=g; ctx.fillRect(cx-74,150,148,104);
+    // stem + shade + bulb
+    this.px(cx-1,18,2,9,'#2A2722');
+    this.px(cx-4,25,8,2,P.dark); this.px(cx-7,27,14,3,P.dark); this.px(cx-6,27,12,1,'#2A2722');
+    this.px(cx-2,30,4,2,P.light); this.px(cx-1,32,2,1,'#fff7e0');
+  }
+
+  bezel(x,y,w,h){ const P=this.PAL;
+    this.px(x-4,y-4,w+8,h+9,'#2A2722'); this.px(x-4,y-4,w+8,1,'#3a362d'); this.px(x-4,y+h+4,w+8,1,'#1a1812');
+    this.px(x-2,y-2,w+4,h+4,P.dark); this.px(x,y,w,h,P.screen);
+    this.px(x+w+1,y+h+2,2,2,P.accent);
+  }
+  screenGlow(cx,cy,r,color){ const g=this.ctx.createRadialGradient(cx,cy,1,cx,cy,r); g.addColorStop(0,color); g.addColorStop(1,'rgba(0,0,0,0)'); this.ctx.fillStyle=g; this.ctx.fillRect(cx-r,cy-r,r*2,r*2); }
+  crtGlass(x,y,w,h){ const ctx=this.ctx; ctx.fillStyle='rgba(231,222,201,0.05)'; ctx.beginPath(); ctx.moveTo(x+1,y+1); ctx.lineTo(x+w*0.45,y+1); ctx.lineTo(x+1,y+h*0.55); ctx.closePath(); ctx.fill(); ctx.fillStyle='rgba(0,0,0,0.16)'; ctx.fillRect(x,y,1,1); ctx.fillRect(x+w-1,y,1,1); ctx.fillRect(x,y+h-1,1,1); ctx.fillRect(x+w-1,y+h-1,1,1); }
+
+  drawIdeaMonitor(t){
+    const P=this.PAL; const x=51,y=54,w=58,h=44; const ctx=this.ctx;
+    this.screenGlow(x+w/2,y+h/2,48,'rgba(231,222,201,0.06)');
+    this.bezel(x,y,w,h);
+    const ax=this.av.x, ay=this.av.y;
+    const wx=Math.max(x+3,Math.min(x+w-3, x+w*0.5 + (ax-80)*0.5));
+    const wy=y+h*0.5 + (ay-195)*0.3;
+    ctx.strokeStyle='rgba(231,222,201,0.5)'; ctx.lineWidth=1;
+    const R=40,K=0.7;
+    const warp=(px,py)=>{ const dx=wx-px,dy=wy-py,d=Math.hypot(dx,dy),f=1/(1+(d/R)*(d/R)); return [px+dx*K*f,py+dy*K*f]; };
+    for(let gx=x+4;gx<=x+w-2;gx+=7){ ctx.beginPath(); for(let gy=y+2;gy<=y+h-2;gy+=3){ const p=warp(gx+0.5,gy+0.5); if(gy===y+2)ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); } ctx.stroke(); }
+    for(let gy=y+4;gy<=y+h-2;gy+=7){ ctx.beginPath(); for(let gx=x+2;gx<=x+w-2;gx+=3){ const p=warp(gx+0.5,gy+0.5); if(gx===x+2)ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]); } ctx.stroke(); }
+    this.px((wx|0)-1,(wy|0)-1,3,3,P.accent);
+    this.crtGlass(x,y,w,h);
+    // knobs
+    this.px(x+w+1,y+5,2,2,'#3a362d'); this.px(x+w+1,y+10,2,2,'#3a362d');
+    // wood shelf under
+    this.px(x-6,y+h+8,w+12,3,P.wood); this.px(x-6,y+h+8,w+12,1,P.woodHi); this.px(x-6,y+h+11,w+12,1,P.woodDk);
+  }
+
+  drawEditions(){
+    const P=this.PAL; const cx=168; const sx=cx-38, sy=56, sw=76;
+    // caps shelf
+    this.px(sx,sy+22,sw,3,P.wood); this.px(sx,sy+22,sw,1,P.woodHi); this.px(sx,sy+25,sw,1,P.woodDk); this.px(sx,sy+26,sw,2,'rgba(22,20,15,0.10)');
+    const capCols=[P.coat,P.green,P.accent,P.wall];
+    for(let i=0;i<4;i++) this.cap(sx+4+i*18, sy+12, capCols[i]);
+    // hanging rail
+    const rx=sx+2, ry=sy+40, rw=sw-4;
+    this.px(rx,ry,rw,1,P.metal); this.px(rx,ry-2,1,3,P.metal); this.px(rx+rw-1,ry-2,1,3,P.metal);
+    const tees=[[P.coat,P.coatLo,false],[P.wall,P.wallLo,true],[P.green,P.greenDk,false],[P.mid,'#6E6857',false]];
+    for(let i=0;i<4;i++) this.tee(rx+5+i*17, ry, tees[i][0], tees[i][1], tees[i][2]);
+  }
+  cap(x,y,col){ const P=this.PAL;
+    this.px(x+1,y,7,2,col); this.px(x,y+2,9,3,col); this.px(x+1,y,6,1,'rgba(255,255,255,0.20)');
+    this.px(x,y+4,9,1,'rgba(22,20,15,0.22)'); this.px(x+8,y+3,4,2,col); this.px(x+8,y+5,4,1,P.dark);
+  }
+  tee(x,y,col,sh,mark){ const P=this.PAL;
+    this.px(x+4,y-3,1,3,P.metal); this.px(x+2,y,5,1,P.metal);
+    this.px(x-2,y+1,3,3,sh); this.px(x+8,y+1,3,3,sh); this.px(x-2,y+1,3,1,col);
+    this.px(x+1,y+1,8,12,col); this.px(x+3,y+1,3,1,sh);
+    this.px(x+1,y+1,1,12,'rgba(255,255,255,0.10)'); this.px(x+7,y+1,2,12,sh); this.px(x+1,y+12,8,1,sh);
+    if(mark){ this.px(x+4,y+5,2,2,P.dark); this.px(x+4,y+5,1,1,P.accent); }
+  }
+
+  drawFieldScreen(t){
+    const P=this.PAL; const x=214,y=34,w=88,h=54;
+    this.screenGlow(x+w/2,y+h/2,62,'rgba(231,222,201,0.07)');
+    this.bezel(x,y,w,h);
+    const ramp=['#0E0D09','#2C2A20','#5A5343','#8C8470','#BFB597','#E7DEC9'];
+    const ax=this.av.x, ay=this.av.y; const bl=2;
+    for(let yy=0;yy<h;yy+=bl){ for(let xx=0;xx<w;xx+=bl){
+      const nx=(xx/w)*2-1, ny=(yy/h)*2-1;
+      let p=Math.sin(nx*3+t*0.8)+Math.sin(ny*3.4-t*0.6)+Math.sin((nx+ny)*2.3+t*0.4)+Math.sin(Math.hypot(nx,ny)*5-t); p=(p/4+1)/2;
+      const em=(Math.sin(t*0.22)+1)/2; const d=this.headField(nx*0.9,ny); const inside=Math.max(0,Math.min(1,0.5-d*2.2));
+      let v=p*(1-0.78*em)+inside*em;
+      const dr=Math.hypot((x+xx-(x+w*0.5))-(ax-258)*0.4,(y+yy-(y+h*0.5))-(ay-195)*0.3); v+=0.16*Math.sin(dr*0.5-t*4);
+      v=Math.max(0,Math.min(1,v)); this.px(x+xx,y+yy,bl,bl,ramp[Math.round(v*5)]);
+    } }
+    const sy=y+((Math.floor(t*22))%h); this.px(x,sy,w,1,'rgba(231,222,201,0.06)');
+    this.crtGlass(x,y,w,h);
+    this.px(x+w/2-10,y+h+6,20,3,P.wood); this.px(x+w/2-10,y+h+6,20,1,P.woodHi);
+  }
+
+  drawCollection(t){
+    const P=this.PAL; const cx=348; const x=cx-36,y=58;
+    this.px(x,y+28,72,3,P.wood); this.px(x,y+28,72,1,P.woodHi); this.px(x,y+31,72,1,P.woodDk); this.px(x,y+32,72,2,'rgba(22,20,15,0.10)');
+    for(let i=0;i<3;i++){ const fw=20,fh=22,fx=x+3+i*23,fy=y+3;
+      this.screenGlow(fx+fw/2,fy+fh/2,18,'rgba(231,222,201,0.05)');
+      this.px(fx-2,fy-2,fw+4,fh+4,P.wood); this.px(fx-2,fy-2,fw+4,1,P.woodHi); this.px(fx-1,fy-1,fw+2,fh+2,P.dark); this.px(fx,fy,fw,fh,P.screen);
+      for(let yy=0;yy<fh;yy+=2)for(let xx=0;xx<fw;xx+=2){ let on,col=P.wall;
+        if(i===0){ on=((xx&yy)===0); } else if(i===1){ on=(Math.sin((xx+yy)*0.6+t*2)>0.2); } else { on=((xx+yy)%4<2); col=P.accent; }
+        if(on) this.px(fx+xx,fy+yy,2,2,col); }
+      this.crtGlass(fx,fy,fw,fh);
+    }
+  }
+
+  drawPortrait(){
+    const P=this.PAL; const x=392,y=48,w=52,h=58;
+    // wood frame
+    this.px(x-4,y-4,w+8,h+8,P.wood); this.px(x-4,y-4,w+8,1,P.woodHi); this.px(x-4,y+h+3,w+8,1,P.woodDk);
+    this.px(x-2,y-2,w+4,h+4,P.dark); this.px(x,y,w,h,P.screen);
+    const d=Math.abs(this.av.x-418); const dev=Math.max(0.22,1-d/64);
+    const S=3, cx=w*0.5, cy=h*0.46, R=Math.min(w,h)*0.46;
+    for(let yy=S;yy<h-2;yy+=S){ for(let xx=S;xx<w-2;xx+=S){
+      const nx=(xx-cx)/R, ny=(yy-cy)/R;
+      const dd=this.headField(nx*0.96,ny); const inside=Math.max(0,Math.min(1,0.5-dd*2.3));
+      if(inside<=0.05) continue;
+      const sh=Math.max(0,Math.min(1,0.55-(nx+ny)*0.32));
+      const lum=inside*(1-0.6*sh)*dev; const sz=Math.round(lum*S+0.2);
+      if(sz<1) continue; this.px(x+xx,y+yy,sz,sz,P.wall);
+    } }
+    // brass label
+    this.px(x+w/2-9,y+h+6,18,4,'#9a8657'); this.px(x+w/2-9,y+h+6,18,1,'#c0ac7e');
+  }
+
+  drawPlants(){ [[120,150],[300,150],[455,150],[42,150]].forEach(p=>this.plant(p[0],p[1])); }
+  plant(x,fy){ const P=this.PAL;
+    this.ctx.fillStyle='rgba(22,20,15,0.18)'; this.ctx.fillRect(x-7,fy-1,18,3);
+    // pot
+    this.px(x-6,fy-9,15,2,'#8A784F'); this.px(x-6,fy-9,15,1,'#C0AC7E');
+    this.px(x-5,fy-7,13,7,'#A8956B'); this.px(x+6,fy-7,2,7,'#8A784F'); this.px(x-5,fy-7,1,7,'#C0AC7E');
+    this.px(x-4,fy-8,11,1,'#4a3f2c');
+    // leaves
+    this.leaf(x-4,fy-22,-1); this.leaf(x+4,fy-24,1); this.leaf(x,fy-29,0);
+  }
+  leaf(x,y,dir){ const P=this.PAL;
+    this.px(x,y+6,1,8,P.greenDk);
+    const ws=[2,4,6,6,4,2];
+    for(let i=0;i<6;i++){ const wdt=ws[i]; this.px(Math.round(x-wdt/2+dir*2),y+i*2,wdt,2,(i<2?P.greenHi:(i<4?P.green:P.greenDk))); }
+    this.px(x+dir*2,y,1,11,P.greenHi);
+  }
+
+  drawCounter(){
+    const P=this.PAL; const x=20,y=216,w=78,h=30;
+    this.px(x,y-3,w+2,4,'#8a784f'); this.px(x,y-3,w+2,1,P.woodHi);
+    this.px(x,y,w,h,P.wood); this.px(x,y,w,2,P.woodHi); this.px(x+w-2,y,2,h,P.woodDk);
+    this.px(x+4,y+5,w-8,h-9,P.woodDk); this.px(x+4,y+5,w-8,1,'#4e442f');
+    // register
+    this.px(x+8,y-16,22,13,P.dark); this.px(x+10,y-14,18,8,P.screen); this.px(x+11,y-13,3,1,P.accent); this.px(x+11,y-11,8,1,'rgba(231,222,201,0.45)'); this.px(x+10,y-3,18,2,'#2A2722');
+    // folded tees
+    this.px(x+44,y-7,18,6,P.wall); this.px(x+44,y-7,18,1,'rgba(255,255,255,0.20)'); this.px(x+44,y-2,18,1,P.wallLo);
+    this.px(x+44,y-12,18,5,P.green); this.px(x+44,y-12,18,1,P.greenHi);
+  }
+
+  drawAvatar(t){
+    const ctx=this.ctx, P=this.PAL, a=this.av;
+    const x=Math.round(a.x), y=Math.round(a.y);
+    // ground shadow
+    ctx.fillStyle='rgba(22,20,15,0.22)'; ctx.beginPath(); ctx.ellipse(x,y+15,8,3,0,0,6.2832); ctx.fill();
+    ctx.save(); ctx.translate(x,y+14); ctx.scale(a.dir,1);
+    const frame=a.moving?a.frame:0;
+    const off=[0,2,0,-2][frame];
+    const bob=a.moving?[0,-1,0,-1][frame]:Math.round(Math.sin(t*2.2)*0.5-0.5);
+    // BACK LEG
+    this.px(-3-off,-7,3,7,P.coatLo); this.px(-3-off,-1,3,2,'#0d0c08');
+    // FRONT LEG
+    this.px(0+off,-7,3,7,'#1d1b15'); this.px(0+off,-1,3,2,'#0d0c08');
+    // BACK ARM
+    this.px(-4,-18+bob,2,8,P.coatLo);
+    // COAT
+    const by=-19+bob;
+    this.px(-4,by,9,12,P.coat); this.px(-4,by,2,11,P.coatHi); this.px(3,by,2,12,P.coatLo); this.px(0,by,1,12,P.coatLo);
+    this.px(-5,by+10,11,2,P.coat); this.px(-5,by+11,11,1,P.coatLo);
+    // SCARF accent
+    this.px(-3,by-1,7,2,P.accent); this.px(-3,by-1,7,1,P.accentHi); this.px(2,by+1,2,4,P.accent);
+    // FRONT ARM (swings opposite)
+    const aoff=-off>0?1:0;
+    this.px(3,-18+bob+aoff,2,7,P.coat); this.px(3,-18+bob,2,1,P.coatHi); this.px(3,-12+bob+aoff,2,2,P.skin);
+    // HEAD
+    const hy=-27+bob;
+    this.px(-2,hy,6,7,P.skin); this.px(3,hy,1,7,P.skinSh); this.px(-2,hy,1,7,P.skinSh);
+    this.px(-2,hy-1,6,2,P.hair); this.px(-2,hy-1,6,1,P.hairHi); this.px(-2,hy,1,3,P.hair);
+    this.px(-2,hy+3,1,2,P.skinSh); this.px(2,hy+3,1,1,P.dark); this.px(2,hy+2,1,1,P.hair); this.px(4,hy+3,1,1,P.skinSh);
+    // CAP
+    this.px(-2,hy-2,6,2,P.accent); this.px(-1,hy-3,4,1,P.accentHi); this.px(-2,hy-1,6,1,P.accentLo);
+    this.px(4,hy-1,3,1,P.accent); this.px(4,hy,3,1,P.accentLo);
+    ctx.restore();
+  }
+
+  drawPrompt(sx,sy,t){
+    const P=this.PAL; const bob=Math.round(Math.sin(t*5)*1.5);
+    const x=Math.round(sx)-6, y=Math.round(sy)-26+bob;
+    this.px(x,y,13,11,P.dark); this.px(x+1,y+1,11,9,P.wall);
+    this.px(x+5,y+11,3,2,P.dark); this.px(x+6,y+11,1,1,P.wall);
+    this.px(x+6,y+3,2,4,P.accent); this.px(x+6,y+8,2,2,P.accent);
+  }
+
+  headField(x,y){
+    const e=(px,py,rx,ry)=>Math.hypot(px/rx,py/ry)-1;
+    let sk=e(x,y+0.30,0.52,0.60);
+    let jw=e(x-0.05,y-0.34,0.46,0.46);
+    const smin=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*0.25;};
+    let d=smin(sk,jw,0.5);
+    let no=e(x-0.52,y-0.02,0.17,0.13);
+    d=smin(d,no,0.18);
+    return d;
+  }
+
+  buildMark(){
+    const N=7, pad=5, V=48, inner=V-2*pad, Wc=[0.28,0.34];
+    const node=(gx,gy)=>{ const dx=Wc[0]-gx, dy=Wc[1]-gy, d=Math.hypot(dx,dy), f=0.64*Math.exp(-(d*d)/0.13); const x=gx+dx*f, y=gy+dy*f; return [pad+((x+1)/2)*inner, pad+((y+1)/2)*inner]; };
+    const g=i=>(i/(N-1))*2-1; const lines=[];
+    for(let r=0;r<N;r++){ let d=''; for(let c=0;c<N;c++){ const p=node(g(c),g(r)); d+=(c?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2);} lines.push({d}); }
+    for(let c=0;c<N;c++){ let d=''; for(let r=0;r<N;r++){ const p=node(g(c),g(r)); d+=(r?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2);} lines.push({d}); }
+    const w=node(Wc[0],Wc[1]); return { lines, wx:w[0].toFixed(2), wy:w[1].toFixed(2) };
+  }
+
+  renderVals(){
+    if(!this._mark) this._mark=this.buildMark();
+    const s=this.state;
+    const near = s.nearId!=null ? this.STATIONS.find(x=>x.id===s.nearId) : null;
+    let title, body, hint;
+    if(s.open && near){ title=near.title; body=s.typed; hint = near.id==='collection' ? '[E] next work    [ESC] close' : '[ESC] close'; }
+    else if(near){ title=near.title; body='\u25B8 Press E to inspect.'; hint='\u2190 \u2192 \u2191 \u2193 move'; }
+    else { title='TOPOLOGIE'; body='A shop run by machines. Use \u2190 \u2192 \u2191 \u2193 to walk around, then press E to inspect anything that glows.'; hint='click the screen first, then use your keys'; }
+    return { accent:this.props.accent||'#E0341F', mark:this._mark, h:this.h, hudTitle:title, hudBody:body, hudHint:hint };
+  }
+}
+</script>
+</body>
+</html>

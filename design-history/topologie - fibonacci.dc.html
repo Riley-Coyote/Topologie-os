@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#C9C2B2;}
+  ::selection{background:#E0341F;color:#EAE3D2;}
+</style>
+</helmet>
+<div id="fib-root" style="--paper:#EAE3D2;--paper2:#F1EBDB;--ink:#1A1813;--mut:rgba(26,24,19,.46);--line:rgba(26,24,19,.15);--accent:#E0341F;--dark:#16140F;--page:#C9C2B2;font-family:'Archivo',system-ui,sans-serif;background:var(--page);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;">
+
+  <sc-if value="{{ grain }}" hint-placeholder-val="{{ true }}">
+  <svg aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:9000;pointer-events:none;opacity:.045;mix-blend-mode:multiply;">
+    <filter id="fibGrain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter>
+    <rect width="100%" height="100%" filter="url(#fibGrain)"></rect>
+  </svg>
+  </sc-if>
+
+  <!-- HEADER -->
+  <header style="max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,5vw,56px) clamp(18px,2vw,26px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">Brand mark — exploration · No. 008</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);">φ = 1.61803 · golden angle 137.5°</span>
+    </div>
+    <h1 style="font-weight:800;font-size:clamp(38px,8vw,112px);line-height:.86;letter-spacing:-.045em;margin:clamp(12px,2vw,24px) 0 0;">Fibonacci<span style="color:var(--accent);">,</span> folded.</h1>
+    <p style="max-width:70ch;font-size:clamp(15px,1.5vw,19px);line-height:1.5;color:rgba(26,24,19,.7);margin:clamp(16px,2vw,24px) 0 0;">Six ways to read the original spiral as <em>topology</em> rather than decoration. Each takes the golden ratio — the thing your first mark was built on — and runs it through a different topological lens: a warped manifold, a seed lattice, a contour field, a continuous surface. The brief: keep φ structural, never ornamental.</p>
+  </header>
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+
+  <!-- ============ 01 · WHORL (homage, refined) ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">01</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Whorl</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">The original — one continuous line · φ pole</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>F·01</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(216px,74%);height:auto;display:block;overflow:visible;">
+            <circle cx="50" cy="50" r="40" style="fill:none;stroke:var(--ink);stroke-width:1.2;"></circle>
+            <path d="{{ whorl.path }}" style="fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;"></path>
+            <circle cx="{{ whorl.px }}" cy="{{ whorl.py }}" r="2.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>F·01·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(216px,74%);height:auto;display:block;overflow:visible;">
+            <circle cx="50" cy="50" r="40" style="fill:none;stroke:rgba(241,235,219,.8);stroke-width:1.2;"></circle>
+            <path d="{{ whorl.path }}" style="fill:none;stroke:rgba(241,235,219,.85);stroke-width:1.2;stroke-linecap:round;"></path>
+            <circle cx="{{ whorl.px }}" cy="{{ whorl.py }}" r="2.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>F·01·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(120px,42%);height:auto;display:block;overflow:visible;">
+            <circle cx="50" cy="50" r="40" style="fill:none;stroke:var(--ink);stroke-width:1.6;"></circle>
+            <path d="{{ whorl.path }}" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;"></path>
+            <circle cx="{{ whorl.px }}" cy="{{ whorl.py }}" r="3" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:300;font-size:clamp(22px,2.7vw,30px);letter-spacing:.42em;padding-left:.42em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">Your starting point, drawn as a single logarithmic spiral instead of a stack of quarter-arcs — smoother, scales further, and the red marks the pole (the limit point the curve converges on but never reaches: the topological heart of the figure). Paired here with the original thin, wide-tracked wordmark.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 02 · TILING ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">02</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Tiling</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">1·1·2·3·5·8·13 · the construction shown</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>F·02</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(228px,78%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:var(--line);stroke-width:0.8;"><sc-for list="{{ tiling.rects }}" as="r" hint-placeholder-count="7"><rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}"></rect></sc-for></g>
+            <path d="{{ tiling.spiral }}" style="fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round;"></path>
+            <circle cx="{{ tiling.px }}" cy="{{ tiling.py }}" r="2.4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>F·02·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(228px,78%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:rgba(241,235,219,.22);stroke-width:0.8;"><sc-for list="{{ tiling.rects }}" as="r" hint-placeholder-count="7"><rect x="{{ r.x }}" y="{{ r.y }}" width="{{ r.w }}" height="{{ r.h }}"></rect></sc-for></g>
+            <path d="{{ tiling.spiral }}" style="fill:none;stroke:rgba(241,235,219,.9);stroke-width:1.3;stroke-linecap:round;"></path>
+            <circle cx="{{ tiling.px }}" cy="{{ tiling.py }}" r="2.4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Glyph only · solved</span><span>F·02·G</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(118px,42%);height:auto;display:block;overflow:visible;">
+            <path d="{{ tiling.spiral }}" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;"></path>
+            <circle cx="{{ tiling.px }}" cy="{{ tiling.py }}" r="3.4" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">The square-by-square construction kept visible as a faint scaffold — every designer reads it instantly. Drop the scaffold (third card) and you have a bold spiral glyph that holds at small sizes. The squares are a printable secondary pattern for packaging and endpapers.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 03 · SEED (phyllotaxis) ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">03</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Seed</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Phyllotaxis · 137.5° · a point manifold</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Primary mark</span><span>F·03</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(220px,76%);height:auto;display:block;overflow:visible;">
+            <g><sc-for list="{{ seed.dots }}" as="d" hint-placeholder-count="160"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for></g>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Light variant</span><span>F·03·L</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(220px,76%);height:auto;display:block;overflow:visible;">
+            <g><sc-for list="{{ seed.dotsLight }}" as="d" hint-placeholder-count="160"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for></g>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Stacked lockup</span><span>F·03·L·R</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(122px,44%);height:auto;display:block;overflow:visible;">
+            <g><sc-for list="{{ seed.dots }}" as="d" hint-placeholder-count="160"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" style="fill:{{ d.fill }};"></circle></sc-for></g>
+          </svg>
+          <span style="font-weight:300;font-size:clamp(22px,2.7vw,30px);letter-spacing:.42em;padding-left:.42em;color:var(--paper);">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">Each seed placed at the golden angle from the last — the rule that fills a disc with no gaps and no two rings aligning. Read it as a discrete manifold: a topology of points, not lines. The eye finds the two spiral families (clockwise / counter, both Fibonacci counts) without any being drawn. Accent marks the seeds at Fibonacci indices.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 04 · MANIFOLD (warp) ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">04</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Manifold</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Grid warped along φ · attractor at golden cut</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>F·04</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(216px,74%);height:auto;display:block;overflow:visible;">
+            <circle cx="50" cy="50" r="41" style="fill:none;stroke:var(--ink);stroke-width:1.2;"></circle>
+            <defs><clipPath id="mfA"><circle cx="50" cy="50" r="41"></circle></clipPath></defs>
+            <g clip-path="url(#mfA)" style="fill:none;stroke:var(--ink);stroke-width:0.8;stroke-linecap:round;"><sc-for list="{{ manifold.lines }}" as="l" hint-placeholder-count="22"><path d="{{ l }}"></path></sc-for></g>
+            <path clip-path="url(#mfA)" d="{{ manifold.spiral }}" style="fill:none;stroke:var(--accent);stroke-width:1.2;stroke-linecap:round;"></path>
+            <circle cx="{{ manifold.nx }}" cy="{{ manifold.ny }}" r="2.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>F·04·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(216px,74%);height:auto;display:block;overflow:visible;">
+            <circle cx="50" cy="50" r="41" style="fill:none;stroke:rgba(241,235,219,.8);stroke-width:1.2;"></circle>
+            <defs><clipPath id="mfB"><circle cx="50" cy="50" r="41"></circle></clipPath></defs>
+            <g clip-path="url(#mfB)" style="fill:none;stroke:rgba(241,235,219,.82);stroke-width:0.8;stroke-linecap:round;"><sc-for list="{{ manifold.lines }}" as="l" hint-placeholder-count="22"><path d="{{ l }}"></path></sc-for></g>
+            <path clip-path="url(#mfB)" d="{{ manifold.spiral }}" style="fill:none;stroke:var(--accent);stroke-width:1.2;stroke-linecap:round;"></path>
+            <circle cx="{{ manifold.nx }}" cy="{{ manifold.ny }}" r="2.6" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>F·04·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(120px,42%);height:auto;display:block;overflow:visible;">
+            <circle cx="50" cy="50" r="41" style="fill:none;stroke:var(--ink);stroke-width:1.6;"></circle>
+            <defs><clipPath id="mfC"><circle cx="50" cy="50" r="41"></circle></clipPath></defs>
+            <g clip-path="url(#mfC)" style="fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:round;"><sc-for list="{{ manifold.lines }}" as="l" hint-placeholder-count="22"><path d="{{ l }}"></path></sc-for></g>
+            <path clip-path="url(#mfC)" d="{{ manifold.spiral }}" style="fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;"></path>
+            <circle cx="{{ manifold.nx }}" cy="{{ manifold.ny }}" r="3" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">This is the bridge to the rest of your system. A flat coordinate grid pulled toward an attractor placed exactly at the golden cut of the frame — so the deformation field <em>is</em> a spiral, traced in red. Topology (a warped surface) and Fibonacci (where it warps) become the same gesture.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 05 · CONTOUR (golden topography) ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">05</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Contour</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">Nested spirals · ring gaps grow by φ</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Primary mark</span><span>F·05</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(216px,74%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:var(--ink);stroke-width:0.95;stroke-linecap:round;"><sc-for list="{{ contour.lines }}" as="l" hint-placeholder-count="9"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ contour.px }}" cy="{{ contour.py }}" r="2.4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>F·05·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(216px,74%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:rgba(241,235,219,.85);stroke-width:0.95;stroke-linecap:round;"><sc-for list="{{ contour.lines }}" as="l" hint-placeholder-count="9"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ contour.px }}" cy="{{ contour.py }}" r="2.4" style="fill:var(--accent);"></circle>
+          </svg>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Stacked lockup</span><span>F·05·L</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:clamp(34px,4.5vw,58px);min-height:280px;">
+          <svg viewBox="0 0 100 100" style="width:min(120px,42%);height:auto;display:block;overflow:visible;">
+            <g style="fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;"><sc-for list="{{ contour.lines }}" as="l" hint-placeholder-count="9"><path d="{{ l }}"></path></sc-for></g>
+            <circle cx="{{ contour.px }}" cy="{{ contour.py }}" r="3" style="fill:var(--accent);"></circle>
+          </svg>
+          <span style="font-weight:800;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em;">topolog<span style="color:var(--accent);">i</span>e</span>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">A topographic map of a single spiral peak: concentric level-lines whose spacing widens by φ as they climb out from the pole. Reads as a fingerprint or a contour survey — the most explicitly cartographic / topological of the set, while the underlying ratio stays Fibonacci.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--line);"></div>
+
+  <!-- ============ 06 · COUNTER (the 'o') ============ -->
+  <section style="max-width:1280px;margin:0 auto;padding:clamp(30px,4vw,56px) clamp(20px,5vw,56px) clamp(10px,1.5vw,20px);">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(18px,2.4vw,30px);">
+      <div style="display:flex;align-items:baseline;gap:18px;"><span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--accent);">06</span><h2 style="font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0;">Counter</h2></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);">The spiral lives inside the 'o' · type-led</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,1.6vw,22px);">
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;grid-column:1 / -1;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Horizontal lockup — primary</span><span>F·06</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(40px,6vw,72px) clamp(24px,4vw,48px);min-height:200px;">
+          <div style="display:flex;align-items:center;font-weight:300;font-size:clamp(34px,7vw,76px);letter-spacing:.06em;line-height:1;">
+            <span>t</span><span style="display:inline-flex;width:.92em;justify-content:center;"><svg viewBox="0 0 100 100" style="width:.92em;height:.92em;display:block;overflow:visible;"><circle cx="50" cy="50" r="42" style="fill:none;stroke:var(--ink);stroke-width:6;"></circle><path d="{{ counter.path }}" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;"></path><circle cx="{{ counter.px }}" cy="{{ counter.py }}" r="6" style="fill:var(--accent);"></circle></svg></span><span>polog</span><span style="color:var(--accent);">i</span><span>e</span>
+          </div>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--dark);display:flex;flex-direction:column;color:var(--paper);">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(241,235,219,.14);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:rgba(241,235,219,.5);"><span>Reversed</span><span>F·06·R</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(34px,4.5vw,58px);min-height:200px;">
+          <div style="display:flex;align-items:center;font-weight:300;font-size:clamp(26px,4vw,44px);letter-spacing:.06em;line-height:1;color:var(--paper);">
+            <span>t</span><span style="display:inline-flex;width:.92em;justify-content:center;"><svg viewBox="0 0 100 100" style="width:.92em;height:.92em;display:block;overflow:visible;"><circle cx="50" cy="50" r="42" style="fill:none;stroke:var(--paper);stroke-width:6;"></circle><path d="{{ counter.path }}" style="fill:none;stroke:var(--paper);stroke-width:5;stroke-linecap:round;"></path><circle cx="{{ counter.px }}" cy="{{ counter.py }}" r="6" style="fill:var(--accent);"></circle></svg></span><span>polog</span><span style="color:var(--accent);">i</span><span>e</span>
+          </div>
+        </div>
+      </figure>
+      <figure style="margin:0;border:1px solid var(--ink);background:var(--paper);display:flex;flex-direction:column;">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);"><span>Mono glyph · favicon</span><span>F·06·G</span></div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,34px);padding:clamp(34px,4.5vw,58px);min-height:200px;">
+          <svg viewBox="0 0 100 100" style="width:min(96px,40%);height:auto;display:block;overflow:visible;"><circle cx="50" cy="50" r="42" style="fill:none;stroke:var(--ink);stroke-width:6;"></circle><path d="{{ counter.path }}" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;"></path><circle cx="{{ counter.px }}" cy="{{ counter.py }}" r="6" style="fill:var(--accent);"></circle></svg>
+          <div style="width:64px;height:64px;border-radius:13px;background:var(--ink);display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 100 100" style="width:64%;height:64%;display:block;overflow:visible;"><circle cx="50" cy="50" r="42" style="fill:none;stroke:var(--paper);stroke-width:7;"></circle><path d="{{ counter.path }}" style="fill:none;stroke:var(--paper);stroke-width:6;stroke-linecap:round;"></path><circle cx="{{ counter.px }}" cy="{{ counter.py }}" r="8" style="fill:var(--accent);"></circle></svg></div>
+        </div>
+      </figure>
+    </div>
+    <p style="font-size:13.5px;line-height:1.5;color:rgba(26,24,19,.7);max-width:74ch;margin:14px 2px 0;">Type-led: the spiral stops being a separate emblem and becomes the counter of the first 'o'. The wordmark carries the idea on its own — no standalone symbol required — and the 'o' detaches cleanly as a favicon. Closest to the spirit of the original while being unmistakably a logotype.</p>
+  </section>
+
+  <div style="max-width:1280px;margin:0 auto;border-top:1px solid var(--ink);"></div>
+  <footer style="max-width:1280px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(20px,5vw,56px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);">
+    <span>topologie © MMXXVI — fibonacci × topology · sheet 08</span>
+    <span>Six directions · pick to develop</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 3200 },
+  &quot;accent&quot;: { &quot;editor&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#E0341F&quot;, &quot;options&quot;: [&quot;#E0341F&quot;, &quot;#1A1AE0&quot;, &quot;#3DA050&quot;, &quot;#1A1813&quot;] },
+  &quot;grain&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true }
+}">
+class Component extends DCLogic {
+  componentDidMount(){ this.applyAccent(); }
+  componentDidUpdate(){ this.applyAccent(); }
+  applyAccent(){ const r=document.getElementById('fib-root'); if(r) r.style.setProperty('--accent', this.props.accent || '#E0341F'); }
+
+  // logarithmic golden spiral, sampled as a polyline
+  logSpiral(cx,cy,a,t0,t1,phase,steps){
+    const b=Math.log(1.6180339887)/(Math.PI/2);
+    let d='';
+    for(let i=0;i<=steps;i++){
+      const t=t0+(t1-t0)*i/steps;
+      const r=a*Math.exp(b*t);
+      const ang=t+phase;
+      const x=cx+r*Math.cos(ang), y=cy+r*Math.sin(ang);
+      d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);
+    }
+    return d;
+  }
+
+  // 01 WHORL — single golden spiral inside the circle
+  whorl(){
+    const cx=53, cy=47, phase=-Math.PI*0.5;
+    const path=this.logSpiral(cx,cy,0.55,0,Math.PI*4.4,phase,260);
+    return { path, px:cx.toFixed(2), py:cy.toFixed(2) };
+  }
+
+  // 02 TILING — fibonacci squares + fitted golden spiral
+  tiling(){
+    // squares in raw tiling coords (x0,y0,x1,y1)
+    const raw=[
+      [0,0,1,1],[0,1,1,2],[-2,0,0,2],[-2,2,1,5],[1,0,6,5],[-2,-8,6,0],[-15,-8,-2,5]
+    ];
+    const minX=-15,maxX=6,minY=-8,maxY=5; const W=maxX-minX, H=maxY-minY; // 21 x 13
+    const pad=9, scale=(100-2*pad)/W; const drawH=H*scale;
+    const offX=pad, offY=(100-drawH)/2;
+    const TX=x=>(x-minX)*scale+offX, TY=y=>(y-minY)*scale+offY;
+    const rects=raw.map(r=>({ x:TX(r[0]).toFixed(2), y:TY(r[1]).toFixed(2), w:((r[2]-r[0])*scale).toFixed(2), h:((r[3]-r[1])*scale).toFixed(2) }));
+    // spiral pole sits at the convergence corner near the unit squares ~ (0,1) in raw coords
+    const px=TX(0), py=TY(1);
+    const spiral=this.logSpiral(px,py,0.9,0,Math.PI*4.0,-Math.PI*0.5,240);
+    return { rects, spiral, px:px.toFixed(2), py:py.toFixed(2) };
+  }
+
+  // 03 SEED — phyllotaxis point field
+  seedField(darkBg){
+    const GA=Math.PI*(3-Math.sqrt(5)); const n=150, scale=3.15, cx=50, cy=50;
+    const fib={1:1,2:1,3:1,5:1,8:1,13:1,21:1,34:1,55:1,89:1,144:1};
+    const base = darkBg ? 'rgba(241,235,219,.9)' : 'var(--ink)';
+    const dots=[];
+    for(let i=1;i<=n;i++){
+      const r=scale*Math.sqrt(i); if(r>43) break;
+      const a=i*GA; const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a);
+      const rad=0.85+ (i/n)*1.7;
+      const isFib=!!fib[i];
+      dots.push({ x:x.toFixed(2), y:y.toFixed(2), r:rad.toFixed(2), fill: isFib?'var(--accent)':base });
+    }
+    return dots;
+  }
+
+  // 04 MANIFOLD — grid SWIRLED around an attractor at the golden cut
+  manifold(){
+    const lo=12, hi=88, N=13, S=60, swirl=3.1, fall=560;
+    // golden cut of the 12..88 frame
+    const nx=lo+(hi-lo)*(1-1/1.6180339887); // golden point
+    const ny=lo+(hi-lo)*(1/1.6180339887);
+    const warp=(px,py)=>{
+      const dx=px-nx, dy=py-ny, d2=dx*dx+dy*dy;
+      const ang=swirl*Math.exp(-d2/fall);
+      const c=Math.cos(ang), s=Math.sin(ang);
+      return [ nx+dx*c-dy*s, ny+dx*s+dy*c ];
+    };
+    const lines=[];
+    for(let r=0;r<N;r++){ const py=lo+(hi-lo)*r/(N-1); let d=''; for(let st=0;st<=S;st++){ const px=lo+(hi-lo)*st/S; const p=warp(px,py); d+=(st?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2); } lines.push(d); }
+    for(let cc=0;cc<N;cc++){ const px=lo+(hi-lo)*cc/(N-1); let d=''; for(let st=0;st<=S;st++){ const py=lo+(hi-lo)*st/S; const p=warp(px,py); d+=(st?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2); } lines.push(d); }
+    return { lines, nx:nx.toFixed(2), ny:ny.toFixed(2) };
+  }
+
+  // 05 CONTOUR — nested golden spirals (level lines)
+  contour(){
+    const cx=51, cy=49, phase=-Math.PI*0.5, lines=[];
+    const count=7;
+    for(let k=0;k<count;k++){
+      const a=0.45*Math.pow(1.6180339887, k*0.5);
+      lines.push(this.logSpiral(cx,cy,a,0,Math.PI*3.4,phase,180));
+    }
+    return { lines, px:cx.toFixed(2), py:cy.toFixed(2) };
+  }
+
+  // 06 COUNTER — spiral that fits the 'o' counter
+  counter(){
+    const cx=52, cy=48;
+    const path=this.logSpiral(cx,cy,3.2,0,Math.PI*3.2,-Math.PI*0.5,160);
+    return { path, px:cx.toFixed(2), py:cy.toFixed(2) };
+  }
+
+  renderVals(){
+    if(!this._geo){
+      this._geo = {
+        whorl: this.whorl(),
+        tiling: this.tiling(),
+        seed: { dots: this.seedField(true), dotsLight: this.seedField(false) },
+        manifold: this.manifold(),
+        contour: this.contour(),
+        counter: this.counter()
+      };
+    }
+    return { grain: this.props.grain !== false, accent: this.props.accent || '#E0341F', ...this._geo };
+  }
+}
+</script>
+</body>
+</html>
