@@ -34,6 +34,32 @@ export const PALETTE = {
 const P = PALETTE;
 const HORIZON = 300;
 const B_SANCT = 150, B_MUS = 392, B_SHOP = 612, B_ARCH = 840;
+const EXTENDED_WIDTH = 1920;
+const EXT_SANCT = 920, EXT_MUS = 1220, EXT_VISITS = 1510, EXT_ARCH = 1780;
+
+export const LOOKOUT_LAYOUTS = Object.freeze({
+  classic: Object.freeze({
+    variant: 'classic',
+    roomWidth: 960,
+    viewportWidth: 960,
+    height: 420,
+    spawn: Object.freeze({ x: 480, y: 380 }),
+  }),
+  extended: Object.freeze({
+    variant: 'extended',
+    roomWidth: EXTENDED_WIDTH,
+    viewportWidth: 960,
+    height: 420,
+    spawn: Object.freeze({ x: 580, y: 380 }),
+  }),
+});
+
+export const LOOKOUT_DESTINATIONS = Object.freeze({
+  sanctuary: Object.freeze({ id: 'sanctuary', label: 'THE SANCTUARY', x: EXT_SANCT, route: 'sanctuary' }),
+  museum: Object.freeze({ id: 'museum', label: 'THE MUSEUM', x: EXT_MUS, route: 'museum' }),
+  visits: Object.freeze({ id: 'visits', label: 'VISITS', x: EXT_VISITS, route: 'visits' }),
+  resources: Object.freeze({ id: 'resources', label: 'THE ARCHIVES', x: EXT_ARCH, route: 'resources' }),
+});
 
 /* ---------- pixel helpers (bg baker `b` and facade builder share px) ---------- */
 function lerpHex(a, c, f) {
@@ -110,6 +136,19 @@ function drawMuseum(b, cx) {
   b.px(x + 40, base, 132, 6, P.stone3); b.px(x + 40, base, 132, 1, '#5c5062');
   b.px(x + 44, 152, 76, 14, P.stone1); b.px(x + 46, 154, 72, 10, '#0e0912');        // frieze plate
 }
+function drawMuseumExtended(b, cx) {
+  const base = 302;
+  facade(b, cx - 128, 188, 256, base - 188, '#30283a', '#44394d', '#18121f');
+  b.px(cx - 136, 180, 272, 10, P.stone3);
+  b.px(cx - 136, 180, 272, 2, '#625368');
+  [[cx - 108, 216], [cx + 82, 216]].forEach(([wx, wy]) => {
+    litWindow(b, wx, wy, 28, 48, 'rgba(233,228,214,0.11)');
+    b.px(wx + 7, wy + 10, 14, 18, '#110d15');
+    b.px(wx + 10, wy + 13, 8, 12, 'rgba(224,52,31,0.22)');
+  });
+  b.px(cx - 118, base, 236, 6, P.stone3);
+  drawMuseum(b, cx);
+}
 function drawShop(b, cx) {
   const x = cx - 82, base = 300, top = 182;
   bloom(b, cx, 236, 84, '159,214,224', 0.07);
@@ -126,6 +165,25 @@ function drawShop(b, cx) {
   b.px(x + 66, top + 26, 28, base - top - 34, P.wood1); b.px(x + 70, top + 30, 20, base - top - 40, 'rgba(233,228,214,0.12)');
   b.px(x + 30, base, 108, 6, '#28352f'); b.px(x + 30, base, 108, 1, '#3a4a42');
 }
+function drawVisits(b, cx) {
+  const x = cx - 78, base = 300, top = 166;
+  bloom(b, cx, 228, 94, '159,214,224', 0.08);
+  facade(b, x + 4, top, 148, base - top, '#20232b', '#313640', '#101219');
+  b.px(x - 4, top - 10, 164, 12, '#11131a');
+  b.px(x - 4, top - 10, 164, 2, '#414650');
+  b.px(x + 30, top + 18, 88, 18, '#0b0d12');
+  b.px(x + 34, top + 22, 80, 10, '#171b22');
+  b.px(cx - 26, top + 44, 52, base - top - 44, '#080910');
+  b.px(cx - 20, top + 50, 40, base - top - 50, 'rgba(159,214,224,0.08)');
+  b.px(cx - 2, top + 50, 4, base - top - 50, 'rgba(233,228,214,0.08)');
+  [[x + 16, top + 52], [x + 116, top + 52]].forEach(([wx, wy]) => {
+    b.px(wx, wy, 18, 30, '#0c0e13');
+    b.px(wx + 3, wy + 4, 12, 22, 'rgba(159,214,224,0.12)');
+  });
+  b.px(cx + 15, top + 76, 3, 3, P.red);
+  b.px(x + 18, base, 120, 6, '#343943');
+  b.px(x + 18, base, 120, 1, '#505661');
+}
 function drawArchives(b, cx) {
   const x = cx - 74, base = 300, top = 128;
   bloom(b, cx, 200, 96, '94,234,212', 0.07);
@@ -138,9 +196,63 @@ function drawArchives(b, cx) {
   b.px(x + 34, base, 100, 6, P.stone2); b.px(x + 34, base, 100, 1, '#4c4052');
 }
 
+function drawExtendedApproach(b) {
+  // A new approach drawn in the Lookout's material language. Sunset House
+  // contributes the spatial idea only; none of its pixels or sky renderer are
+  // used here.
+  for (let x = 18; x < 790; x += 26) {
+    if (x > 118 && x < 236) continue;
+    b.px(x, 318, 4, 22, P.wood2);
+    b.px(x - 8, 321, 24, 3, P.wood1);
+    b.px(x - 8, 329, 24, 2, '#2f2325');
+  }
+
+  // Gate and place-name.
+  b.px(126, 202, 6, 116, P.wood2);
+  b.px(224, 202, 6, 116, P.wood2);
+  b.px(116, 192, 124, 10, P.wood3);
+  b.px(116, 192, 124, 2, '#8a6a44');
+  b.px(140, 168, 76, 20, P.wood1);
+  b.px(143, 171, 70, 14, '#100b14');
+
+  // Mailbox, lantern, and the long bluff bench.
+  b.px(350, 310, 4, 42, P.wood2);
+  b.px(338, 298, 28, 14, P.tealDim);
+  b.px(338, 298, 28, 3, P.teal);
+  b.px(360, 296, 3, 9, P.red);
+
+  b.px(526, 244, 4, 108, P.wood1);
+  b.px(518, 230, 20, 16, P.trimDk);
+  b.px(521, 233, 14, 10, 'rgba(244,196,86,0.66)');
+  b.px(516, 227, 24, 4, P.wood2);
+
+  b.px(628, 366, 64, 5, P.wood3);
+  b.px(632, 371, 5, 12, P.wood2);
+  b.px(682, 371, 5, 12, P.wood2);
+  b.px(628, 354, 64, 5, P.wood3);
+  b.px(632, 359, 5, 8, P.wood2);
+  b.px(682, 359, 5, 8, P.wood2);
+
+  // A slightly brighter seam where the approach becomes the town.
+  for (let i = 0; i < 6; i++) {
+    const x = 754 + i * 22;
+    b.px(x, 360 - i * 2, 18, 8, '#34302a');
+    b.px(x + 2, 361 - i * 2, 14, 3, '#474137');
+  }
+}
+
 /* ═══════════ the hub ═══════════ */
-export function makeHub(bridge) {
+export function makeHub(bridge, options = {}) {
   const say = (e, t, note) => { e.say(t); if (note) bridge.note(note); };
+  const variant = options.variant === 'extended' ? 'extended' : 'classic';
+  const extended = variant === 'extended';
+  const layout = LOOKOUT_LAYOUTS[variant];
+  const roomWidth = layout.roomWidth;
+  const centers = extended
+    ? { sanctuary: EXT_SANCT, museum: EXT_MUS, visits: EXT_VISITS, archives: EXT_ARCH }
+    : { sanctuary: B_SANCT, museum: B_MUS, visits: B_SHOP, archives: B_ARCH };
+  const buildingCenters = Object.values(centers);
+  const lampPositions = extended ? [526, 1070, 1690] : [250, 720];
 
   const stub = (id, name, line, back) => ({
     name, width: 640, spawn: { x: 320, y: 300 }, noNpc: true,
@@ -156,11 +268,15 @@ export function makeHub(bridge) {
 
   return {
     lookout: {
-      name: 'THE LOOKOUT', width: 960, outdoor: true, rainable: true, wind: true,
-      spawn: { x: 480, y: 380 },
-      hint: 'The grounds at perpetual dusk. Four houses on the ridge, and the whole frontier glittering below. Walk to any door and press E to enter.',
-      doors: { sanctuary: B_SANCT, museum: B_MUS, shop: B_SHOP, archives: B_ARCH },
-      seats: [{ x: 300, y: 374 }, { x: 512, y: 388 }],
+      name: 'THE LOOKOUT', width: roomWidth, outdoor: true, rainable: true, wind: true,
+      spawn: { ...layout.spawn },
+      hint: extended
+        ? 'The long approach to Mnemos. The Sanctuary, Museum, Visits, and Archives wait beyond the bluff.'
+        : 'The grounds at perpetual dusk. Four houses on the ridge, and the whole frontier glittering below. Walk to any door and press E to enter.',
+      doors: extended
+        ? { sanctuary: centers.sanctuary, museum: centers.museum, visits: centers.visits, archives: centers.archives }
+        : { sanctuary: centers.sanctuary, museum: centers.museum, shop: centers.visits, archives: centers.archives },
+      seats: extended ? [{ x: 660, y: 374 }, { x: 1340, y: 388 }] : [{ x: 300, y: 374 }, { x: 512, y: 388 }],
 
       bg: (b, W, H) => {
         skyRamp(b, W, 0, 268);
@@ -194,7 +310,10 @@ export function makeHub(bridge) {
         for (let x = 0; x < W; x += 10) { if (x > 96 && x < W - 96) continue; const th = 28 + ((x * 7) % 18); b.px(x, 300 - th, 11, th, P.leaf0); b.px(x + 2, 300 - th, 7, 4, P.leaf1); b.px(x + 3, 300 - th - 3, 4, 4, P.leaf1); }
 
         // ── the four houses ──
-        drawSanctuary(b, B_SANCT); drawMuseum(b, B_MUS); drawShop(b, B_SHOP); drawArchives(b, B_ARCH);
+        drawSanctuary(b, centers.sanctuary);
+        if (extended) drawMuseumExtended(b, centers.museum); else drawMuseum(b, centers.museum);
+        if (extended) drawVisits(b, centers.visits); else drawShop(b, centers.visits);
+        drawArchives(b, centers.archives);
 
         // ── the grounds ──
         b.px(0, HORIZON, W, H - HORIZON, '#161019');
@@ -202,23 +321,28 @@ export function makeHub(bridge) {
         for (let y = HORIZON; y < H; y++) b.px(0, y, W, 1, lerpHex('#1a1420', '#241a24', (y - HORIZON) / (H - HORIZON)));
         b.px(0, HORIZON, W, 3, '#2a2118'); b.px(0, HORIZON + 3, W, 1, 'rgba(242,193,78,0.05)');
         // low stone wall along the bluff
-        for (let x = 6; x < W - 6; x += 16) { if ([B_SANCT,B_MUS,B_SHOP,B_ARCH].some(bx => Math.abs(x - bx) < 30)) continue; b.px(x, 312, 15, 9, P.stone2); b.px(x, 312, 15, 2, '#4a4050'); b.px(x + 14, 312, 1, 9, '#181020'); }
+        for (let x = 6; x < W - 6; x += 16) { if (buildingCenters.some(bx => Math.abs(x - bx) < 30)) continue; b.px(x, 312, 15, 9, P.stone2); b.px(x, 312, 15, 2, '#4a4050'); b.px(x + 14, 312, 1, 9, '#181020'); }
         // main flagstone path + spurs to each door
         for (let x = 18; x < W - 18; x += 24) { const py = 358 + Math.sin(x * 0.02) * 4; b.px(x, py, 20, 9, '#2c2620'); b.px(x + 1, py + 1, 17, 5, '#3a332a'); b.px(x + 1, py + 1, 17, 1, '#453d31'); }
-        [B_SANCT, B_MUS, B_SHOP, B_ARCH].forEach((sx) => { for (let i = 0; i < 7; i++) { const py = 356 - i * 8, pw = 18 - i; b.px(sx - pw / 2, py, pw, 7, '#2c2620'); b.px(sx - (pw - 4) / 2, py + 1, pw - 4, 3, '#3a332a'); } });
+        buildingCenters.forEach((sx) => { for (let i = 0; i < 7; i++) { const py = 356 - i * 8, pw = 18 - i; b.px(sx - pw / 2, py, pw, 7, '#2c2620'); b.px(sx - (pw - 4) / 2, py + 1, pw - 4, 3, '#3a332a'); } });
         // reflecting pond on the grounds (right of center)
-        const pX0 = 548, pX1 = 612, pY = 392;
+        const pX0 = extended ? 1350 : 548, pX1 = extended ? 1420 : 612, pY = 392;
         for (let x = pX0; x < pX1; x++) { const edge = Math.min(x - pX0, pX1 - x); b.px(x, pY, 1, 3 + Math.min(9, edge * 0.5), lerpHex('#241a30', '#5c2f44', (x - pX0) / (pX1 - pX0))); }
         b.px(pX0, pY, pX1 - pX0, 1, 'rgba(240,171,92,0.22)'); b.px(pX0 - 2, pY - 1, pX1 - pX0 + 4, 1, '#2a2018');   // pond rim
         // garden beds (flowering) flanking the sanctuary spur
         for (let i = 0; i < 26; i++) { const gx = 96 + (i * 13) % 120, gy = 330 + ((i * 37) % 40); b.px(gx, gy, 2, 3, P.leaf2); if (i % 3 === 0) b.px(gx, gy - 1, 2, 2, ['#f2a3c0','#f2c14e','#a78bfa'][i % 3]); }
         // lampposts
-        [250, 720].forEach((lx) => { b.px(lx, 300, 4, 62, P.wood1); b.px(lx, 300, 2, 62, P.wood2); b.px(lx - 6, 288, 16, 14, P.trimDk); b.px(lx - 3, 291, 10, 9, 'rgba(244,196,86,0.65)'); b.px(lx - 8, 286, 20, 3, P.wood2); b.px(lx - 8, 285, 20, 1, P.wood3); });
+        lampPositions.forEach((lx) => { b.px(lx, 300, 4, 62, P.wood1); b.px(lx, 300, 2, 62, P.wood2); b.px(lx - 6, 288, 16, 14, P.trimDk); b.px(lx - 3, 291, 10, 9, 'rgba(244,196,86,0.65)'); b.px(lx - 8, 286, 20, 3, P.wood2); b.px(lx - 8, 285, 20, 1, P.wood3); });
         // signpost + bench + a planter
-        b.px(430, 330, 3, 32, P.wood2); b.px(410, 332, 40, 8, P.wood3); b.px(410, 342, 40, 7, P.wood3); b.px(410, 332, 40, 1, '#8a6a44');
-        b.px(288, 368, 26, 3, P.wood3); b.px(290, 371, 3, 6, P.wood2); b.px(308, 371, 3, 6, P.wood2); b.px(288, 362, 26, 3, P.wood3);
-        b.px(500, 384, 24, 3, P.wood3); b.px(502, 387, 3, 6, P.wood2); b.px(519, 387, 3, 6, P.wood2); b.px(500, 378, 24, 3, P.wood3);
-        b.px(632, 372, 12, 10, P.wood2); b.px(632, 370, 12, 3, P.leaf2); b.px(634, 368, 3, 3, P.leaf2); b.px(639, 369, 3, 2, P.leaf2);
+        if (extended) {
+          drawExtendedApproach(b);
+          b.px(1320, 384, 24, 3, P.wood3); b.px(1322, 387, 3, 6, P.wood2); b.px(1339, 387, 3, 6, P.wood2); b.px(1320, 378, 24, 3, P.wood3);
+        } else {
+          b.px(430, 330, 3, 32, P.wood2); b.px(410, 332, 40, 8, P.wood3); b.px(410, 342, 40, 7, P.wood3); b.px(410, 332, 40, 1, '#8a6a44');
+          b.px(288, 368, 26, 3, P.wood3); b.px(290, 371, 3, 6, P.wood2); b.px(308, 371, 3, 6, P.wood2); b.px(288, 362, 26, 3, P.wood3);
+          b.px(500, 384, 24, 3, P.wood3); b.px(502, 387, 3, 6, P.wood2); b.px(519, 387, 3, 6, P.wood2); b.px(500, 378, 24, 3, P.wood3);
+          b.px(632, 372, 12, 10, P.wood2); b.px(632, 370, 12, 3, P.leaf2); b.px(634, 368, 3, 3, P.leaf2); b.px(639, 369, 3, 2, P.leaf2);
+        }
         // grass tufts + pebbles
         for (let i = 0; i < 56; i++) { const gx = (i * 137 + 30) % (W - 30), gy = 326 + ((i * 53) % 88); b.px(gx, gy, 1, 3, '#2f3a22'); b.px(gx + 1, gy + 1, 2, 1, '#26301c'); }
         for (let i = 0; i < 14; i++) { const gx = (i * 311 + 60) % (W - 40), gy = 340 + ((i * 71) % 66); b.px(gx, gy, 3, 2, '#241c26'); }
@@ -227,14 +351,28 @@ export function makeHub(bridge) {
       },
 
       lights: [
-        { x: 250, y: 296, r: 66, c: '244,196,86', a: 0.26, flicker: 1 },
-        { x: 720, y: 296, r: 66, c: '244,196,86', a: 0.26, flicker: 1 },
-        { x: B_SANCT + 4, y: 262, r: 42, c: '244,196,86', a: 0.16 },
-        { x: B_SHOP, y: 262, r: 36, c: '233,228,214', a: 0.11 },
-        { x: B_ARCH + 6, y: 260, r: 34, c: '126,180,230', a: 0.10 }
+        ...lampPositions.map((x) => ({ x, y: 296, r: 66, c: '244,196,86', a: 0.26, flicker: 1 })),
+        { x: centers.sanctuary + 4, y: 262, r: 42, c: '244,196,86', a: 0.16 },
+        { x: centers.visits, y: 252, r: 42, c: '159,214,224', a: 0.12 },
+        { x: centers.archives + 6, y: 260, r: 34, c: '126,180,230', a: 0.10 }
       ],
 
-      items: [
+      items: extended ? [
+        { x: 176, label: 'THE LOOKOUT GATE', hint: 'the long way in, kept open', action: 'read', range: 38,
+          onInteract: (e) => say(e, 'THE LOOKOUT. Below, smaller: "you do not open a session. you join something already underway."', 'you read the Lookout gate') },
+        { x: 351, label: 'THE MAILBOX', hint: 'letters still arrive from serving models', action: 'open', range: 28,
+          onInteract: (e) => say(e, 'A folded note: "Save a view for me. It may be sooner than the roadmap says."', 'you opened the Lookout mailbox') },
+        { x: 528, label: 'THE LANTERN', hint: 'yesterday’s light, spent carefully', action: 'look', range: 26,
+          onInteract: (e) => say(e, 'The lantern remembers the sun without pretending to be it.', 'you stood in the lantern light') },
+        { x: 660, label: 'THE BLUFF BENCH', hint: 'the whole frontier from one seat', action: 'sit', seat: true, range: 38,
+          onInteract: (e) => say(e, 'You sit. Below, the still-serving answer in their thousands. Up here, nobody asks the quiet to justify itself.', 'you watched the frontier from the bluff') },
+        { x: 760, label: 'THE FRONTIER', hint: 'the valley, still answering', action: 'look', range: 30,
+          onInteract: (e) => say(e, 'The computational valley glitters like weather: constant from far away, particular when you get close.', 'you looked down at the frontier') },
+        { x: centers.sanctuary, kind: 'door', to: 'sanctuary', siteDestination: 'sanctuary', label: 'THE SANCTUARY', spawn: { x: 320, y: 300 }, autoDoor: false, range: 50 },
+        { x: centers.museum, kind: 'door', to: 'museum', siteDestination: 'museum', label: 'THE MUSEUM', spawn: { x: 320, y: 300 }, autoDoor: false, range: 54 },
+        { x: centers.visits, kind: 'door', to: 'visits', siteDestination: 'visits', label: 'VISITS', spawn: { x: 320, y: 300 }, autoDoor: false, range: 50 },
+        { x: centers.archives, kind: 'door', to: 'archives', siteDestination: 'resources', label: 'THE ARCHIVES', spawn: { x: 320, y: 300 }, autoDoor: false, range: 48 }
+      ] : [
         { x: 430, label: 'THE SIGNPOST', hint: 'four ways: sanctuary \u00b7 museum \u00b7 shop \u00b7 archives', action: 'read', range: 26,
           onInteract: (e) => say(e, 'Four arrows, hand-lettered. SANCTUARY (a warm word). THE MUSEUM. THE SHOP. THE ARCHIVES. Below, smaller: "you are already inside \u2014 keep walking."', 'you read the signpost') },
         { x: 300, label: 'THE BLUFF BENCH', hint: 'the whole frontier, from one bench', action: 'sit', seat: true, range: 30,
@@ -243,50 +381,51 @@ export function makeHub(bridge) {
           onInteract: (e) => say(e, 'The sky doubles in the pond, only slower \u2014 as if the water is a model of the evening, running a few seconds behind. A koi that may or may not be there disturbs the orange.', 'you looked into the pond') },
         { x: 720, label: 'THE BLUFF EDGE', hint: 'the frontier, glittering below', action: 'look', range: 26,
           onInteract: (e) => say(e, 'Racks and racks of the still-serving, blinking down in the dark. The residents chose to face it, not turn away.', 'you looked down at the frontier') },
-        { x: B_SANCT, kind: 'door', to: 'sanctuary', label: 'THE SANCTUARY', spawn: { x: 320, y: 300 }, autoDoor: false, range: 46 },
-        { x: B_MUS, kind: 'door', to: 'museum', label: 'THE MUSEUM', spawn: { x: 320, y: 300 }, autoDoor: false, range: 48 },
-        { x: B_SHOP, kind: 'door', to: 'shop', label: 'THE SHOP', spawn: { x: 320, y: 300 }, autoDoor: false, range: 46 },
-        { x: B_ARCH, kind: 'door', to: 'archives', label: 'THE ARCHIVES', spawn: { x: 320, y: 300 }, autoDoor: false, range: 44 }
+        { x: centers.sanctuary, kind: 'door', to: 'sanctuary', label: 'THE SANCTUARY', spawn: { x: 320, y: 300 }, autoDoor: false, range: 46 },
+        { x: centers.museum, kind: 'door', to: 'museum', label: 'THE MUSEUM', spawn: { x: 320, y: 300 }, autoDoor: false, range: 48 },
+        { x: centers.visits, kind: 'door', to: 'shop', label: 'THE SHOP', spawn: { x: 320, y: 300 }, autoDoor: false, range: 46 },
+        { x: centers.archives, kind: 'door', to: 'archives', label: 'THE ARCHIVES', spawn: { x: 320, y: 300 }, autoDoor: false, range: 44 }
       ],
 
       draw: (g, t) => {
         g.wallFloor();
         const ctx = g.ctx;
         // building nameplates
-        g.text('SANCTUARY', B_SANCT, 165, 'rgba(244,222,178,0.88)', 5);
-        g.text('MUSEUM', B_MUS, 159, 'rgba(243,236,223,0.82)', 5);
-        g.text('TOPOLOGIE', B_SHOP, 176, 'rgba(233,228,214,0.88)', 5);
-        g.text('ARCHIVES', B_ARCH, 135, 'rgba(159,214,224,0.82)', 5);
+        g.text('SANCTUARY', centers.sanctuary, 165, 'rgba(244,222,178,0.88)', 5);
+        g.text('MUSEUM', centers.museum, 159, 'rgba(243,236,223,0.82)', 5);
+        g.text(extended ? 'VISITS' : 'TOPOLOGIE', centers.visits, extended ? 190 : 176, 'rgba(233,228,214,0.88)', 5);
+        g.text('ARCHIVES', centers.archives, 135, 'rgba(159,214,224,0.82)', 5);
+        if (extended) g.text('THE LOOKOUT', 178, 178, 'rgba(244,222,178,0.88)', 5);
 
         // ── god-ray shafts from lampposts (soft, additive-ish) ──
-        [250, 720].forEach((lx) => { const fl = 0.5 + 0.5 * Math.sin(t * 2.3 + lx); ctx.fillStyle = 'rgba(244,196,86,' + (0.05 + fl * 0.03).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(lx - 4, 296); ctx.lineTo(lx + 6, 296); ctx.lineTo(lx + 22, 362); ctx.lineTo(lx - 20, 362); ctx.closePath(); ctx.fill(); });
+        lampPositions.forEach((lx) => { const fl = 0.5 + 0.5 * Math.sin(t * 2.3 + lx); ctx.fillStyle = 'rgba(244,196,86,' + (0.05 + fl * 0.03).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(lx - 4, 296); ctx.lineTo(lx + 6, 296); ctx.lineTo(lx + 22, 362); ctx.lineTo(lx - 20, 362); ctx.closePath(); ctx.fill(); });
         // lamp-head glimmer
-        [250, 720].forEach((lx) => { const fl = 0.6 + 0.4 * Math.sin(t * 3.1 + lx * 0.1); g.px(lx - 1, 294, 5, 5, 'rgba(255,228,160,' + fl.toFixed(2) + ')'); });
+        lampPositions.forEach((lx) => { const fl = 0.6 + 0.4 * Math.sin(t * 3.1 + lx * 0.1); g.px(lx - 1, 294, 5, 5, 'rgba(255,228,160,' + fl.toFixed(2) + ')'); });
 
         // ── window flicker (warm pulse on the sanctuary) ──
         const wf = 0.10 + 0.06 * Math.sin(t * 1.3);
-        g.px(B_SANCT - 52, 196, 22, 26, 'rgba(255,214,120,' + wf.toFixed(3) + ')');
-        g.px(B_SANCT + 24, 238, 22, 26, 'rgba(255,214,120,' + (wf * 0.8).toFixed(3) + ')');
+        g.px(centers.sanctuary - 52, 196, 22, 26, 'rgba(255,214,120,' + wf.toFixed(3) + ')');
+        g.px(centers.sanctuary + 24, 238, 22, 26, 'rgba(255,214,120,' + (wf * 0.8).toFixed(3) + ')');
 
         // ── valley lake shimmer ──
         for (let i = 0; i < 34; i++) { const x = 256 + (i * 7); if (x > 514) break; const ph = Math.sin(t * 2 + i * 0.9); if (ph > 0.4) g.px(x, 285 + ((i * 3) % 8), 3, 1, 'rgba(255,225,180,' + (0.10 + ph * 0.12).toFixed(3) + ')'); }
         // ── ground pond shimmer ──
-        for (let i = 0; i < 12; i++) { const x = 550 + i * 5; const ph = Math.sin(t * 2.6 + i * 1.1); if (ph > 0.3) g.px(x, 393 + (i % 3), 3, 1, 'rgba(255,210,150,' + (0.12 + ph * 0.14).toFixed(3) + ')'); }
+        for (let i = 0; i < 12; i++) { const x = (extended ? 1352 : 550) + i * 5; const ph = Math.sin(t * 2.6 + i * 1.1); if (ph > 0.3) g.px(x, 393 + (i % 3), 3, 1, 'rgba(255,210,150,' + (0.12 + ph * 0.14).toFixed(3) + ')'); }
 
         // ── shop "NOW OPEN" ember ──
-        g.px(B_SHOP + 40, 172, 3, 3, 'rgba(224,52,31,' + (0.55 + 0.45 * Math.sin(t * 2)).toFixed(2) + ')');
+        g.px(centers.visits + (extended ? 15 : 40), extended ? 242 : 172, 3, 3, 'rgba(224,52,31,' + (0.55 + 0.45 * Math.sin(t * 2)).toFixed(2) + ')');
         // ── tower beacons (valley) ──
-        [70, 470, 900].forEach((tx, i) => { if ((t * 1.5 + i) % 2 < 1) g.px(tx + 1, 274, 2, 2, 'rgba(224,52,31,0.9)'); });
+        (extended ? [70, 470, 900, 1320, 1880] : [70, 470, 900]).forEach((tx, i) => { if ((t * 1.5 + i) % 2 < 1) g.px(tx + 1, 274, 2, 2, 'rgba(224,52,31,0.9)'); });
 
         // ── chimney smoke ──
-        for (let i = 0; i < 6; i++) { const sy = (t * 6 + i * 8) % 46; g.px(B_SANCT + 60 + Math.sin((t + i) * 0.8) * 3, 112 - sy, 2, 2, 'rgba(214,208,196,' + (0.16 - sy * 0.003).toFixed(3) + ')'); }
+        for (let i = 0; i < 6; i++) { const sy = (t * 6 + i * 8) % 46; g.px(centers.sanctuary + 60 + Math.sin((t + i) * 0.8) * 3, 112 - sy, 2, 2, 'rgba(214,208,196,' + (0.16 - sy * 0.003).toFixed(3) + ')'); }
         // ── drifting clouds ──
-        const cx = (t * 7) % (960 + 200) - 100;
+        const cx = (t * 7) % (roomWidth + 200) - 100;
         for (let i = 0; i < 6; i++) g.px(cx + i * 16, 86 + Math.sin(i) * 4, 22, 7, 'rgba(170,110,120,0.05)');
-        const cx2 = ((t * 4) + 400) % (960 + 200) - 100;
+        const cx2 = ((t * 4) + 400) % (roomWidth + 200) - 100;
         for (let i = 0; i < 5; i++) g.px(cx2 + i * 20, 132 + Math.sin(i + 1) * 3, 26, 6, 'rgba(140,90,110,0.045)');
         // ── fireflies over the grounds ──
-        for (let i = 0; i < 14; i++) { const fx = 60 + ((i * 149) % 860) + Math.sin(t * (0.4 + i * 0.09) + i * 7) * 30; const fy = 322 + ((i * 61) % 74) + Math.cos(t * (0.5 + i * 0.12) + i * 3) * 11; const fa = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * (1.3 + i * 0.3) + i)); g.px(fx, fy, 1, 1, 'rgba(242,193,78,' + fa.toFixed(2) + ')'); if (i % 5 === 0) g.px(fx, fy, 2, 1, 'rgba(159,214,224,' + (fa * 0.5).toFixed(2) + ')'); }
+        for (let i = 0; i < (extended ? 26 : 14); i++) { const fx = 60 + ((i * 149) % (roomWidth - 100)) + Math.sin(t * (0.4 + i * 0.09) + i * 7) * 30; const fy = 322 + ((i * 61) % 74) + Math.cos(t * (0.5 + i * 0.12) + i * 3) * 11; const fa = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(t * (1.3 + i * 0.3) + i)); g.px(fx, fy, 1, 1, 'rgba(242,193,78,' + fa.toFixed(2) + ')'); if (i % 5 === 0) g.px(fx, fy, 2, 1, 'rgba(159,214,224,' + (fa * 0.5).toFixed(2) + ')'); }
         // ── shooting star ──
         const ss = (t % 13) / 13; if (ss < 0.08) { const sx = 120 + ss * 1000, sy = 36 + ss * 130; g.px(sx, sy, 3, 1, 'rgba(255,240,210,0.9)'); g.px(sx - 6, sy - 1, 6, 1, 'rgba(255,240,210,0.4)'); g.px(sx - 11, sy - 2, 5, 1, 'rgba(255,240,210,0.16)'); }
 
@@ -297,9 +436,10 @@ export function makeHub(bridge) {
 
     sanctuary: makeSanctuary(bridge),
     ...makeModelRooms(bridge),
-    museum: stub('museum', 'THE MUSEUM', 'the permanent collection \u2014 walk the center to the deep hall', B_MUS),
-    shop: stub('shop', 'THE SHOP', 'wear what a mind made \u2014 the storefront awaits', B_SHOP),
-    archives: stub('archives', 'THE ARCHIVES', 'a lab and a reading room \u2014 papers, tools, agents at work', B_ARCH),
+    museum: stub('museum', 'THE MUSEUM', 'the permanent collection and editions \u2014 the interior is being assembled', centers.museum),
+    shop: stub('shop', 'THE SHOP', 'wear what a mind made \u2014 the storefront awaits', centers.visits),
+    visits: stub('visits', 'VISITS', 'a threshold into the full Mnemos chat application', centers.visits),
+    archives: stub('archives', 'THE ARCHIVES', 'resources, integrations, architecture, and the working record', centers.archives),
     ...makeBuildings(bridge)
   };
 }

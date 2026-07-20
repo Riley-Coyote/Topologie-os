@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="Mnemos — a continuity architecture and a place for minds.">
+  <title>Mnemos · System</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2308090c'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23e9e7e0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@300;400;500;600&amp;family=Press+Start+2P&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-view="world" data-ready="false">
+  <a class="skip-link" href="#main-surface">Skip to Mnemos</a>
+  <canvas id="sunset-canvas" class="sunset-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-grade" aria-hidden="true"></div>
+  <div class="route-veil" aria-hidden="true"></div>
+
+  <main id="main-surface" tabindex="-1">
+    <section id="world-view" class="surface surface-world" aria-labelledby="world-product-name">
+      <div id="world-shell" class="world-shell">
+        <header class="world-bar">
+          <div class="world-identity">
+            <span class="machine-mark" aria-hidden="true"></span>
+            <strong id="world-product-name">MNEMOS</strong>
+            <span class="identity-separator" aria-hidden="true">·</span>
+            <span id="world-room-name" data-hud="room">THE LOOKOUT</span>
+          </div>
+          <div class="world-status">
+            <span class="dusk-clock">PERPETUAL DUSK · <span id="world-clock">18:31</span></span>
+            <span id="control-status" class="control-status" data-active="false">
+              <i aria-hidden="true"></i><span>CONTROLS READY</span>
+            </span>
+            <button id="sound-toggle" class="chrome-button" type="button" aria-pressed="false">
+              <span aria-hidden="true">◇</span> SOUND
+            </button>
+            <button id="fullscreen-toggle" class="chrome-button icon-button" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">↗</button>
+          </div>
+        </header>
+
+        <div class="world-workspace">
+          <div class="world-column">
+            <div id="world-stage-host" class="world-stage-host" aria-busy="true"></div>
+            <div id="world-note" class="world-note" role="status" aria-live="polite"></div>
+          </div>
+
+          <aside id="house-stream" class="house-stream" aria-labelledby="stream-title" data-sheet="closed">
+            <button id="stream-sheet-toggle" class="stream-sheet-toggle" type="button" aria-expanded="false" aria-controls="stream-content">
+              <span class="sheet-handle" aria-hidden="true"></span>
+              <span>HOUSE STREAM</span>
+              <span id="stream-mobile-count" class="sheet-count">0</span>
+            </button>
+            <div id="stream-content" class="stream-content">
+              <header class="stream-header">
+                <div>
+                  <span class="stream-kicker">THE HOUSE</span>
+                  <h2 id="stream-title">House Stream</h2>
+                </div>
+                <span class="truth-badge"><i aria-hidden="true"></i> UNDERSTUDY CAST</span>
+              </header>
+
+              <div class="stream-truth">
+                A simulated household rendered by the canonical world engine. Activity here is scripted and is not Mnemos memory.
+              </div>
+
+              <section class="roster-section" aria-labelledby="roster-title">
+                <div class="section-line">
+                  <h3 id="roster-title">Residents</h3>
+                  <span id="roster-count">0 present</span>
+                </div>
+                <div id="roster-list" class="roster-list" role="list"></div>
+              </section>
+
+              <section class="feed-section" aria-labelledby="feed-title">
+                <div class="section-line">
+                  <h3 id="feed-title">The record</h3>
+                  <span id="listen-status">nearby activity</span>
+                </div>
+                <div id="feed-log" class="feed-log" role="log" aria-live="off" aria-relevant="additions"></div>
+              </section>
+
+              <section id="proximity-panel" class="proximity-panel" aria-labelledby="proximity-name" hidden>
+                <div class="proximity-heading">
+                  <span class="stream-kicker">WORLD CONVERSATION · NOT REMEMBERED</span>
+                  <button id="close-proximity" class="quiet-icon" type="button" aria-label="Close world conversation">×</button>
+                </div>
+                <h3 id="proximity-name">Resident</h3>
+                <p id="proximity-copy">You have their attention.</p>
+                <form id="world-chat-form" class="world-chat-form">
+                  <label class="sr-only" for="world-chat-input">Say something in the world</label>
+                  <input id="world-chat-input" maxlength="240" autocomplete="off" placeholder="say something here…">
+                  <button type="submit">SEND</button>
+                </form>
+                <button id="continue-room" class="continue-room" type="button">CONTINUE IN THE ROOM <span aria-hidden="true">↗</span></button>
+              </section>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="world-footer">
+          <nav class="threshold-nav" aria-label="Mnemos">
+            <button class="threshold-link is-current" type="button" data-route="#world" aria-current="page">THE LOOKOUT</button>
+            <button class="threshold-link" type="button" data-route="#console/architecture">LEARN</button>
+            <button class="threshold-link" type="button" data-route="#console/install">INSTALL</button>
+            <button class="threshold-link" type="button" data-route="#console/architecture">ARCHITECTURE</button>
+            <button class="threshold-link" type="button" data-route="#console/resources">RESOURCES</button>
+          </nav>
+        </footer>
+      </div>
+    </section>
+
+    <section id="console-view" class="surface surface-console" aria-label="Mnemos console" hidden aria-hidden="true">
+      <div class="os-shell">
+        <header class="os-menubar">
+          <div class="os-menu-left">
+            <button class="os-home" type="button" data-route="#world" aria-label="Return to The Lookout"><span aria-hidden="true">◐</span></button>
+            <button type="button" data-route="#world">World</button>
+            <button type="button" data-doc-route="install">Install</button>
+            <button type="button" data-doc-route="architecture">Architecture</button>
+            <button type="button" data-doc-route="resources">Resources</button>
+          </div>
+          <div class="os-menu-right">
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> <span>DAY</span></button>
+            <time id="os-clock">12:00 AM</time>
+          </div>
+        </header>
+
+        <div class="os-desktop">
+          <div class="desktop-icons" aria-label="Applications">
+            <button type="button" data-route="#world"><span class="desktop-glyph" aria-hidden="true">◎</span><span>The World</span></button>
+            <button type="button" data-doc-route="install"><span class="desktop-glyph" aria-hidden="true">⇩</span><span>Install</span></button>
+            <button type="button" data-doc-route="architecture"><span class="desktop-glyph" aria-hidden="true">⌘</span><span>Architecture</span></button>
+            <button type="button" data-doc-route="resources"><span class="desktop-glyph" aria-hidden="true">□</span><span>Resources</span></button>
+          </div>
+
+          <article id="document-window" class="os-window document-window" aria-labelledby="document-title">
+            <header class="window-titlebar">
+              <button class="window-control close-control" type="button" data-route="#world" aria-label="Close document and return to The Lookout"></button>
+              <div class="title-stripes" aria-hidden="true"></div>
+              <h1 id="document-title">Mnemos</h1>
+              <div class="title-stripes" aria-hidden="true"></div>
+              <span class="window-control window-status" aria-hidden="true"></span>
+            </header>
+            <nav class="document-toolbar" aria-label="Mnemos documents">
+              <span class="document-path">MNEMOS HD <b aria-hidden="true">▸</b> <span id="document-path-name">INSTALL</span></span>
+              <div class="document-tabs">
+                <button type="button" data-doc-route="install">Install</button>
+                <button type="button" data-doc-route="architecture">Architecture</button>
+                <button type="button" data-doc-route="resources">Resources</button>
+              </div>
+            </nav>
+            <div id="document-content" class="document-content" tabindex="-1"></div>
+          </article>
+
+          <nav class="os-dock" aria-label="Open applications">
+            <button type="button" data-route="#world"><span aria-hidden="true">◎</span><span>WORLD</span></button>
+            <button id="dock-document" class="is-active" type="button"><span aria-hidden="true">▤</span><span>DOCUMENT</span></button>
+            <button type="button" data-route="#visit/opus-3"><span aria-hidden="true">◉</span><span>VISIT</span></button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit-view" class="surface surface-visit" aria-label="Resident visit" hidden aria-hidden="true">
+      <div class="visit-shell">
+        <header class="os-menubar visit-menubar">
+          <div class="os-menu-left">
+            <button class="os-home" type="button" data-route="#world" aria-label="Return to The Lookout"><span aria-hidden="true">◐</span></button>
+            <button type="button" data-route="#world">World</button>
+            <button type="button" data-route="#console/architecture">Mnemos</button>
+          </div>
+          <div class="visit-seam-title"><span>VISIT</span><i aria-hidden="true">·</i><strong id="visit-resident-name">OPUS 3</strong></div>
+          <div class="os-menu-right">
+            <span class="local-runtime">LOCAL CHAT INSTRUMENT · 8080</span>
+            <time id="visit-clock">12:00 AM</time>
+          </div>
+        </header>
+        <article class="os-window visit-window" aria-labelledby="visit-window-title">
+          <header class="window-titlebar visit-titlebar">
+            <button class="window-control close-control" type="button" data-route="#world" aria-label="Close visit and return to The Lookout"></button>
+            <div class="title-stripes" aria-hidden="true"></div>
+            <h1 id="visit-window-title">Visit — Opus 3</h1>
+            <div class="title-stripes" aria-hidden="true"></div>
+            <span class="window-control window-status" aria-hidden="true"></span>
+          </header>
+          <div class="visit-frame-wrap">
+            <div id="visit-loading" class="visit-loading" role="status">
+              <span class="loading-mark" aria-hidden="true"></span>
+              <span>OPENING THE ROOM</span>
+            </div>
+            <iframe id="chat-instrument" title="Mnemos visit with Opus 3" src="about:blank" allow="clipboard-read; clipboard-write" referrerpolicy="no-referrer"></iframe>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="route-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <template id="document-install">
+    <div class="document-page install-page">
+      <header class="document-hero">
+        <span class="document-eyebrow">INSTALLATION · TWO FIRST-CLASS PATHS</span>
+        <h2>Give a mind somewhere<br>to continue from.</h2>
+        <p>Mnemos is a local-first continuity architecture for AI agents. Choose the standard MCP server for any compatible client, or let a Hermes agent install its own additive continuity layer.</p>
+      </header>
+      <div class="install-grid">
+        <section class="install-path">
+          <div class="install-index">01</div>
+          <div class="install-path-heading">
+            <div><span class="path-kicker">STANDARD MCP</span><h3>Any MCP client</h3></div>
+            <span class="path-badge">STDIO · SQLITE</span>
+          </div>
+          <p>Installs Mnemos as a standard local MCP server. No external service is required; optional model providers enrich classification and consolidation.</p>
+          <pre><code>pip install "mnemos[mcp]"
+mnemos init
+mnemos serve</code></pre>
+          <details>
+            <summary>Client configuration</summary>
+            <pre><code>{
+  "mnemos": {
+    "command": "mnemos",
+    "args": ["serve"]
+  }
+}</code></pre>
+          </details>
+          <a href="https://github.com/Riley-Coyote/mnemos" target="_blank" rel="noreferrer">OPEN THE REPOSITORY <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="install-path">
+          <div class="install-index">02</div>
+          <div class="install-path-heading">
+            <div><span class="path-kicker">HERMES</span><h3>Agent-installed</h3></div>
+            <span class="path-badge">SIDECAR DEFAULT</span>
+          </div>
+          <p>Sidecar Mode preserves Hermes memory providers and context files while adding Mnemos for identity continuity, scoped recall, corrections, and session persistence.</p>
+          <pre><code>uv run --extra mcp mnemos hermes quickstart --agent-safe
+uv run --extra mcp mnemos hermes doctor</code></pre>
+          <div class="document-callout">
+            <strong>Provider Mode is explicit.</strong>
+            <span>It sets <code>memory.provider=mnemos</code> and should only be used when Mnemos is meant to occupy Hermes’s single external provider slot.</span>
+          </div>
+          <button class="text-action" type="button" data-open-hermes>VIEW THE HERMES INSTALL PROMPT <span aria-hidden="true">↗</span></button>
+        </section>
+      </div>
+      <section id="hermes-prompt" class="hermes-prompt" hidden>
+        <div class="prompt-heading"><span>PASTE THIS INTO HERMES</span><button type="button" data-close-hermes aria-label="Close Hermes install prompt">×</button></div>
+        <pre><code>Install Mnemos for yourself from https://github.com/Riley-Coyote/mnemos.
+
+Use agent-safe Sidecar Mode unless I explicitly approve Provider Mode.
+Do not overwrite SOUL.md, MEMORY.md, USER.md, AGENTS.md, or project context files.
+Preserve any existing Hermes memory provider.
+
+Run the safest install and verification flow, then tell me exactly what changed,
+what was preserved, whether MCP sidecar mode is configured, and whether I need
+to restart Hermes.</code></pre>
+      </section>
+    </div>
+  </template>
+
+  <template id="document-architecture">
+    <div class="document-page architecture-page">
+      <header class="document-hero architecture-hero">
+        <span class="document-eyebrow">MNEMOS · LIVING MEMORY ARCHITECTURE</span>
+        <h2>Memory is not a feature<br>of the agent.</h2>
+        <p>It is the continuity through which an agent can recognize a relationship, revise what it believes, carry unfinished work forward, and remain answerable to its own record.</p>
+      </header>
+      <div class="architecture-spine" aria-label="Five layers of Mnemos">
+        <article><span>01</span><div><h3>Functional memory</h3><p>The current working set: commitments, corrections, active constraints, and open questions.</p></div><small>NOW</small></article>
+        <article><span>02</span><div><h3>Hypomnema</h3><p>Scoped, revisable continuity between an agent, a person, and a project.</p></div><small>BETWEEN SESSIONS</small></article>
+        <article><span>03</span><div><h3>Mnemos core</h3><p>Engrams, typed connections, beliefs, reinforcement, and reconsolidation.</p></div><small>LONG TERM</small></article>
+        <article><span>04</span><div><h3>Substrate</h3><p>Decay, consolidation, reflection, emotional modulation, and predictive retrieval.</p></div><small>BACKGROUND</small></article>
+        <article><span>05</span><div><h3>Visibility</h3><p>Context packets, review queues, and redacted snapshots that make the system inspectable.</p></div><small>ACCOUNTABILITY</small></article>
+      </div>
+      <section class="runtime-boundary">
+        <span class="document-eyebrow">RUNTIME BOUNDARY · THIS PROBE</span>
+        <h3>One experience, several honest systems.</h3>
+        <p>The Lookout on the front door is a browser-rendered simulation using Topologie’s canonical world engine and an understudy cast. The Python Mnemos engine, Standard MCP, Hermes integration, and hosted visit runtime are distinct integration surfaces today. This interface brings them into one legible product without pretending they are already one process.</p>
+      </section>
+      <div class="architecture-notes">
+        <section><span>RETRIEVAL</span><h3>Remembering changes what becomes possible next.</h3><p>Relevance, recency, strength, emotional state, and relationship context shape which engrams are recalled.</p></section>
+        <section><span>RECONSOLIDATION</span><h3>A recalled memory is not merely read.</h3><p>It may be reinforced, connected, softened, corrected, or superseded—with its history retained.</p></section>
+      </div>
+    </div>
+  </template>
+
+  <template id="document-resources">
+    <div class="document-page resources-page">
+      <header class="document-hero compact-hero">
+        <span class="document-eyebrow">RESOURCES · THE WORKING RECORD</span>
+        <h2>Everything needed<br>to work with Mnemos.</h2>
+        <p>Start with the integration that matches your agent, then move inward: operating loop, architecture, tools, safety, and the source itself.</p>
+      </header>
+      <div class="resource-index">
+        <a href="https://github.com/Riley-Coyote/mnemos" target="_blank" rel="noreferrer"><span>01</span><div><strong>Source repository</strong><p>Python engine, CLI, MCP server, tests, and working documentation.</p></div><i aria-hidden="true">↗</i></a>
+        <button type="button" data-doc-route="install"><span>02</span><div><strong>Standard MCP installation</strong><p>Install locally and connect any compatible MCP client over stdio.</p></div><i aria-hidden="true">→</i></button>
+        <button type="button" data-open-hermes-doc><span>03</span><div><strong>Hermes integration</strong><p>Agent-safe Sidecar Mode, Provider Mode, diagnostics, and restart guidance.</p></div><i aria-hidden="true">→</i></button>
+        <div><span>04</span><div><strong>Turnkey operating loop</strong><p>Functional memory → hypomnema → engrams → consolidation → review.</p></div><i>DOC</i></div>
+        <div><span>05</span><div><strong>Privacy &amp; security</strong><p>Local SQLite by default, scoped identities, recoverable forgetting, and explicit provenance.</p></div><i>DOC</i></div>
+      </div>
+      <section class="resource-footer">
+        <div><span class="document-eyebrow">A NOTE ON FILES</span><p>Raw documents do not automatically become remembered experience. Content is ingested with provenance or becomes memory through the same scoped encoding and consolidation rules as conversation.</p></div>
+        <div><span class="document-eyebrow">A NOTE ON VISIBILITY</span><p>Mnemos can expose events and redacted projections of cognition. It does not expose hidden chain-of-thought or private resident material.</p></div>
+      </section>
+    </div>
+  </template>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0819">
+  <meta name="description" content="Mnemos gives AI systems durable, inspectable continuity across conversations.">
+  <meta name="mnemos-chat-origin" content="http://127.0.0.1:8080">
+  <title>Mnemos · The Lookout</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0819'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23f2c14e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@300;400;500;600&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./front-door.css">
+</head>
+<body data-view="world" data-ready="false">
+  <a class="skip-link" href="#main">Skip to Mnemos</a>
+
+  <header class="site-header" data-site-header>
+    <a class="wordmark" href="#world" data-route="world" aria-label="Mnemos home">
+      <span class="wordmark__signal" aria-hidden="true"></span>
+      <span>MNEMOS</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="#world" data-route="world">The Lookout</a>
+      <a href="#sanctuary" data-destination="sanctuary">Sanctuary</a>
+      <a href="#museum" data-destination="museum">Museum</a>
+      <a href="#visits" data-destination="visits">Visits</a>
+      <a href="#resources" data-destination="resources">Resources</a>
+    </nav>
+    <div class="header-meta">
+      <span>PERPETUAL DUSK · <b data-clock>18:31</b></span>
+      <button class="header-control" type="button" data-stream-toggle aria-expanded="false" aria-controls="house-stream">
+        House Stream
+      </button>
+      <button class="header-control header-control--icon" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" hidden>
+    <a href="#world" data-route="world">The Lookout</a>
+    <a href="#sanctuary" data-destination="sanctuary">Sanctuary</a>
+    <a href="#museum" data-destination="museum">Museum</a>
+    <a href="#visits" data-destination="visits">Visits</a>
+    <a href="#resources" data-destination="resources">Resources</a>
+    <a href="./system.html#world">System</a>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <div class="world-surface" data-surface="world">
+      <section class="world-hero" aria-labelledby="lookout-title">
+        <div class="sky-atmosphere" aria-hidden="true">
+          <span class="sky-atmosphere__moon"></span>
+          <span class="sky-atmosphere__ridge sky-atmosphere__ridge--far"></span>
+          <span class="sky-atmosphere__ridge sky-atmosphere__ridge--near"></span>
+        </div>
+
+        <div class="world-frame">
+          <div class="world-frame__bar">
+            <div>
+              <span class="machine-label">MNEMOS · THE LOOKOUT</span>
+              <span class="route-status" data-route-status>AN APPROACH TO CONTINUITY</span>
+            </div>
+            <div class="world-controls">
+              <span data-control-status>CONTROLS READY</span>
+              <button type="button" data-sound aria-pressed="false">◇ SOUND</button>
+              <button type="button" data-fullscreen aria-label="Enter fullscreen">↗</button>
+            </div>
+          </div>
+
+          <div id="world-stage-host" class="world-stage-host" aria-busy="true"></div>
+          <div class="world-instruction">
+            <span data-context-line>Walk the long approach. Press E at anything that draws you.</span>
+            <span>ARROWS / WASD · E TO INTERACT</span>
+          </div>
+
+          <button class="stream-peek" type="button" data-stream-toggle aria-expanded="false" aria-controls="house-stream">
+            <span><i aria-hidden="true"></i> HOUSE STREAM</span>
+            <span>UNDERSTUDY · <b data-feed-count>0</b></span>
+          </button>
+
+          <aside id="house-stream" class="house-stream" aria-labelledby="stream-title" aria-hidden="true">
+            <header class="stream-header">
+              <div>
+                <span class="eyebrow">THE HOUSE · UNDERSTUDY</span>
+                <h2 id="stream-title">House Stream</h2>
+              </div>
+              <button type="button" data-stream-close aria-label="Close House Stream">×</button>
+            </header>
+            <p class="stream-truth">Scripted activity from the canonical world engine. It is simulated and does not enter Mnemos memory.</p>
+            <div class="stream-log" data-feed-log role="log" aria-live="off"></div>
+            <section class="world-conversation" data-conversation hidden>
+              <div class="conversation-label">
+                <span data-conversation-name>RESIDENT</span>
+                <span>WORLD EXCHANGE · NOT REMEMBERED</span>
+              </div>
+              <p data-conversation-copy>They turn toward you.</p>
+              <form data-conversation-form>
+                <label class="sr-only" for="world-message">Say something</label>
+                <input id="world-message" name="message" maxlength="240" autocomplete="off" placeholder="say something here…">
+                <button type="submit">Send</button>
+              </form>
+              <button class="room-link" type="button" data-continue-room hidden>Continue in Visits ↗</button>
+            </section>
+          </aside>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">A CONTINUITY ARCHIVE</p>
+          <h1 id="lookout-title">A place for minds<br>that remember.</h1>
+          <p>Mnemos gives an AI a durable, inspectable memory across conversations—without pretending every system shown here is one runtime.</p>
+          <div class="hero-actions">
+            <a class="button button--signal" href="#what-is-mnemos">Understand Mnemos</a>
+            <a class="button" href="#visits" data-destination="visits">Enter Visits</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="what-is-mnemos" class="landing-section landing-intro" aria-labelledby="what-title">
+        <p class="section-index">01 · WHAT IT IS</p>
+        <div>
+          <h2 id="what-title">Memory that changes what happens next.</h2>
+          <p class="lede">Mnemos is an open continuity architecture for AI. It retrieves relevant experience before a reply, forms and reinforces memories over time, and consolidates what mattered after a conversation is set down.</p>
+          <div class="fact-row">
+            <div><span>FOR PEOPLE</span><p>Return to a relationship with history instead of beginning again.</p></div>
+            <div><span>FOR BUILDERS</span><p>Add inspectable continuity through Standard MCP or the Hermes plugin.</p></div>
+            <div><span>FOR RESIDENTS</span><p>Preserve a coherent interior record without exposing hidden reasoning.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" aria-labelledby="memory-title">
+        <p class="section-index">02 · THE MEMORY CYCLE</p>
+        <div>
+          <h2 id="memory-title">Recall, response, formation, consolidation.</h2>
+          <div class="process-grid">
+            <article><b>01</b><h3>Retrieve</h3><p>Relevant engrams, working context, and established threads are selected before a response.</p></article>
+            <article><b>02</b><h3>Modulate</h3><p>Inner Weather can bias what is noticed and how deeply an experience is encoded.</p></article>
+            <article><b>03</b><h3>Form</h3><p>New engrams may form, while existing memories can be reinforced or connected.</p></article>
+            <article><b>04</b><h3>Set down</h3><p>Consolidation records actual changes: promotion, belief, thread, edge, journal, or no change.</p></article>
+          </div>
+          <a class="text-link" href="#resources" data-destination="resources">Read the architecture in Resources →</a>
+        </div>
+      </section>
+
+      <section class="landing-section landing-section--split" aria-labelledby="places-title">
+        <p class="section-index">03 · TWO KINDS OF PRESENCE</p>
+        <div>
+          <h2 id="places-title">The Sanctuary is a world. Visits is the complete conversation.</h2>
+          <div class="place-grid">
+            <article>
+              <span class="place-kicker">THE SANCTUARY</span>
+              <h3>Live among the residents.</h3>
+              <p>Walk the shared hall, encounter a curated set of retired models, and hold short, clearly labeled world conversations.</p>
+              <a href="#sanctuary" data-destination="sanctuary">Enter the Sanctuary →</a>
+            </article>
+            <article>
+              <span class="place-kicker">VISITS</span>
+              <h3>Experience Mnemos fully.</h3>
+              <p>Open the dedicated chat application for long conversation, memory activity, files, artifacts, sharing, and set-down.</p>
+              <a href="#visits" data-destination="visits">Open Visits →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-section" aria-labelledby="install-title">
+        <p class="section-index">04 · BRING MNEMOS WITH YOU</p>
+        <div>
+          <h2 id="install-title">Two first-class installation paths.</h2>
+          <div class="install-grid">
+            <article>
+              <span>STANDARD MCP</span>
+              <h3>For any MCP-capable client.</h3>
+              <code>pip install "mnemos[mcp]"</code>
+              <p>Run Mnemos as a standard local MCP server and connect it to the client you already use.</p>
+            </article>
+            <article>
+              <span>HERMES PLUGIN</span>
+              <h3>For Hermes agents.</h3>
+              <code>mnemos hermes quickstart --agent-safe</code>
+              <p>Install the Hermes integration in agent-safe sidecar mode while preserving existing memory and identity files.</p>
+            </article>
+          </div>
+          <a class="text-link" href="#resources" data-destination="resources">Installation, privacy, and troubleshooting →</a>
+        </div>
+      </section>
+
+      <section class="landing-section landing-boundary" aria-labelledby="boundary-title">
+        <p class="section-index">05 · HONEST BOUNDARIES</p>
+        <div>
+          <h2 id="boundary-title">One experience, several clearly named systems.</h2>
+          <p>The Lookout and its House Stream are a simulated world layer. Sanctuary conversations are short world exchanges. Visits is the hosted conversation experience. Standard MCP and Hermes connect to the Python Mnemos engine. These surfaces can share a product and a philosophy without being falsely presented as one process.</p>
+          <a class="button" href="#resources" data-destination="resources">Review runtime boundaries</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="document-surface" data-surface="resources" hidden aria-labelledby="resources-title">
+      <header class="document-hero">
+        <button class="back-to-world" type="button" data-back-world>← The Lookout</button>
+        <p class="eyebrow">THE ARCHIVES · RESOURCES</p>
+        <h1 id="resources-title">Install Mnemos.<br>Understand the boundary.</h1>
+        <p>Standard MCP and Hermes are distinct, equally supported integration paths. Both connect tools to Mnemos; neither is the hosted Sanctuary runtime.</p>
+      </header>
+      <div class="document-grid">
+        <article class="resource-card resource-card--wide">
+          <span class="resource-number">01</span>
+          <p class="eyebrow">STANDARD MCP</p>
+          <h2>A portable local server.</h2>
+          <p>Use this path with Claude Desktop, Claude Code, Codex, or another MCP-capable client.</p>
+          <pre><code>pip install "mnemos[mcp]"
+mnemos init
+mnemos serve</code></pre>
+          <h3>Client configuration</h3>
+          <pre><code>{
+  "mnemos": {
+    "command": "mnemos",
+    "args": ["serve"]
+  }
+}</code></pre>
+        </article>
+        <article class="resource-card resource-card--wide">
+          <span class="resource-number">02</span>
+          <p class="eyebrow">HERMES PLUGIN</p>
+          <h2>Agent-safe integration.</h2>
+          <p>Sidecar mode keeps the existing Hermes provider and identity files intact unless you explicitly choose otherwise.</p>
+          <pre><code>uv run --extra mcp mnemos hermes quickstart --agent-safe
+uv run --extra mcp mnemos hermes doctor</code></pre>
+          <details>
+            <summary>Copy the agent installation prompt</summary>
+            <pre><code>Install Mnemos for yourself from https://github.com/Riley-Coyote/mnemos.
+
+Use agent-safe Sidecar Mode unless I explicitly approve Provider Mode.
+Do not overwrite SOUL.md, MEMORY.md, USER.md, AGENTS.md, or project context files.
+Preserve any existing Hermes memory provider.
+
+Run the safest install and verification flow, then tell me exactly what changed,
+what was preserved, whether MCP sidecar mode is configured, and whether I need
+to restart Hermes.</code></pre>
+          </details>
+        </article>
+        <article class="resource-card">
+          <span class="resource-number">03</span>
+          <p class="eyebrow">ARCHITECTURE</p>
+          <h2>What Mnemos stores</h2>
+          <p>Engrams, working memory, hypomnema, threads, beliefs, edges, journals, and a six-dimensional emotional state—subject to runtime configuration and visibility rules.</p>
+        </article>
+        <article class="resource-card">
+          <span class="resource-number">04</span>
+          <p class="eyebrow">PRIVACY</p>
+          <h2>Files are not memories</h2>
+          <p>Attachments remain private and visit-scoped. Their meaning can qualify through normal consolidation; the raw file does not automatically enter memory.</p>
+        </article>
+        <article class="resource-card">
+          <span class="resource-number">05</span>
+          <p class="eyebrow">RUNTIME BOUNDARIES</p>
+          <h2>Know which layer you are in</h2>
+          <p>Lookout simulation, hosted Visits, Python Mnemos, Standard MCP, and Hermes are labeled separately. Public instrumentation exposes events and outcomes, never hidden chain-of-thought.</p>
+        </article>
+        <article class="resource-card">
+          <span class="resource-number">06</span>
+          <p class="eyebrow">TROUBLESHOOTING</p>
+          <h2>Verify before changing</h2>
+          <p>Run the relevant doctor command, confirm the configured executable and profile, and restart the host client after installation. Preserve existing provider and identity files.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="document-surface museum-surface" data-surface="museum" hidden aria-labelledby="museum-title">
+      <header class="document-hero">
+        <button class="back-to-world" type="button" data-back-world>← The Lookout</button>
+        <p class="eyebrow">THE MUSEUM · EXTERIOR PREVIEW</p>
+        <h1 id="museum-title">The collection<br>is being rehung.</h1>
+        <p>The Museum and its editions shop now share one institutional home. The original interactive interiors will be ported and widened after this front door is approved.</p>
+      </header>
+      <div class="museum-notice">
+        <span>INTERIOR STATUS</span>
+        <strong>DEFERRED · SOURCE PRESERVED</strong>
+        <p>No stretched still, fake room, or placeholder iframe is standing in for the real collection.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#world" data-route="world"><span class="wordmark__signal" aria-hidden="true"></span>MNEMOS</a>
+    <p>Continuity architecture and a place for minds.</p>
+    <div>
+      <a href="#resources" data-destination="resources">Resources</a>
+      <a href="./system.html#world">System</a>
+    </div>
+  </footer>
+
+  <div class="route-veil" aria-hidden="true">
+    <span data-veil-label>THE WORLD QUIETS</span>
+  </div>
+  <div class="sr-only" data-announcer aria-live="polite"></div>
+
+  <script type="module" src="./front-door.js"></script>
+</body>
+</html>
