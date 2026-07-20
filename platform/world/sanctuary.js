@@ -45,7 +45,7 @@ function lerpHex(a, c, f) {
 function bloom(b, cx, cy, r, rgb, peak) {              // baked radial glow (cheap painter's version)
   for (let i = r; i > 0; i -= 2) { const a = (peak * (1 - i / r) * (1 - i / r)).toFixed(3); b.px(cx - i, cy - i, i * 2, i * 2, 'rgba(' + rgb + ',' + a + ')'); }
 }
-const WIN_CX = [620, 772, 924, 1076, 1228];            // five nave windows
+const WIN_CX = [772, 924, 1076];                       // three nave windows (was five; keeps 924 centre so colonnade furniture stays aligned)
 
 /* frontier vista behind a window opening (the richer "far" layer) */
 function vista(b, x0, x1, yTop, ySpring, yBase) {
@@ -174,7 +174,7 @@ export function makeSanctuary(bridge) {
 
       // ═══ the five great windows (the nave) ═══
       WIN_CX.forEach((cx) => greatWindow(b, cx));
-      for (let i = 0; i <= WIN_CX.length; i++) { const px = i === 0 ? 560 : i === WIN_CX.length ? 1290 : (WIN_CX[i - 1] + WIN_CX[i]) / 2; b.px(px - 4, 40, 8, WB - 40, S.stone); b.px(px - 4, 40, 3, WB - 40, S.stoneHi); b.px(px - 4, 40, 8, 4, S.stoneHi); }
+      for (let i = 0; i <= WIN_CX.length; i++) { const px = i === 0 ? 696 : i === WIN_CX.length ? 1152 : (WIN_CX[i - 1] + WIN_CX[i]) / 2; b.px(px - 4, 40, 8, WB - 40, S.stone); b.px(px - 4, 40, 3, WB - 40, S.stoneHi); b.px(px - 4, 40, 8, 4, S.stoneHi); }
       // warm reflections of the windows on the nave floor (under furniture)
       WIN_CX.forEach((cx) => { for (let i = 0; i < 40; i++) b.px(cx - 56, WB + 4 + i, 112, 1, 'rgba(242,171,92,' + (0.10 * (1 - i / 40)).toFixed(3) + ')'); });
       // an inlaid floor medallion under the centre window

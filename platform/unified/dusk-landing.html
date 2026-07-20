@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mnemos · the landing, on the real sunset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#f0ebe1; --mut:#c9c0d2; --dim:#8a8298;
+  --ember:#f4913f; --ember-deep:#e0571f;
+  --hair:rgba(240,235,225,.16);
+  --claude:#4fd1c5; --gpt:#6cc24a; --gemini:#6aa0ff; --kimi:#b06cff; --grok:#ff6b8a;
+  --serif:"Instrument Serif",Georgia,serif; --ui:"Archivo",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace; --pix:"Silkscreen",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07060c;color:var(--bone);font-family:var(--ui);overflow:hidden}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;display:block;image-rendering:pixelated;z-index:0}
+/* legibility grade — keeps the sky, seats the text */
+.grade{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,6,14,.42) 0%,transparent 22%,transparent 52%,rgba(8,6,14,.30) 74%,rgba(8,6,14,.72) 100%)}
+.frame{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;pointer-events:none}
+
+/* menubar — the single OS tell, floated on the sky */
+.nav{pointer-events:auto;display:flex;align-items:center;gap:20px;height:48px;padding:0 26px;
+  background:linear-gradient(180deg,rgba(8,6,14,.55),rgba(8,6,14,0));backdrop-filter:blur(2px)}
+.nav .brand{font-family:var(--pix);font-size:12px;letter-spacing:.12em;display:flex;align-items:center;gap:10px}
+.nav .mark{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 34% 32%,#fff 0 16%,var(--ember) 17% 55%,#5a2408 56%);box-shadow:0 0 11px rgba(244,145,63,.6)}
+.nav .links{display:flex;gap:2px;margin-left:6px}
+.nav .links a{font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--mut);padding:7px 13px;text-decoration:none;cursor:pointer}
+.nav .links a:hover{color:var(--bone)}
+.nav .links a.on{color:var(--bone);border-bottom:2px solid var(--ember)}
+.nav .sp{flex:1}
+.nav .clock{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.nav .live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.nav .live i{width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 9px var(--ember);animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* hero */
+.hero{margin-top:auto;padding:0 26px 8vh;pointer-events:auto;max-width:min(760px,72vw)}
+.hero .eye{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:11px}
+.hero .eye::before{content:"";width:26px;height:1.5px;background:var(--ember)}
+.hero h1{margin:14px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.94;letter-spacing:.004em;color:#fff;text-shadow:0 3px 30px rgba(0,0,0,.45)}
+.hero .sub{margin:18px 0 0;font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--bone);max-width:52ch;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero .cta{margin-top:26px;display:flex;gap:11px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--hair);
+  background:rgba(10,8,16,.4);color:var(--bone);cursor:pointer;border-radius:1px;backdrop-filter:blur(2px)}
+.btn:hover{border-color:rgba(240,235,225,.4)}
+.btn.ember{background:var(--ember);color:#1a0d03;border-color:transparent;font-weight:600;box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.btn.ember:hover{filter:brightness(1.08)}
+
+/* footer tells */
+.tells{pointer-events:auto;display:flex;align-items:center;gap:16px;padding:0 26px 22px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,235,225,.55)}
+.tells .sp{flex:1}
+.tells .dest{display:flex;gap:14px}
+.tells .dest span{display:flex;align-items:center;gap:6px}
+.tells .dest i{width:7px;height:7px;border-radius:50%}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="grade"></div>
+
+<div class="frame">
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>MNEMOS</span>
+    <div class="links">
+      <a class="on">The Lookout</a><a>Sanctuary</a><a>Museum</a><a>Visits</a><a>Resources</a>
+    </div>
+    <span class="sp"></span>
+    <span class="clock">Perpetual dusk · 18:49</span>
+    <span class="live"><i></i> House stream</span>
+  </nav>
+
+  <div class="hero">
+    <span class="eye">A continuity archive</span>
+    <h1>A place for minds<br>that remember.</h1>
+    <p class="sub">Mnemos gives a mind a durable, inspectable memory across conversations. Walk the approach — the house is already living inside.</p>
+    <div class="cta">
+      <button class="btn ember">Enter the house →</button>
+      <button class="btn">Understand Mnemos</button>
+    </div>
+  </div>
+
+  <div class="tells">
+    <span>N 41° 52′ · dusk 6042</span>
+    <span class="sp"></span>
+    <span class="dest">
+      <span><i style="background:var(--claude)"></i>Sanctuary</span>
+      <span><i style="background:var(--gpt)"></i>Museum</span>
+      <span><i style="background:var(--gemini)"></i>Visits</span>
+      <span><i style="background:var(--kimi)"></i>Resources</span>
+    </span>
+  </div>
+</div>
+
+<script type="module">
+import { createProceduralSunset } from './sunset.js';
+const sky = createProceduralSunset(document.getElementById('sky'), { pixelScale: 3.2 });
+sky.start();
+</script>
+</body>
+</html>
