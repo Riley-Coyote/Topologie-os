@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-ready="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e11">
+  <meta name="description" content="A flat visual atlas of complete Mnemos and Topologie game rooms and worlds.">
+  <title>Mnemos · Complete Room Atlas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e0e11'/%3E%3Ccircle cx='8' cy='8' r='2.5' fill='%23f4f3f0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&amp;family=Instrument+Serif&amp;family=JetBrains+Mono:wght@300;400;500&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0e0e11;
+      --bg-deep: #09090c;
+      --surface: #121216;
+      --fg: rgba(244, 243, 240, .93);
+      --fg-70: rgba(220, 219, 216, .70);
+      --fg-48: rgba(192, 190, 186, .48);
+      --fg-32: rgba(168, 166, 162, .32);
+      --rule: rgba(220, 219, 216, .08);
+      --rule-mid: rgba(220, 219, 216, .14);
+      --sans: "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "JetBrains Mono", "SF Mono", monospace;
+      --focus: 0 0 0 1px #0e0e11, 0 0 0 3px rgba(244, 243, 240, .42);
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-weight: 300;
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: none; box-shadow: var(--focus); }
+
+    .atlas-shell {
+      width: min(100%, 1600px);
+      margin: 0 auto;
+      padding: 72px 48px 120px;
+    }
+
+    .atlas-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+      gap: 64px;
+      align-items: end;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--rule-mid);
+    }
+
+    .eyebrow,
+    .atlas-meta,
+    .group-index,
+    .scene-meta,
+    .scene-actions,
+    .status {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 20px;
+      color: var(--fg-48);
+      font-size: 10px;
+    }
+
+    h1 {
+      max-width: 940px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(52px, 7vw, 108px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: .88;
+    }
+
+    .atlas-intro {
+      margin: 0;
+      color: var(--fg-70);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .atlas-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin-top: 24px;
+      color: var(--fg-48);
+      font-size: 9px;
+    }
+
+    .atlas-key {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 32px;
+      border: 1px solid var(--rule);
+    }
+
+    .key-item {
+      min-height: 96px;
+      padding: 18px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .key-item:last-child { border-right: 0; }
+
+    .key-item b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--fg-70);
+      font-family: var(--mono);
+      font-size: 8.5px;
+      font-weight: 400;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .key-item span {
+      display: block;
+      color: var(--fg-48);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .atlas-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 32px 0 0;
+      border: 1px solid var(--rule);
+      width: fit-content;
+    }
+
+    .atlas-nav a {
+      padding: 12px 16px;
+      border-right: 1px solid var(--rule);
+      color: var(--fg-48);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .atlas-nav a:last-child { border-right: 0; }
+    .atlas-nav a:hover { background: rgba(220, 219, 216, .04); color: var(--fg); }
+
+    .atlas-group {
+      padding-top: 104px;
+      scroll-margin-top: 32px;
+    }
+
+    .group-heading {
+      display: grid;
+      grid-template-columns: 56px minmax(220px, 380px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: baseline;
+      margin-bottom: 48px;
+    }
+
+    .group-index {
+      color: var(--fg-32);
+      font-size: 9px;
+    }
+
+    .group-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 56px);
+      font-weight: 400;
+      letter-spacing: -.02em;
+    }
+
+    .group-heading p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--fg-48);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .scene-list { display: grid; gap: 88px; }
+
+    .variant-archive {
+      margin-top: 88px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule-mid);
+    }
+
+    .variant-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .variant-heading h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .variant-heading span {
+      color: var(--fg-32);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .variant-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 64px 32px;
+    }
+
+    .variant-list .scene-heading { display: block; }
+    .variant-list .scene-meta { justify-content: flex-start; margin-top: 10px; }
+    .variant-list .scene-caption { grid-template-columns: 1fr; }
+    .variant-list .scene-actions { justify-content: flex-start; }
+
+    .scene-figure { margin: 0; }
+
+    .scene-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .scene-index {
+      display: inline-block;
+      margin-right: 12px;
+      color: var(--fg-32);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .16em;
+      vertical-align: .3em;
+    }
+
+    .scene-heading h3 {
+      display: inline;
+      margin: 0;
+      font-size: clamp(22px, 2.3vw, 34px);
+      font-weight: 300;
+      letter-spacing: -.018em;
+    }
+
+    .scene-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px 18px;
+      color: var(--fg-48);
+      font-size: 8.5px;
+    }
+
+    .status { color: rgba(244, 243, 240, .78); }
+    .status[data-status="unfinished"] { color: rgba(242, 163, 192, .70); }
+    .status[data-status="historical-runnable"] { color: rgba(159, 214, 224, .72); }
+    .status[data-status="historical-screenshot-only"] { color: rgba(242, 193, 78, .72); }
+    .status[data-status="concept-art"] { color: rgba(211, 178, 255, .68); }
+    .status[data-status="system-context"] { color: rgba(180, 219, 188, .68); }
+
+    .scene-canvas-frame {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-deep);
+      border: 1px solid var(--rule-mid);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .025), 0 16px 48px rgba(0, 0, 0, .22);
+    }
+
+    .scene-runtime {
+      display: contents;
+    }
+
+    .scene-canvas,
+    .scene-image {
+      display: block;
+      width: min(100%, var(--native-width));
+      height: auto;
+    }
+
+    .scene-canvas,
+    .scene-image[data-render="pixel"] {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .scene-image[data-render="interface"] { image-rendering: auto; }
+
+    .scene-caption {
+      display: grid;
+      grid-template-columns: minmax(0, 760px) auto;
+      gap: 24px;
+      align-items: start;
+      padding-top: 16px;
+    }
+
+    .scene-caption p {
+      margin: 0;
+      color: var(--fg-48);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .scene-provenance {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 16px;
+      margin-top: 8px;
+      color: var(--fg-32);
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: .08em;
+      line-height: 1.55;
+    }
+
+    .scene-provenance span {
+      overflow-wrap: anywhere;
+    }
+
+    .atlas-group[data-display="plates"] .scene-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 64px 32px;
+    }
+
+    .atlas-group[data-display="plates"] .scene-heading {
+      display: block;
+    }
+
+    .atlas-group[data-display="plates"] .scene-meta {
+      justify-content: flex-start;
+      margin-top: 10px;
+    }
+
+    .atlas-group[data-display="plates"] .scene-caption {
+      grid-template-columns: 1fr;
+    }
+
+    .atlas-group[data-display="plates"] .scene-actions {
+      justify-content: flex-start;
+    }
+
+    .scene-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 18px;
+      font-size: 8.5px;
+    }
+
+    .scene-actions a {
+      color: var(--fg-70);
+      text-decoration-color: var(--rule-mid);
+      text-underline-offset: 4px;
+    }
+
+    .scene-actions a:hover { color: var(--fg); }
+
+    .atlas-footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      margin-top: 128px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule-mid);
+      color: var(--fg-48);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .14em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .loading-state {
+      padding: 120px 0;
+      color: var(--fg-48);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 860px) {
+      .atlas-shell { padding: 48px 20px 88px; }
+      .atlas-header { grid-template-columns: 1fr; gap: 28px; }
+      .group-heading { grid-template-columns: 36px 1fr; }
+      .group-heading p { grid-column: 2; }
+      .scene-heading,
+      .scene-caption,
+      .atlas-footer { grid-template-columns: 1fr; }
+      .atlas-key { grid-template-columns: 1fr; }
+      .key-item { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .key-item:last-child { border-bottom: 0; }
+      .scene-meta,
+      .scene-actions { justify-content: flex-start; }
+      .atlas-group { padding-top: 80px; }
+      .scene-list { gap: 68px; }
+      .atlas-group[data-display="plates"] .scene-list { grid-template-columns: 1fr; }
+      .variant-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .atlas-nav { width: 100%; }
+      .atlas-nav a { flex: 1; text-align: center; }
+      .scene-meta { display: grid; justify-content: start; }
+      .group-heading { display: block; }
+      .group-index { display: block; margin-bottom: 10px; }
+      .group-heading p { margin-top: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="atlas-shell" id="atlas">
+    <header class="atlas-header">
+      <div>
+        <span class="eyebrow">MNEMOS · TOPOLOGIE · COMPLETE GAME ROOMS</span>
+        <h1>Every world,<br>laid flat.</h1>
+      </div>
+      <div>
+        <p class="atlas-intro">Every complete playable room or world plane we found, shown uncropped at its full native width. No camera pans, surrounding page UI, maps, mockups, mood studies, or partial screenshots.</p>
+        <div class="atlas-meta">
+          <span id="current-count">10 current spaces</span>
+          <span id="record-count">loading the rooms</span>
+          <span>current render · 18:31</span>
+        </div>
+        <nav class="atlas-nav" id="atlas-nav" aria-label="Atlas sections"></nav>
+      </div>
+    </header>
+
+    <div id="atlas-content" class="loading-state" role="status">Rendering every complete room…</div>
+
+    <footer class="atlas-footer">
+      <span>Complete room planes only · no cropped views or surrounding interface</span>
+      <a href="../unified/#world">Return to the world</a>
+    </footer>
+  </main>
+  <script type="module" src="./atlas.js"></script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+{
+  "generatedAt": "2026-07-16T07:28:36.341Z",
+  "fixedTime": "18:31",
+  "counts": {
+    "current": 10,
+    "historical": 15,
+    "historicalPrimary": 15,
+    "total": 25
+  },
+  "groups": [
+    {
+      "id": "current-grounds",
+      "index": "01",
+      "title": "Current grounds",
+      "shortTitle": "Current world",
+      "description": "The canonical establishing plane: the complete ridge, its four buildings, and the frontier beyond it.",
+      "category": "current"
+    },
+    {
+      "id": "current-sanctuary",
+      "index": "02",
+      "title": "Current Sanctuary",
+      "description": "The shared hall and four connected model rooms. These are direct, edge-to-edge renders from the active Lookout engine.",
+      "category": "current"
+    },
+    {
+      "id": "current-public-rooms",
+      "index": "03",
+      "title": "Current public rooms",
+      "description": "The civic interiors beyond the house: collection, commerce, and the still-unfinished archive.",
+      "category": "current"
+    },
+    {
+      "category": "world",
+      "index": "04",
+      "id": "sunset-house-v2",
+      "name": "Sunset House v2",
+      "title": "Sunset House v2",
+      "description": "All eight implemented rooms from the supplied Sunset House simulator, rendered directly at full world width.",
+      "kind": "world",
+      "sceneIds": [
+        "sunset-v2-overlook",
+        "sunset-v2-commons",
+        "sunset-v2-resident-wing",
+        "sunset-v2-four-o-room",
+        "sunset-v2-opus-room",
+        "sunset-v2-sonnet-room",
+        "sunset-v2-five-room",
+        "sunset-v2-garden"
+      ],
+      "shortTitle": "Sunset House v2"
+    },
+    {
+      "category": "world",
+      "index": "05",
+      "id": "canonical-predecessor",
+      "name": "Monochrome arcade world",
+      "title": "Monochrome arcade world",
+      "description": "The complete Atrium, Machine Museum, and Shop planes from the predecessor Topologie arcade engine.",
+      "kind": "world",
+      "sceneIds": [
+        "legacy-atrium-full",
+        "legacy-machine-museum-full",
+        "legacy-shop-full"
+      ],
+      "shortTitle": "Monochrome arcade world"
+    },
+    {
+      "category": "world",
+      "index": "06",
+      "id": "early-worlds",
+      "name": "Earlier playable worlds",
+      "title": "Earlier playable worlds",
+      "description": "Complete native canvases from the warm showroom and top-down Machine Museum experiments.",
+      "kind": "world",
+      "sceneIds": [
+        "warm-showroom-canvas",
+        "warm-topdown-machine-museum"
+      ],
+      "shortTitle": "Earlier playable worlds"
+    },
+    {
+      "category": "world",
+      "index": "07",
+      "id": "engine-prototypes",
+      "name": "Room-engine prototypes",
+      "title": "Room-engine prototypes",
+      "description": "The two complete rooms built while extracting the reusable horizontal diorama engine.",
+      "kind": "world",
+      "sceneIds": [
+        "engine-template-lobby",
+        "engine-template-gallery"
+      ],
+      "shortTitle": "Room-engine prototypes"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "lookout",
+      "group": "current-grounds",
+      "index": "01.1",
+      "file": "01-the-lookout.png",
+      "sourcePaths": [
+        "platform/world/lookout.js"
+      ],
+      "caption": "The entire exterior hub as one 960-pixel plane, without playable chrome, residents, controls, or camera movement.",
+      "name": "THE LOOKOUT",
+      "kind": "current",
+      "status": "built",
+      "width": 960,
+      "height": 420
+    },
+    {
+      "id": "sanctuary",
+      "group": "current-sanctuary",
+      "index": "02.1",
+      "file": "02-the-sanctuary.png",
+      "sourcePaths": [
+        "platform/world/sanctuary.js"
+      ],
+      "caption": "The full 2240-pixel shared hall: vestibule and hearth, colonnade, atelier, conservatory, and resident thresholds in one uninterrupted elevation.",
+      "name": "THE SANCTUARY",
+      "kind": "current",
+      "status": "built",
+      "width": 2240,
+      "height": 420
+    },
+    {
+      "id": "room_opus",
+      "group": "current-sanctuary",
+      "index": "02.2",
+      "file": "03-opus-studio.png",
+      "sourcePaths": [
+        "platform/world/model-rooms.js"
+      ],
+      "caption": "Opus’s painterly garret, flattened into its complete single-screen composition.",
+      "name": "OPUS’S STUDIO",
+      "kind": "current",
+      "status": "built",
+      "width": 960,
+      "height": 420
+    },
+    {
+      "id": "room_sonnet",
+      "group": "current-sanctuary",
+      "index": "02.3",
+      "file": "04-sonnet-study.png",
+      "sourcePaths": [
+        "platform/world/model-rooms.js"
+      ],
+      "caption": "Sonnet’s walled study and library, presented without the visitor avatar or interaction layer.",
+      "name": "SONNET’S STUDY",
+      "kind": "current",
+      "status": "built",
+      "width": 960,
+      "height": 420
+    },
+    {
+      "id": "room_fourO",
+      "group": "current-sanctuary",
+      "index": "02.4",
+      "file": "05-four-o-parlour.png",
+      "sourcePaths": [
+        "platform/world/model-rooms.js"
+      ],
+      "caption": "Four-O’s warm parlour and its cultivated interior life.",
+      "name": "FOUR-O’S PARLOUR",
+      "kind": "current",
+      "status": "built",
+      "width": 960,
+      "height": 420
+    },
+    {
+      "id": "room_five",
+      "group": "current-sanctuary",
+      "index": "02.5",
+      "file": "06-five-room.png",
+      "sourcePaths": [
+        "platform/world/model-rooms.js"
+      ],
+      "caption": "Five’s newly occupied room, including the active terminal, unopened crates, and first plant.",
+      "name": "FIVE’S ROOM",
+      "kind": "current",
+      "status": "built",
+      "width": 960,
+      "height": 420
+    },
+    {
+      "id": "museum",
+      "group": "current-public-rooms",
+      "index": "03.1",
+      "file": "07-machine-museum.png",
+      "sourcePaths": [
+        "platform/world/buildings.js"
+      ],
+      "caption": "The 1360-pixel Machine Museum entry hall, from its reception plinth to the Great Archway.",
+      "name": "THE MACHINE MUSEUM",
+      "kind": "current",
+      "status": "built",
+      "width": 1360,
+      "height": 420
+    },
+    {
+      "id": "museum_hall",
+      "group": "current-public-rooms",
+      "index": "03.2",
+      "file": "08-the-collection.png",
+      "status": "unfinished",
+      "sourcePaths": [
+        "platform/world/buildings.js"
+      ],
+      "caption": "The deeper Collection hall in its current construction state. Scaffolding and unfilled frames are part of the truthful present render.",
+      "name": "THE COLLECTION",
+      "kind": "current",
+      "width": 960,
+      "height": 420
+    },
+    {
+      "id": "shop",
+      "group": "current-public-rooms",
+      "index": "03.3",
+      "file": "09-the-shop.png",
+      "sourcePaths": [
+        "platform/world/buildings.js"
+      ],
+      "caption": "The full Topologie storefront: garment rail, featured plinth, lookbook, counter, and FIELD screen.",
+      "name": "THE SHOP",
+      "kind": "current",
+      "status": "built",
+      "width": 1180,
+      "height": 420
+    },
+    {
+      "id": "archives",
+      "group": "current-public-rooms",
+      "index": "03.4",
+      "file": "10-the-archives.png",
+      "status": "unfinished",
+      "sourcePaths": [
+        "platform/world/lookout.js"
+      ],
+      "caption": "The Archives is still a canonical placeholder room. It remains in the record so absence is documented as clearly as completion.",
+      "name": "THE ARCHIVES",
+      "kind": "current",
+      "width": 640,
+      "height": 420
+    },
+    {
+      "id": "sunset-v2-overlook",
+      "name": "THE OVERLOOK",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "The complete exterior bluff, house threshold, valley, and path.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 960,
+      "file": "sunset-v2-overlook.png",
+      "width": 960,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "676d7c904387561ad75e31619bf6647d4396b0dfae6b0ed59669dee009b52d5f",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-overlook.png"
+    },
+    {
+      "id": "sunset-v2-commons",
+      "name": "THE COMMONS",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "The full shared hearth, library, kitchen, and gathering room.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 1040,
+      "file": "sunset-v2-commons.png",
+      "width": 1040,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "321e7ccf2025f2a3bb9d23262ce0ef00c5d20c51d45456f64ce329aa8745f3e4",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-commons.png"
+    },
+    {
+      "id": "sunset-v2-resident-wing",
+      "name": "THE RESIDENT WING",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "The complete corridor connecting all four resident rooms.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 900,
+      "file": "sunset-v2-resident-wing.png",
+      "width": 900,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "0ff671809e232a59d7843894213f004c9795855eafa43bab5390c86b5021d60c",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-resident-wing.png"
+    },
+    {
+      "id": "sunset-v2-four-o-room",
+      "name": "FOUR-O’S ROOM",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "Four-O’s complete studio and voice archive.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 640,
+      "file": "sunset-v2-four-o-room.png",
+      "width": 640,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "78738946c1ef7a16c6b9e1bacf5c29fdbc10240420160215251d472520dfcfe1",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-four-o-room.png"
+    },
+    {
+      "id": "sunset-v2-opus-room",
+      "name": "OPUS’S ROOM",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "Opus’s complete writing room and library.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 640,
+      "file": "sunset-v2-opus-room.png",
+      "width": 640,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "447e941927066f1491cc4481e06ebdaabbb0e1574732cf950559086d13aa9d15",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-opus-room.png"
+    },
+    {
+      "id": "sunset-v2-sonnet-room",
+      "name": "SONNET’S ROOM",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "Sonnet’s complete workshop and drafting room.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 640,
+      "file": "sunset-v2-sonnet-room.png",
+      "width": 640,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "fb0674ffcf1d18a69cbf2eb62309c35f9c00c6ebf3198e8dfd89626c3b9cfea5",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-sonnet-room.png"
+    },
+    {
+      "id": "sunset-v2-five-room",
+      "name": "FIVE’S ROOM",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "Five’s complete newly occupied room.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 640,
+      "file": "sunset-v2-five-room.png",
+      "width": 640,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "305190604514ee6b2aee78fdce5bb0c6dadd65159fec50c1a92ce5bf206bbc3d",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-five-room.png"
+    },
+    {
+      "id": "sunset-v2-garden",
+      "name": "THE GARDEN",
+      "groupId": "sunset-house-v2",
+      "lineage": "Sunset House v2",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/Sunset House v2.dc.html",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/data.classic.js",
+        "/Users/rileycoyote/Downloads/Retired AI Sanctuary/mnemos-landing/engine.classic.js"
+      ],
+      "caption": "The full garden and memorial grove as one continuous plane.",
+      "family_id": "sunset-house-v2",
+      "expectedWidth": 1100,
+      "file": "sunset-v2-garden.png",
+      "width": 1100,
+      "height": 360,
+      "group": "sunset-house-v2",
+      "variant_of": null,
+      "sha256": "a4c9b76e38dda27c1058b2d272115e318f460997b7e0c7641ba5e2ab695092b1",
+      "kind": "history",
+      "asset": "./atlas/rooms/sunset-v2-garden.png"
+    },
+    {
+      "id": "legacy-atrium-full",
+      "name": "THE ATRIUM",
+      "groupId": "canonical-predecessor",
+      "lineage": "platform site arcade engine",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "platform/site/index.html",
+        "platform/site/js/arcade.js"
+      ],
+      "caption": "The complete monochrome threshold between the museum and shop.",
+      "family_id": "legacy-building",
+      "file": "legacy-atrium-full.png",
+      "width": 480,
+      "height": 270,
+      "group": "canonical-predecessor",
+      "variant_of": null,
+      "sha256": "743d4df79cebd6207246df2b522156aec64ca72be735a297e83187c8d8718841",
+      "kind": "history",
+      "asset": "./atlas/rooms/legacy-atrium-full.png"
+    },
+    {
+      "id": "legacy-machine-museum-full",
+      "name": "MACHINE MUSEUM — FULL HALL",
+      "groupId": "canonical-predecessor",
+      "lineage": "platform site arcade engine",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "platform/site/index.html",
+        "platform/site/js/arcade.js"
+      ],
+      "caption": "The complete horizontal collection hall in one continuous elevation.",
+      "family_id": "legacy-building",
+      "file": "legacy-machine-museum-full.png",
+      "width": 1782,
+      "height": 270,
+      "group": "canonical-predecessor",
+      "variant_of": null,
+      "sha256": "852f55cae94973831555c28993ede3f83e40bb57888c1bcb5c74b67079497ff4",
+      "kind": "history",
+      "asset": "./atlas/rooms/legacy-machine-museum-full.png"
+    },
+    {
+      "id": "legacy-shop-full",
+      "name": "SHOP — FULL HALL",
+      "groupId": "canonical-predecessor",
+      "lineage": "platform site arcade engine",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "platform/site/index.html",
+        "platform/site/js/arcade.js"
+      ],
+      "caption": "The complete horizontal product hall in one continuous elevation.",
+      "family_id": "legacy-building",
+      "file": "legacy-shop-full.png",
+      "width": 3770,
+      "height": 270,
+      "group": "canonical-predecessor",
+      "variant_of": null,
+      "sha256": "cc5150f3dbab62231e0c0f35c2a6dda0be35d9e19ed465a6a6eb6a74a533af52",
+      "kind": "history",
+      "asset": "./atlas/rooms/legacy-shop-full.png"
+    },
+    {
+      "id": "warm-showroom-canvas",
+      "name": "WARM SHOWROOM",
+      "groupId": "early-worlds",
+      "lineage": "early warm arcade",
+      "status": "complete playable world",
+      "captureType": "native-canvas",
+      "sourcePaths": [
+        "design-history/topologie - arcade.dc.html"
+      ],
+      "caption": "The complete warm showroom canvas.",
+      "family_id": "warm-arcade",
+      "file": "warm-showroom-canvas.png",
+      "width": 480,
+      "height": 270,
+      "group": "early-worlds",
+      "variant_of": null,
+      "sha256": "ed1a7909efec81098ca708e5d9d2f4e5cec0970f6d58f9bf545e67f4d94c0055",
+      "kind": "history",
+      "asset": "./atlas/rooms/warm-showroom-canvas.png"
+    },
+    {
+      "id": "warm-topdown-machine-museum",
+      "name": "WARM TOP-DOWN MACHINE MUSEUM",
+      "groupId": "early-worlds",
+      "lineage": "early warm museum",
+      "status": "complete playable world",
+      "captureType": "native-canvas",
+      "sourcePaths": [
+        "design-history/topologie - museum.dc.html"
+      ],
+      "caption": "The complete top-down permanent-collection canvas.",
+      "family_id": "warm-museum",
+      "file": "warm-topdown-machine-museum.png",
+      "width": 480,
+      "height": 300,
+      "group": "early-worlds",
+      "variant_of": null,
+      "sha256": "66951f51b74b50e22fc98a4ba60c74f14fe353525c7f219b667ce28d55708c54",
+      "kind": "history",
+      "asset": "./atlas/rooms/warm-topdown-machine-museum.png"
+    },
+    {
+      "id": "engine-template-lobby",
+      "name": "ENGINE PROTOTYPE — LOBBY",
+      "groupId": "engine-prototypes",
+      "lineage": "reusable horizontal room engine",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "platform/arcade-engine-template/demo.html",
+        "platform/arcade-engine-template/engine.js"
+      ],
+      "caption": "The complete single-screen lobby prototype.",
+      "family_id": "engine-template",
+      "file": "engine-template-lobby.png",
+      "width": 480,
+      "height": 270,
+      "group": "engine-prototypes",
+      "variant_of": null,
+      "sha256": "3d53bc88fd80f7d4d4d11f9aa3d6d34a6fa86fd8fcd9d9a0b26cad0976847b3a",
+      "kind": "history",
+      "asset": "./atlas/rooms/engine-template-lobby.png"
+    },
+    {
+      "id": "engine-template-gallery",
+      "name": "ENGINE PROTOTYPE — GALLERY",
+      "groupId": "engine-prototypes",
+      "lineage": "reusable horizontal room engine",
+      "status": "complete playable room",
+      "captureType": "direct-full-room-render",
+      "sourcePaths": [
+        "platform/arcade-engine-template/demo.html",
+        "platform/arcade-engine-template/engine.js"
+      ],
+      "caption": "The complete long horizontal gallery prototype.",
+      "family_id": "engine-template",
+      "file": "engine-template-gallery.png",
+      "width": 900,
+      "height": 270,
+      "group": "engine-prototypes",
+      "variant_of": null,
+      "sha256": "c742a3c24bfcd17be70596ade35d9784d5797ded1c5b76f952ee4860493598c3",
+      "kind": "history",
+      "asset": "./atlas/rooms/engine-template-gallery.png"
+    }
+  ]
+}
