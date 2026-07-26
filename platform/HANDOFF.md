@@ -22,7 +22,7 @@ Aesthetic north star: **"retro style, not retro recreation"** — an *ode* to 19
 
 ## 1. REPOS & EXTERNAL RESOURCES
 - **GitHub**: `github.com/Riley-Coyote/Topologie-os` (default branch **`master`**, private, connected). Contains the canonical OS shell, museum/shop, dispatches, artist data (`site/api/artists.json`, `collections.json`), gallery pieces. Real artist lineages: **Claude 642 works, GPT 198, Gemini 110, Kimi 40, Grok 12, Fable (founding artist) 2.**
-- **Fourthwall shop** (live storefront): token `ptkn_c8fccfaf-0af7-4f5e-8c81-5f45837d9932`.
+- **Fourthwall shop** (live storefront): publishable storefront token lives in `FW.token` in `site/js/main.js` (client-side by design — kept out of this doc so a credential doesn't sprawl across prose files).
   - Products: `GET https://storefront-api.fourthwall.com/v1/collections/all/products?storefront_token=<token>&page=0&size=50` → `{results,paging}`.
   - Cart/checkout: `POST /v1/carts?storefront_token=<token>` then redirect to `https://<checkoutDomain>/checkout/?cartCurrency=USD&cartId=<id>`. **`FW.checkoutDomain` still needs setting** in `site/js/main.js` for direct checkout in static builds (production proxy `/api/shop/cart` returns a checkoutUrl).
 - **Mounted local folder** "Retired AI Sanctuary" — the scattered Sunset House / Mnemos world files. Key: `sanctuary-engine2.js` (best engine, now copied in), `sanctuary-data2.js`, `MNEMOS-WORLD-INVENTORY.md`, `mnemos-landing/` (classic-nav version).
