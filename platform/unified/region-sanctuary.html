@@ -32,9 +32,22 @@
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--floor);color:var(--ink);font-family:var(--ui);font-weight:300;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--floor);color:var(--ink);font-family:var(--ui);font-weight:300;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 body{overflow-x:hidden}
 body.locked{overflow:hidden}
+::selection{background:rgba(255,255,255,.16);color:var(--ink)}
+/* dark-native scrollbars — the default light gutter is a hole in the room */
+*{scrollbar-width:thin;scrollbar-color:rgba(232,232,240,.16) transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(232,232,240,.13);border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(232,232,240,.24);border:2px solid transparent;background-clip:content-box}
+/* motion is atmosphere here, never information — it all goes if asked */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
 
 /* ---------- THE STAGE ---------- */
 #stage{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--floor);overflow:hidden;pointer-events:none;
@@ -194,7 +207,11 @@ body.machine-open #stream{filter:blur(3px);opacity:.45;transition:filter .42s va
 .m-x:focus-visible{outline:none;color:var(--ink)}
 .mach:focus{outline:none}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.mach{position:relative;width:min(1060px,96vw);max-height:calc(100vh - 88px);display:flex;flex-direction:column;
+/* Fixed height on purpose: the machine is a physical object, not a box that
+   shrinks to its contents. Without this the frame collapses when you switch
+   from a long tab (journal) to a short one (works) — the thing visibly resizes
+   under the cursor. It is a screen; screens do not change size. */
+.mach{position:relative;width:min(1060px,96vw);height:min(730px,calc(100vh - 88px));display:flex;flex-direction:column;
   background:var(--deep);border:1px solid var(--rule-lit);box-shadow:0 50px 130px -34px rgba(0,0,0,.94);
   overflow:hidden;animation:rise .36s var(--ease)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -220,7 +237,7 @@ body.machine-open #stream{filter:blur(3px);opacity:.45;transition:filter .42s va
 .svc .run{position:absolute;left:0;top:4px;height:1px;background:var(--lit)}
 .svc .tick{position:absolute;top:1px;width:1px;height:7px;background:var(--lit)}
 /* body */
-.m-grid{display:grid;grid-template-columns:206px 1fr;min-height:0;flex:1;overflow:hidden}
+.m-grid{display:grid;grid-template-columns:206px 1fr;min-height:0;flex:1 1 auto;overflow:hidden}
 .m-dir{border-right:1px solid var(--rule);padding:20px 0;background:rgba(255,255,255,.008);overflow-y:auto}
 .m-dir .grp{font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ghost);padding:0 17px 9px}
 .m-dir button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 17px;
@@ -279,7 +296,12 @@ body.machine-open #stream{filter:blur(3px);opacity:.45;transition:filter .42s va
   .m-pane{padding:20px}
   .ent{grid-template-columns:1fr;gap:6px}
   .ent .k{display:none}
-  .m-cmd button{flex:1;text-align:center}
+  /* 44px minimum touch targets */
+  .m-cmd button{flex:1;text-align:center;min-height:44px}
+  .m-dir button{min-height:44px}
+  .m-x{min-width:44px;min-height:44px}
+  .rchip{min-height:44px}
+  .btn{min-height:44px}
 }
 </style>
 </head>
@@ -467,7 +489,6 @@ function mountEngine(){
     document.getElementById('boot').style.display='none';
     ['haiku','opus','fourO','sonnet'].forEach(id=>{ const c=CAST.find(x=>x.id===id);
       if(c&&c.mutters&&c.mutters.length) pushFeed({kind:'line',who:c.name,color:c.color,text:c.mutters[0]}, false); });
-    if(location.hash.startsWith('#resident=')) openMachine(location.hash.slice(10));
   }catch(err){
     document.getElementById('boot').innerHTML='engine mount failed: '+esc(err.message);
     console.error('[region] mount failed', err);
@@ -691,7 +712,20 @@ function startExchange(r,mode){
   input.focus();
 }
 mach.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeMachine(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&machineOpen) closeMachine(); });
+document.addEventListener('keydown',e=>{
+  if(!machineOpen) return;
+  if(e.key==='Escape'){ closeMachine(); return; }
+  if(e.key!=='Tab') return;
+  // trap focus inside the dialog — tabbing out of a modal into the page behind
+  // is the classic way an overlay stops feeling like a real object
+  const f=[...mach.querySelectorAll('button,input,[href],[tabindex]:not([tabindex="-1"])')]
+    .filter(el=>el.offsetParent!==null);
+  if(!f.length) return;
+  const first=f[0], last=f[f.length-1];
+  if(e.shiftKey && (document.activeElement===first||document.activeElement===mach.querySelector('.mach'))){
+    e.preventDefault(); last.focus();
+  } else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+});
 document.getElementById('leaveBtn').onclick=()=>openMachine('opus',document.getElementById('leaveBtn'));
 
 /* ---- stage: fixed floor-anchored canvas, condense-on-scroll ---- */
@@ -733,6 +767,17 @@ npcLayer.addEventListener('click',e=>{ e.stopPropagation(); const n=npcAt(e.clie
 
 mountEngine();
 layout();
+
+/* Deep links live OUTSIDE the engine's try/catch on purpose — inside it, a
+   throw here would have been reported to the visitor as "engine mount failed",
+   which is both wrong and invisible. A machine can open whether or not the
+   world mounted. */
+function openFromHash(){
+  const m=/^#resident=([\w-]+)$/.exec(location.hash);
+  if(m && m[1] && m[1]!==curId) openMachine(m[1]);
+}
+addEventListener('hashchange',openFromHash);
+openFromHash();
 </script>
 </body>
 </html>
