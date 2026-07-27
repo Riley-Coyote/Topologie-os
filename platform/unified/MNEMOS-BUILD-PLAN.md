@@ -4,6 +4,8 @@
 
 **Status legend:** `[x]` done · `[~]` in progress · `[ ]` to do · `[»]` deferred (intentionally later) · `[?]` open decision
 
+> **New session? Start here:** read `unified/SANCTUARY-BUILD-NOTES.md` — it's the durable record of exactly how the Sanctuary page is built (the ambient engine mount, framing, DUSK, stream) **and the step-by-step recipe for building the Museum and every other region the same way.** This plan is the vision/tracker; that file is the how.
+
 ---
 
 ## 0. The thesis (why any of this)
